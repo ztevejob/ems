@@ -6,6 +6,8 @@
     <title>Digimap EMS Assessment & Profile Sync</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS (XLSX) CDN untuk Export Excel Multi-Sheet (.xlsx) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -31,29 +33,52 @@
 
     <!-- HEADER -->
     <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 py-3">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                    <i class="fa-solid fa-graduation-cap text-slate-950 font-bold text-lg"></i>
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center justify-between w-full sm:w-auto">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-graduation-cap text-slate-950 font-bold text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base tracking-tight text-white">DIGIMAP EMS ASSESSMENT</h1>
+                        <p class="text-xs text-slate-400">Store Trainer Evaluation Portal</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="font-bold text-base tracking-tight text-white">DIGIMAP EMS ASSESSMENT</h1>
-                    <p class="text-xs text-slate-400">Store Trainer Evaluation Portal</p>
+                <!-- Status Sync Mobile -->
+                <div class="flex sm:hidden items-center space-x-2">
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 mr-1 bg-emerald-400 rounded-full animate-pulse"></span> GAS
+                    </span>
                 </div>
             </div>
-            <div class="flex items-center space-x-2">
-                <!-- Status Sinkronisasi Halus di Header -->
+
+            <!-- NAVIGATION TABS & STATUS -->
+            <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2">
+                <!-- MENU TAB NAVIGASI -->
+                <nav class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow">
+                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>Form Asesmen
+                    </button>
+                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Executive Summary
+                    </button>
+                </nav>
+
+                <!-- Status Sinkronisasi Halus di Header Desktop -->
                 <div id="syncStatus" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 neon-box-glow">
-                    <i class="fa-solid fa-rotate fa-spin mr-1.5 text-[10px]"></i> Syncing Sheet...
+                    <i class="fa-solid fa-rotate fa-spin mr-1.5 text-[10px]"></i> Syncing...
                 </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Connected to GAS
+                <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Connected
                 </span>
             </div>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
+    <!-- ========================================== -->
+    <!-- VIEW 1: FORM ASESMEN (DEFAULT)             -->
+    <!-- ========================================== -->
+    <main id="viewForm" class="max-w-4xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
 
         <!-- SETUP INPUT UTAMA (NAMA STAFF & FILTER BULAN) -->
         <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
@@ -171,8 +196,238 @@
 
     </main>
 
+    <!-- ========================================== -->
+    <!-- VIEW 2: EXECUTIVE SUMMARY (MANAJEMEN)      -->
+    <!-- ========================================== -->
+    <main id="viewSummary" class="hidden max-w-5xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
+
+        <!-- FILTER BAR & MENU EXPORT EXCEL -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-800 pb-3.5">
+                <div>
+                    <h2 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-chart-line mr-2"></i> Management Executive Summary
+                    </h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Matriks kelulusan topik per toko & staff, watchlist coaching, dan ekspor laporan Excel</p>
+                </div>
+
+                <!-- ACTION TOOLBAR: REFRESH, COPY WA, EXPORT EXCEL -->
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                    <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer flex items-center">
+                        <i class="fa-solid fa-arrows-rotate mr-1.5 text-cyan-400"></i> Refresh
+                    </button>
+
+                    <button type="button" onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition cursor-pointer flex items-center">
+                        <i class="fa-solid fa-copy mr-1.5"></i> Copy WA
+                    </button>
+
+                    <!-- DROPDOWN MENU EXPORT EXCEL -->
+                    <div class="relative" id="exportDropdownWrapper">
+                        <button type="button" onclick="toggleExportMenu()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-bold transition cursor-pointer flex items-center shadow-lg shadow-emerald-500/20">
+                            <i class="fa-solid fa-file-excel mr-1.5"></i> Export Excel
+                            <i class="fa-solid fa-chevron-down ml-1.5 text-[10px]"></i>
+                        </button>
+                        <div id="exportMenuDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl z-50 overflow-hidden text-xs">
+                            <div class="px-3 py-2 bg-slate-950/80 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Pilih Format Unduhan (.xlsx)
+                            </div>
+                            <button type="button" onclick="exportExcel('full')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 flex items-start space-x-2.5 transition cursor-pointer border-b border-slate-800/60">
+                                <i class="fa-solid fa-layer-group text-emerald-400 mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold text-white">Full Report (5 Sheet Lengkap)</div>
+                                    <div class="text-[10px] text-slate-400">KPI, Matriks Toko, Matriks Staff, Retraining & Raw Data</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="exportExcel('store_matrix')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 flex items-start space-x-2.5 transition cursor-pointer border-b border-slate-800/60">
+                                <i class="fa-solid fa-store text-cyan-400 mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold text-white">Matriks Performa per Toko</div>
+                                    <div class="text-[10px] text-slate-400">Pass rate tiap topik per store</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="exportExcel('staff_matrix')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 flex items-start space-x-2.5 transition cursor-pointer border-b border-slate-800/60">
+                                <i class="fa-solid fa-users text-amber-400 mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold text-white">Matriks Progres per Staff</div>
+                                    <div class="text-[10px] text-slate-400">Status lulus/retrain tiap individu</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="exportExcel('watchlist')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 flex items-start space-x-2.5 transition cursor-pointer">
+                                <i class="fa-solid fa-triangle-exclamation text-purple-400 mt-0.5"></i>
+                                <div>
+                                    <div class="font-bold text-white">Daftar Retraining & Coaching</div>
+                                    <div class="text-[10px] text-slate-400">Khusus staff berstatus RETRAINING</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 FILTER UTAMA -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 mb-1">Periode Bulan</label>
+                    <select id="sumFilterMonth" onchange="renderManagementSummary()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="2026-11" selected>November 2026</option>
+                        <option value="2026-12">Desember 2026</option>
+                        <option value="2027-01">Januari 2027</option>
+                        <option value="ALL">Semua Bulan (All-Time)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 mb-1">Region</label>
+                    <select id="sumFilterRegion" onchange="renderManagementSummary()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="ALL">Semua Region</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 mb-1">Area Manager (AM)</label>
+                    <select id="sumFilterAm" onchange="renderManagementSummary()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="ALL">Semua Area Manager</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 mb-1">Filter Fokus Topik</label>
+                    <select id="sumFilterTopic" onchange="renderManagementSummary()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="ALL">Semua Topik</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI SCORECARDS (4 KARTU UTAMA) -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold mb-1">
+                    <span>Total Asesmen</span>
+                    <i class="fa-solid fa-file-signature text-cyan-400"></i>
+                </div>
+                <div id="kpiTotalSessions" class="text-2xl font-bold text-white">0</div>
+                <div id="kpiUniqueStaff" class="text-[10px] text-slate-400 mt-1">0 staff unik terasesmen</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold mb-1">
+                    <span>Pass Rate</span>
+                    <i class="fa-solid fa-award text-emerald-400"></i>
+                </div>
+                <div id="kpiPassRate" class="text-2xl font-bold text-emerald-400">0%</div>
+                <div id="kpiPassedCount" class="text-[10px] text-slate-400 mt-1">0 sesi PASSED</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold mb-1">
+                    <span>Need Retraining</span>
+                    <i class="fa-solid fa-triangle-exclamation text-purple-400"></i>
+                </div>
+                <div id="kpiRetrainingCount" class="text-2xl font-bold text-purple-400">0</div>
+                <div id="kpiRetrainingPct" class="text-[10px] text-slate-400 mt-1">0% dari total sesi</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between text-slate-400 text-[11px] font-semibold mb-1">
+                    <span>Store Coverage</span>
+                    <i class="fa-solid fa-store text-amber-400"></i>
+                </div>
+                <div id="kpiStoreCoverage" class="text-2xl font-bold text-amber-400">0%</div>
+                <div id="kpiStoreDetail" class="text-[10px] text-slate-400 mt-1">0 / 0 toko aktif</div>
+            </div>
+        </section>
+
+        <!-- RINGKASAN KARTU PER TOPIK (KLIK UNTUK FILTER CEPAT) -->
+        <section class="space-y-2.5">
+            <div class="flex justify-between items-center px-1">
+                <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-grid-2 text-emerald-400 mr-2"></i> Ringkasan per Topik (Klik Kartu untuk Filter Cepat)
+                </h3>
+                <button type="button" onclick="resetTopicFilter()" id="resetTopicBtn" class="hidden text-[11px] text-cyan-400 hover:underline cursor-pointer">
+                    Reset Filter Topik
+                </button>
+            </div>
+            <div id="topicCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- TABEL MATRIKS UTAMA: SUB-TAB (MATRIKS TOKO vs MATRIKS STAFF) -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-3">
+                <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+                    <button type="button" onclick="switchMatrixMode('store')" id="btnMatrixStore" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <i class="fa-solid fa-store mr-1.5"></i>Matriks per Toko
+                    </button>
+                    <button type="button" onclick="switchMatrixMode('staff')" id="btnMatrixStaff" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-user-check mr-1.5"></i>Matriks per Staff
+                    </button>
+                </div>
+
+                <!-- Legenda Simbol -->
+                <div class="flex flex-wrap items-center gap-3 text-[10px] text-slate-400">
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400 mr-1"></span> Passed (≥80% / Lulus)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/30 border border-amber-400 mr-1"></span> Parsial (50-79%)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500/30 border border-purple-400 mr-1"></span> Retraining (&lt;50%)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700 mr-1"></span> Belum Tes (—)</span>
+                </div>
+            </div>
+
+            <!-- Search box khusus tabel matriks -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+                    <input type="text" id="matrixSearchInput" onkeyup="renderActiveMatrix()" placeholder="Cari nama toko atau nama staff..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                </div>
+                <span id="matrixRowCount" class="text-[11px] text-slate-400">Menampilkan 0 baris</span>
+            </div>
+
+            <!-- CONTAINER TABEL MATRIKS -->
+            <div class="overflow-x-auto max-h-96 overflow-y-auto rounded-xl border border-slate-800">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead id="matrixTableHead" class="bg-slate-950 text-[10px] text-slate-300 uppercase sticky top-0 z-10 border-b border-slate-800">
+                    </thead>
+                    <tbody id="matrixTableBody" class="divide-y divide-slate-800/70 text-slate-200">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACTIONABLE WATCHLIST: DAFTAR RETRAINING & COACHING NOTE -->
+        <section class="bg-slate-900 border border-purple-500/30 rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <h3 class="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-bell text-purple-400 mr-2"></i> Watchlist: Staff Perlu Retraining & Coaching
+                </h3>
+                <span id="watchlistBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">0 Kasus</span>
+            </div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-800">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-950 sticky top-0 border-b border-slate-800 text-[10px] text-slate-400 uppercase">
+                        <tr>
+                            <th class="py-2.5 px-2.5">Tanggal</th>
+                            <th class="py-2.5 px-2.5">Nama Staff</th>
+                            <th class="py-2.5 px-2.5">Toko</th>
+                            <th class="py-2.5 px-2.5">Topik</th>
+                            <th class="py-2.5 px-2.5">Asesor</th>
+                            <th class="py-2.5 px-2.5">Catatan / Coaching Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="watchlistTableBody" class="divide-y divide-slate-800/70 text-slate-200">
+                        <tr><td colspan="6" class="py-4 text-center text-slate-500">Tidak ada data retraining pada filter ini.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz6mXSxYCUbdjEGJwiNuG8GjX04b3zHwgBZUkNVHXRow1zD2PfnLaNryC9RiNh6QJKm7A/exec";
+
+        // Daftar topik standar (akan otomatis menyesuaikan jika ada topik di data)
+        const DEFAULT_TOPICS = ["Mac", "Apple Watch", "iPad", "iPhone", "Aksesoris", "Latihan Bertanya", "Airpods"];
 
         let masterEmployees = [];
         let masterBankFitur = [];
@@ -181,15 +436,91 @@
         let scores = {};
         let activeQuestions = [];
 
+        // State untuk Executive Summary & Export
+        let matrixMode = "store"; // 'store' | 'staff'
+        let currentFilteredHistory = [];
+        let currentActiveTopics = [];
+        let currentStoreMatrixRows = [];
+        let currentStaffMatrixRows = [];
+        let latestSummarySnapshot = "";
+
         window.onload = function() {
             document.getElementById('dateInput').value = new Date().toISOString().split('T')[0];
-            // Munculkan bodi dengan efek smooth fade-in
             document.getElementById('mainBody').classList.remove('opacity-0');
             fetchDataFromSheet();
         };
 
+        // Tutup dropdown export jika klik di luar area
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('exportDropdownWrapper');
+            const menu = document.getElementById('exportMenuDropdown');
+            if (wrapper && menu && !wrapper.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function toggleExportMenu() {
+            const menu = document.getElementById('exportMenuDropdown');
+            menu.classList.toggle('hidden');
+        }
+
+        // NORMALISASI NAMA TOPIK (Hindari duplikasi huruf besar/kecil)
+        function normalizeTopicName(raw) {
+            if (!raw) return "-";
+            const clean = String(raw).trim();
+            const lower = clean.toLowerCase();
+            if (lower === "iphone") return "iPhone";
+            if (lower === "ipad") return "iPad";
+            if (lower === "mac") return "Mac";
+            if (lower === "apple watch") return "Apple Watch";
+            if (lower === "airpods") return "Airpods";
+            if (lower === "aksesoris") return "Aksesoris";
+            if (lower === "latihan bertanya") return "Latihan Bertanya";
+            return clean;
+        }
+
+        // NAVIGASI ANTAR MENU (FORM vs EXECUTIVE SUMMARY)
+        function switchTab(tabName) {
+            const viewForm = document.getElementById('viewForm');
+            const viewSummary = document.getElementById('viewSummary');
+            const btnForm = document.getElementById('tabBtnForm');
+            const btnSummary = document.getElementById('tabBtnSummary');
+
+            const activeClass = "flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow";
+            const inactiveClass = "flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white";
+
+            if (tabName === 'summary') {
+                viewForm.classList.add('hidden');
+                viewSummary.classList.remove('hidden');
+                btnSummary.className = activeClass;
+                btnForm.className = inactiveClass;
+                renderManagementSummary();
+            } else {
+                viewSummary.classList.add('hidden');
+                viewForm.classList.remove('hidden');
+                btnForm.className = activeClass;
+                btnSummary.className = inactiveClass;
+            }
+        }
+
+        function switchMatrixMode(mode) {
+            matrixMode = mode;
+            const btnStore = document.getElementById('btnMatrixStore');
+            const btnStaff = document.getElementById('btnMatrixStaff');
+
+            if (mode === 'store') {
+                btnStore.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                btnStaff.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white";
+            } else {
+                btnStaff.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/30";
+                btnStore.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white";
+            }
+            renderActiveMatrix();
+        }
+
         function fetchDataFromSheet() {
             const syncBadge = document.getElementById('syncStatus');
+            syncBadge.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1.5 text-[10px]"></i> Syncing...`;
             syncBadge.classList.remove('hidden');
 
             fetch(WEB_APP_URL, {
@@ -204,7 +535,7 @@
 
                     masterBankFitur = data.bankFitur.slice(1).map(row => ({
                         id: row[0],
-                        category: row[1],
+                        category: normalizeTopicName(row[1]),
                         title: row[2],
                         prompt: row[3],
                         benefit: row[4],
@@ -215,28 +546,44 @@
                         submitHistoryData = data.submitHistory.slice(1).map(row => {
                             let rawTimestamp = row[0];
                             let dateString = "";
+                            let fullDateLabel = "-";
+
                             if (rawTimestamp) {
                                 let d = new Date(rawTimestamp);
                                 if (!isNaN(d.getTime())) {
                                     let year = d.getFullYear();
                                     let month = String(d.getMonth() + 1).padStart(2, '0');
+                                    let day = String(d.getDate()).padStart(2, '0');
                                     dateString = `${year}-${month}`;
+                                    fullDateLabel = `${year}-${month}-${day}`;
                                 } else if (typeof rawTimestamp === 'string' && rawTimestamp.length >= 7) {
                                     dateString = rawTimestamp.slice(0, 7);
+                                    fullDateLabel = rawTimestamp.slice(0, 10);
                                 }
                             }
+
+                            const staffName = row[3] ? String(row[3]).trim() : "";
+                            const empProfile = masterEmployees.find(e => e[1] && String(e[1]).trim().toLowerCase() === staffName.toLowerCase());
+
                             return {
                                 dateStr: dateString,
-                                store: row[1],
-                                assessor: row[2],
-                                name: row[3] ? String(row[3]).trim() : "",
-                                topic: row[4] ? String(row[4]).trim() : "",
-                                status: row[7] ? String(row[7]).trim() : "PASSED"
+                                fullDate: fullDateLabel,
+                                store: row[1] ? String(row[1]).trim() : (empProfile ? String(empProfile[0]).trim() : "-"),
+                                assessor: row[2] ? String(row[2]).trim() : "-",
+                                name: staffName,
+                                topic: normalizeTopicName(row[4]),
+                                coachingNote: row[6] ? String(row[6]).trim() : "-",
+                                status: row[7] ? String(row[7]).trim().toUpperCase() : "PASSED",
+                                region: empProfile && empProfile[11] ? String(empProfile[11]).trim() : "Lainnya",
+                                am: empProfile && empProfile[7] ? String(empProfile[7]).trim() : "Lainnya",
+                                position: empProfile && empProfile[5] ? String(empProfile[5]).trim() : "-"
                             };
                         });
                     }
 
+                    populateSummaryFilters();
                     filterQuestions();
+                    renderManagementSummary();
                 } else {
                     alert("Gagal memuat data: " + data.message);
                 }
@@ -259,6 +606,521 @@
                     opt.textContent = `${emp[1]} — Toko: ${emp[0]} (${emp[5] || 'Staff'})`;
                     list.appendChild(opt);
                 }
+            });
+        }
+
+        // DETEKSI DAFTAR TOPIK AKTIF (Dari riwayat / bankFitur)
+        function getDetectedTopics() {
+            const fromHistory = [...new Set(submitHistoryData.map(h => h.topic).filter(t => t && t !== "-"))];
+            const fromBank = [...new Set(masterBankFitur.map(b => b.category).filter(t => t && t !== "-"))];
+            const combined = [...new Set([...fromHistory, ...fromBank])];
+            return combined.length > 0 ? combined : DEFAULT_TOPICS.slice(0, 5);
+        }
+
+        // POPULATE FILTER REGION, AM, & TOPIK DI HALAMAN SUMMARY
+        function populateSummaryFilters() {
+            const regionSelect = document.getElementById('sumFilterRegion');
+            const amSelect = document.getElementById('sumFilterAm');
+            const topicSelect = document.getElementById('sumFilterTopic');
+
+            const regions = [...new Set(masterEmployees.map(e => e[11]).filter(Boolean))].sort();
+            const ams = [...new Set(masterEmployees.map(e => e[7]).filter(Boolean))].sort();
+            const topics = getDetectedTopics();
+
+            regionSelect.innerHTML = `<option value="ALL">Semua Region</option>` + 
+                regions.map(r => `<option value="${r}">${r}</option>`).join('');
+
+            amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + 
+                ams.map(a => `<option value="${a}">${a}</option>`).join('');
+
+            topicSelect.innerHTML = `<option value="ALL">Semua Topik (${topics.length})</option>` + 
+                topics.map(t => `<option value="${t}">${t}</option>`).join('');
+        }
+
+        function quickSelectTopic(topicName) {
+            const topicSelect = document.getElementById('sumFilterTopic');
+            if (topicSelect.value === topicName) {
+                topicSelect.value = "ALL";
+            } else {
+                topicSelect.value = topicName;
+            }
+            renderManagementSummary();
+        }
+
+        function resetTopicFilter() {
+            document.getElementById('sumFilterTopic').value = "ALL";
+            renderManagementSummary();
+        }
+
+        // RENDER EXECUTIVE SUMMARY UNTUK MANAJEMEN
+        function renderManagementSummary() {
+            const selMonth = document.getElementById('sumFilterMonth').value;
+            const selRegion = document.getElementById('sumFilterRegion').value;
+            const selAm = document.getElementById('sumFilterAm').value;
+            const selTopic = document.getElementById('sumFilterTopic').value;
+
+            const resetBtn = document.getElementById('resetTopicBtn');
+            if (selTopic !== "ALL") resetBtn.classList.remove('hidden');
+            else resetBtn.classList.add('hidden');
+
+            // Data terfilter untuk konteks Region/AM/Bulan
+            const baseScopedHistory = submitHistoryData.filter(item => {
+                const matchMonth = (selMonth === "ALL") || (item.dateStr === selMonth);
+                const matchRegion = (selRegion === "ALL") || (item.region.toLowerCase() === selRegion.toLowerCase());
+                const matchAm = (selAm === "ALL") || (item.am.toLowerCase() === selAm.toLowerCase());
+                return matchMonth && matchRegion && matchAm;
+            });
+
+            // Data terfilter penuh (termasuk filter topik) untuk KPI & Watchlist
+            const filtered = baseScopedHistory.filter(item => {
+                return (selTopic === "ALL") || (item.topic.toLowerCase() === selTopic.toLowerCase());
+            });
+            currentFilteredHistory = filtered;
+
+            // 1. Hitung KPI Utama
+            const totalSessions = filtered.length;
+            const passedSessions = filtered.filter(i => i.status === "PASSED").length;
+            const retrainingSessions = filtered.filter(i => i.status !== "PASSED").length;
+            const passRate = totalSessions > 0 ? Math.round((passedSessions / totalSessions) * 100) : 0;
+            const retrainingPct = totalSessions > 0 ? Math.round((retrainingSessions / totalSessions) * 100) : 0;
+            const uniqueStaff = new Set(filtered.map(i => i.name.toLowerCase())).size;
+
+            const scopedMasterStores = new Set(
+                masterEmployees
+                    .filter(e => {
+                        const rMatch = (selRegion === "ALL") || (e[11] && e[11].toLowerCase() === selRegion.toLowerCase());
+                        const aMatch = (selAm === "ALL") || (e[7] && e[7].toLowerCase() === selAm.toLowerCase());
+                        return rMatch && aMatch && e[0];
+                    })
+                    .map(e => String(e[0]).trim().toLowerCase())
+            );
+            const assessedStores = new Set(filtered.map(i => i.store.toLowerCase()).filter(s => s && s !== "-"));
+            const storeCovPct = scopedMasterStores.size > 0 ? Math.round((assessedStores.size / scopedMasterStores.size) * 100) : 0;
+
+            document.getElementById('kpiTotalSessions').innerText = totalSessions;
+            document.getElementById('kpiUniqueStaff').innerText = `${uniqueStaff} staff unik terasesmen`;
+            document.getElementById('kpiPassRate').innerText = `${passRate}%`;
+            document.getElementById('kpiPassedCount').innerText = `${passedSessions} sesi PASSED`;
+            document.getElementById('kpiRetrainingCount').innerText = retrainingSessions;
+            document.getElementById('kpiRetrainingPct').innerText = `${retrainingPct}% dari total sesi`;
+            document.getElementById('kpiStoreCoverage').innerText = `${storeCovPct}%`;
+            document.getElementById('kpiStoreDetail').innerText = `${assessedStores.size} / ${scopedMasterStores.size} toko aktif`;
+
+            // 2. Render Kartu Ringkasan per Topik (1 Baris Sejajar)
+            const topicsList = getDetectedTopics();
+            currentActiveTopics = topicsList;
+
+            const topicGrid = document.getElementById('topicCardsGrid');
+            topicGrid.innerHTML = topicsList.map(topic => {
+                const items = baseScopedHistory.filter(h => h.topic.toLowerCase() === topic.toLowerCase());
+                const tot = items.length;
+                const pass = items.filter(h => h.status === "PASSED").length;
+                const retrain = tot - pass;
+                const rate = tot > 0 ? Math.round((pass / tot) * 100) : 0;
+                const isSelected = selTopic.toLowerCase() === topic.toLowerCase();
+
+                const borderClass = isSelected
+                    ? "border-emerald-400 ring-2 ring-emerald-500/30 bg-slate-900"
+                    : "border-slate-800 hover:border-slate-700 bg-slate-900/90";
+                const rateColor = tot === 0 ? "text-slate-500" : (rate >= 80 ? "text-emerald-400" : (rate >= 60 ? "text-amber-300" : "text-purple-400"));
+
+                return `
+                    <div onclick="quickSelectTopic('${topic}')" class="rounded-2xl p-3.5 border ${borderClass} transition-all cursor-pointer shadow-md flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-1 mb-2">
+                            <span class="text-xs font-bold text-white leading-tight">${topic}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 text-slate-400 border border-slate-800">${tot}x</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold ${rateColor}">${tot > 0 ? rate + '%' : '—'}</div>
+                            <div class="flex justify-between items-center text-[10px] mt-1">
+                                <span class="text-emerald-400/90">${pass} Pass</span>
+                                <span class="${retrain > 0 ? 'text-purple-400 font-bold' : 'text-slate-500'}">${retrain} Retrain</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 3. Siapkan Data Matriks per Toko & per Staff
+            buildMatrixData(baseScopedHistory, topicsList, selTopic);
+            renderActiveMatrix();
+
+            // 4. Watchlist Retraining
+            const retrainingItems = filtered.filter(i => i.status !== "PASSED");
+            document.getElementById('watchlistBadge').innerText = `${retrainingItems.length} Kasus`;
+            const watchlistBody = document.getElementById('watchlistTableBody');
+
+            if (retrainingItems.length === 0) {
+                watchlistBody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-emerald-400/80 font-medium">Semua asesmen pada periode/filter ini berstatus PASSED!</td></tr>`;
+            } else {
+                watchlistBody.innerHTML = retrainingItems.map(item => `
+                    <tr class="hover:bg-purple-500/5">
+                        <td class="py-2.5 px-2.5 text-slate-400 whitespace-nowrap">${item.fullDate}</td>
+                        <td class="py-2.5 px-2.5 font-bold text-white">${item.name}</td>
+                        <td class="py-2.5 px-2.5 text-cyan-300">${item.store}</td>
+                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 font-semibold">${item.topic}</span></td>
+                        <td class="py-2.5 px-2.5 text-slate-300">${item.assessor}</td>
+                        <td class="py-2.5 px-2.5 text-slate-300 italic">${item.coachingNote || '-'}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 5. Snapshot Teks untuk WhatsApp / Email
+            const monthLabel = document.getElementById('sumFilterMonth').selectedOptions[0].text;
+            latestSummarySnapshot = [
+                `*DIGIMAP EMS ASSESSMENT SUMMARY (${monthLabel})*`,
+                `• Filter: Region=${selRegion} | AM=${selAm} | Topik=${selTopic}`,
+                `• Total Asesmen: ${totalSessions} sesi (${uniqueStaff} staff unik)`,
+                `• Pass Rate: ${passRate}% (${passedSessions} PASSED / ${retrainingSessions} RETRAINING)`,
+                `• Store Coverage: ${storeCovPct}% (${assessedStores.size}/${scopedMasterStores.size} toko)`,
+                retrainingItems.length > 0 
+                    ? `\n*Prioritas Retraining (${retrainingItems.length}):*\n` + retrainingItems.slice(0, 10).map(r => `- ${r.name} (${r.store}) — ${r.topic}`).join('\n')
+                    : `\n• Tidak ada antrean retraining.`
+            ].join('\n');
+        }
+
+        // BANGUN STRUKTUR MATRIKS TOKO & MATRIKS STAFF
+        function buildMatrixData(scopedHistory, topicsList, selTopic) {
+            const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
+
+            // A. MATRIKS PER TOKO
+            const storeMap = {};
+            scopedHistory.forEach(item => {
+                if (!item.store || item.store === "-") return;
+                if (!storeMap[item.store]) {
+                    storeMap[item.store] = {
+                        store: item.store,
+                        region: item.region,
+                        am: item.am,
+                        topics: {},
+                        totalSessions: 0,
+                        totalPassed: 0,
+                        totalRetrain: 0
+                    };
+                }
+                const st = storeMap[item.store];
+                st.totalSessions++;
+                if (item.status === "PASSED") st.totalPassed++;
+                else st.totalRetrain++;
+
+                if (!st.topics[item.topic]) st.topics[item.topic] = { total: 0, passed: 0, retrain: 0 };
+                st.topics[item.topic].total++;
+                if (item.status === "PASSED") st.topics[item.topic].passed++;
+                else st.topics[item.topic].retrain++;
+            });
+
+            currentStoreMatrixRows = Object.values(storeMap)
+                .filter(st => selTopic === "ALL" || st.topics[selTopic])
+                .sort((a, b) => b.totalRetrain - a.totalRetrain || b.totalSessions - a.totalSessions);
+
+            // B. MATRIKS PER STAFF
+            const staffMap = {};
+            scopedHistory.forEach(item => {
+                if (!item.name) return;
+                const key = item.name.toLowerCase();
+                if (!staffMap[key]) {
+                    staffMap[key] = {
+                        name: item.name,
+                        store: item.store,
+                        position: item.position,
+                        region: item.region,
+                        am: item.am,
+                        topics: {},
+                        passedTopicsCount: 0,
+                        retrainTopicsCount: 0
+                    };
+                }
+                const sf = staffMap[key];
+                if (!sf.topics[item.topic]) {
+                    sf.topics[item.topic] = item.status;
+                } else if (item.status === "PASSED") {
+                    sf.topics[item.topic] = "PASSED";
+                }
+            });
+
+            currentStaffMatrixRows = Object.values(staffMap)
+                .map(sf => {
+                    let passCnt = 0;
+                    let retCnt = 0;
+                    displayTopics.forEach(t => {
+                        if (sf.topics[t] === "PASSED") passCnt++;
+                        else if (sf.topics[t]) retCnt++;
+                    });
+                    sf.passedTopicsCount = passCnt;
+                    sf.retrainTopicsCount = retCnt;
+                    return sf;
+                })
+                .filter(sf => selTopic === "ALL" || sf.topics[selTopic])
+                .sort((a, b) => b.retrainTopicsCount - a.retrainTopicsCount || b.passedTopicsCount - a.passedTopicsCount);
+        }
+
+        // RENDER TABEL MATRIKS SESUAI SUB-TAB (STORE atau STAFF)
+        function renderActiveMatrix() {
+            const selTopic = document.getElementById('sumFilterTopic').value;
+            const searchQuery = document.getElementById('matrixSearchInput').value.trim().toLowerCase();
+            const topicsList = getDetectedTopics();
+            const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
+
+            const thead = document.getElementById('matrixTableHead');
+            const tbody = document.getElementById('matrixTableBody');
+            const countLabel = document.getElementById('matrixRowCount');
+
+            if (matrixMode === "store") {
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-2.5 px-3 sticky left-0 bg-slate-950 z-20">Toko (Store)</th>
+                        <th class="py-2.5 px-2.5">AM</th>
+                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${t}</th>`).join('')}
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">Pass Rate</th>
+                    </tr>
+                `;
+
+                const rows = currentStoreMatrixRows.filter(r =>
+                    !searchQuery || r.store.toLowerCase().includes(searchQuery) || r.am.toLowerCase().includes(searchQuery)
+                );
+                countLabel.innerText = `Menampilkan ${rows.length} toko`;
+
+                if (rows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 3}" class="py-6 text-center text-slate-500">Tidak ada data toko pada filter ini.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = rows.map(r => {
+                    const overallRate = r.totalSessions > 0 ? Math.round((r.totalPassed / r.totalSessions) * 100) : 0;
+                    const rateBadge = overallRate >= 80
+                        ? "text-emerald-400 font-bold"
+                        : (overallRate >= 50 ? "text-amber-300 font-bold" : "text-purple-400 font-bold");
+
+                    const topicCells = displayTopics.map(t => {
+                        const stat = r.topics[t];
+                        if (!stat) {
+                            return `<td class="py-2 px-2 text-center text-slate-600">—</td>`;
+                        }
+                        const pct = Math.round((stat.passed / stat.total) * 100);
+                        let cellClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+                        let icon = "✓";
+                        if (pct < 50) {
+                            cellClass = "bg-purple-500/15 text-purple-300 border-purple-500/30";
+                            icon = "⚠";
+                        } else if (pct < 80) {
+                            cellClass = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+                            icon = "◐";
+                        }
+                        return `
+                            <td class="py-2 px-2 text-center whitespace-nowrap">
+                                <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold ${cellClass}" title="${stat.passed}/${stat.total} Passed">
+                                    ${icon} ${pct}% <span class="opacity-75 font-normal">(${stat.passed}/${stat.total})</span>
+                                </span>
+                            </td>
+                        `;
+                    }).join('');
+
+                    return `
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="py-2.5 px-3 font-bold text-white sticky left-0 bg-slate-900/95 whitespace-nowrap">${r.store}</td>
+                            <td class="py-2.5 px-2.5 text-slate-400 text-[11px] whitespace-nowrap">${r.am}</td>
+                            ${topicCells}
+                            <td class="py-2.5 px-3 text-right ${rateBadge}">${overallRate}%</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } else {
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-2.5 px-3 sticky left-0 bg-slate-950 z-20">Nama Staff</th>
+                        <th class="py-2.5 px-2.5">Toko</th>
+                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${t}</th>`).join('')}
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">Tuntas</th>
+                    </tr>
+                `;
+
+                const rows = currentStaffMatrixRows.filter(r =>
+                    !searchQuery || r.name.toLowerCase().includes(searchQuery) || r.store.toLowerCase().includes(searchQuery)
+                );
+                countLabel.innerText = `Menampilkan ${rows.length} staff`;
+
+                if (rows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 3}" class="py-6 text-center text-slate-500">Tidak ada data staff pada filter ini.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = rows.map(r => {
+                    const topicCells = displayTopics.map(t => {
+                        const status = r.topics[t];
+                        if (!status) {
+                            return `<td class="py-2 px-2 text-center text-slate-600">—</td>`;
+                        }
+                        if (status === "PASSED") {
+                            return `<td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">✓ Pass</span></td>`;
+                        }
+                        return `<td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[10px] font-bold">⚠ Retrain</span></td>`;
+                    }).join('');
+
+                    const isComplete = r.passedTopicsCount === displayTopics.length && displayTopics.length > 0;
+                    const progressBadge = isComplete
+                        ? `<span class="text-emerald-400 font-bold">${r.passedTopicsCount}/${displayTopics.length} ★</span>`
+                        : `<span class="text-cyan-300 font-bold">${r.passedTopicsCount}/${displayTopics.length}</span>`;
+
+                    return `
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="py-2.5 px-3 font-bold text-white sticky left-0 bg-slate-900/95 whitespace-nowrap">${r.name}</td>
+                            <td class="py-2.5 px-2.5 text-cyan-300 text-[11px] whitespace-nowrap">${r.store}</td>
+                            ${topicCells}
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">${progressBadge}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ==========================================
+        // FITUR EXPORT EXCEL (.XLSX) MULTI-SHEET
+        // ==========================================
+        function exportExcel(mode) {
+            document.getElementById('exportMenuDropdown').classList.add('hidden');
+
+            if (typeof XLSX === "undefined") {
+                alert("Library Excel belum termuat. Periksa koneksi internet Anda.");
+                return;
+            }
+
+            const selMonth = document.getElementById('sumFilterMonth').value;
+            const selRegion = document.getElementById('sumFilterRegion').value;
+            const selAm = document.getElementById('sumFilterAm').value;
+            const selTopic = document.getElementById('sumFilterTopic').value;
+            const topicsList = getDetectedTopics();
+            const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
+
+            const wb = XLSX.utils.book_new();
+            const dateStamp = new Date().toISOString().slice(0, 10);
+
+            function appendExecutiveSheet() {
+                const total = currentFilteredHistory.length;
+                const passed = currentFilteredHistory.filter(i => i.status === "PASSED").length;
+                const retrain = total - passed;
+                const rate = total > 0 ? Math.round((passed / total) * 100) + "%" : "0%";
+
+                const rows = [
+                    ["DIGIMAP EMS ASSESSMENT - EXECUTIVE SUMMARY"],
+                    ["Tanggal Export", dateStamp],
+                    ["Filter Periode", selMonth],
+                    ["Filter Region", selRegion],
+                    ["Filter Area Manager", selAm],
+                    ["Filter Topik", selTopic],
+                    [],
+                    ["RINGKASAN KPI UTAMA", "NILAI"],
+                    ["Total Sesi Asesmen", total],
+                    ["Total PASSED", passed],
+                    ["Total RETRAINING", retrain],
+                    ["Pass Rate Keseluruhan", rate],
+                    [],
+                    ["PERFORMA PER TOPIK / MODUL", "Total Sesi", "Passed", "Retraining", "Pass Rate"]
+                ];
+
+                topicsList.forEach(t => {
+                    const items = currentFilteredHistory.filter(h => h.topic.toLowerCase() === t.toLowerCase());
+                    const p = items.filter(h => h.status === "PASSED").length;
+                    const r = items.length - p;
+                    const pr = items.length > 0 ? Math.round((p / items.length) * 100) + "%" : "0%";
+                    rows.push([t, items.length, p, r, pr]);
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(rows);
+                ws["!cols"] = [{ wch: 32 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Executive Summary");
+            }
+
+            function appendStoreMatrixSheet() {
+                const header = ["Toko (Store)", "Region", "Area Manager", ...displayTopics.map(t => `${t} (Pass/Tot)`), "Total Sesi", "Passed", "Retraining", "Pass Rate"];
+                const rows = [header];
+
+                currentStoreMatrixRows.forEach(r => {
+                    const rate = r.totalSessions > 0 ? Math.round((r.totalPassed / r.totalSessions) * 100) + "%" : "0%";
+                    const topicCols = displayTopics.map(t => {
+                        const st = r.topics[t];
+                        if (!st) return "-";
+                        const pct = Math.round((st.passed / st.total) * 100);
+                        return `${pct}% (${st.passed}/${st.total})`;
+                    });
+                    rows.push([r.store, r.region, r.am, ...topicCols, r.totalSessions, r.totalPassed, r.totalRetrain, rate]);
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(rows);
+                ws["!cols"] = [{ wch: 28 }, { wch: 16 }, { wch: 22 }, ...displayTopics.map(() => ({ wch: 16 })), { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 12 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Matriks Toko");
+            }
+
+            function appendStaffMatrixSheet() {
+                const header = ["Nama Staff", "Toko", "Posisi", "Area Manager", ...displayTopics, "Topik Lulus", "Target Topik"];
+                const rows = [header];
+
+                currentStaffMatrixRows.forEach(r => {
+                    const topicCols = displayTopics.map(t => r.topics[t] || "BELUM TES");
+                    rows.push([r.name, r.store, r.position, r.am, ...topicCols, r.passedTopicsCount, displayTopics.length]);
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(rows);
+                ws["!cols"] = [{ wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 20 }, ...displayTopics.map(() => ({ wch: 15 })), { wch: 12 }, { wch: 12 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Matriks Staff");
+            }
+
+            function appendWatchlistSheet() {
+                const header = ["Tanggal", "Nama Staff", "Toko", "Region", "Area Manager", "Topik", "Status", "Asesor", "Coaching Note"];
+                const rows = [header];
+
+                currentFilteredHistory
+                    .filter(i => i.status !== "PASSED")
+                    .forEach(i => {
+                        rows.push([i.fullDate, i.name, i.store, i.region, i.am, i.topic, i.status, i.assessor, i.coachingNote]);
+                    });
+
+                const ws = XLSX.utils.aoa_to_sheet(rows);
+                ws["!cols"] = [{ wch: 14 }, { wch: 26 }, { wch: 24 }, { wch: 15 }, { wch: 20 }, { wch: 18 }, { wch: 14 }, { wch: 22 }, { wch: 40 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Watchlist Retraining");
+            }
+
+            function appendRawDataSheet() {
+                const header = ["Tanggal", "Periode", "Nama Staff", "Toko", "Region", "Area Manager", "Topik", "Status", "Asesor", "Coaching Note"];
+                const rows = [header];
+
+                currentFilteredHistory.forEach(i => {
+                    rows.push([i.fullDate, i.dateStr, i.name, i.store, i.region, i.am, i.topic, i.status, i.assessor, i.coachingNote]);
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(rows);
+                ws["!cols"] = [{ wch: 14 }, { wch: 10 }, { wch: 26 }, { wch: 24 }, { wch: 15 }, { wch: 20 }, { wch: 18 }, { wch: 14 }, { wch: 22 }, { wch: 40 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Raw Data Asesmen");
+            }
+
+            let fileName = `Digimap_EMS_Summary_${selMonth}_${dateStamp}.xlsx`;
+            if (mode === "full") {
+                appendExecutiveSheet();
+                appendStoreMatrixSheet();
+                appendStaffMatrixSheet();
+                appendWatchlistSheet();
+                appendRawDataSheet();
+                fileName = `Digimap_EMS_Full_Report_${selMonth}_${dateStamp}.xlsx`;
+            } else if (mode === "store_matrix") {
+                appendStoreMatrixSheet();
+                fileName = `Digimap_EMS_Matriks_Toko_${selMonth}_${dateStamp}.xlsx`;
+            } else if (mode === "staff_matrix") {
+                appendStaffMatrixSheet();
+                fileName = `Digimap_EMS_Matriks_Staff_${selMonth}_${dateStamp}.xlsx`;
+            } else if (mode === "watchlist") {
+                appendWatchlistSheet();
+                fileName = `Digimap_EMS_Retraining_Watchlist_${selMonth}_${dateStamp}.xlsx`;
+            }
+
+            XLSX.writeFile(wb, fileName);
+        }
+
+        function copyExecutiveSummary() {
+            if (!latestSummarySnapshot) return;
+            navigator.clipboard.writeText(latestSummarySnapshot).then(() => {
+                alert("Ringkasan Executive Summary berhasil disalin ke clipboard! Siap ditempel ke WhatsApp / Email.");
+            }).catch(() => {
+                alert("Gagal menyalin teks otomatis.");
             });
         }
 
