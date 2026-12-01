@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EMS — Ecosystem Mastery System | Retail Capability &amp; Coaching</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,8 +20,15 @@
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
         .animate-fade-in {
             animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-pop-in {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .gauge-shimmer {
             background-size: 200% 100%;
@@ -33,16 +40,23 @@
         .turquoise-cream-input:focus {
             background-image: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 55%, #F3E8FF 100%);
         }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Wheel Pointer Bounce */
+        .wheel-pointer {
+            filter: drop-shadow(0 3px 4px rgba(88, 28, 135, 0.35));
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-screen pb-16 selection:bg-teal-600 selection:text-white transition-opacity duration-500" id="mainBody">
+<body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-dvh pb-20 selection:bg-teal-600 selection:text-white transition-opacity duration-500" id="mainBody">
 
     <!-- HEADER -->
     <header class="bg-[#FFFDF8]/90 backdrop-blur-lg border-b border-purple-200/80 sticky top-0 z-40 shadow-sm shadow-purple-200/35">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row justify-between items-center gap-2.5 sm:gap-3">
             <div class="flex items-center justify-between w-full sm:w-auto">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7E22CE] via-[#A855F7] to-[#14B8A6] flex items-center justify-center shadow-md shadow-purple-300/40">
+                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7E22CE] via-[#A855F7] to-[#14B8A6] flex items-center justify-center shadow-md shadow-purple-300/40 shrink-0">
                         <i class="fa-solid fa-award text-white font-bold text-lg"></i>
                     </div>
                     <div>
@@ -53,10 +67,10 @@
                         <p class="text-xs text-stone-600 font-medium">Ecosystem Mastery System</p>
                     </div>
                 </div>
-                <!-- Tombol Refresh Mobile -->
+                <!-- Tombol Refresh Mobile (Touch-friendly min-h-[44px]) -->
                 <div class="flex sm:hidden items-center space-x-2">
-                    <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
-                        <i id="mobileRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-[10px] text-teal-600"></i>
+                    <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 border border-teal-200 transition cursor-pointer">
+                        <i id="mobileRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-xs text-teal-600"></i>
                         <span id="mobileRefreshText">Refresh</span>
                     </button>
                 </div>
@@ -65,22 +79,22 @@
             <!-- NAVIGATION TABS & REFRESH GAUGE BAR -->
             <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2.5">
                 <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap no-scrollbar bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 w-full sm:w-auto">
-                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40">
-                        <i class="fa-solid fa-clipboard-check mr-1"></i>Input &amp; Profiling
+                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40 flex items-center">
+                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>Input &amp; Profiling
                     </button>
-                    <button type="button" onclick="switchTab('discipline')" id="tabBtnDiscipline" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
-                        <i class="fa-solid fa-calendar-check mr-1"></i>Kedisiplinan
+                    <button type="button" onclick="switchTab('discipline')" id="tabBtnDiscipline" class="min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
+                        <i class="fa-solid fa-calendar-check mr-1.5"></i>Kedisiplinan
                     </button>
-                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
-                        <i class="fa-solid fa-chart-pie mr-1"></i>Dashboard
+                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Dashboard
                     </button>
-                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
-                        <i class="fa-solid fa-images mr-1"></i>Galeri
+                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
+                        <i class="fa-solid fa-images mr-1.5"></i>Galeri
                     </button>
                 </nav>
 
                 <!-- TOMBOL REFRESH INTERAKTIF + MINI GAUGE INDICATOR -->
-                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF7] hover:bg-teal-50 text-stone-700 border border-teal-200 shadow-2xs transition-all cursor-pointer group">
+                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="hidden sm:inline-flex min-h-[38px] items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF7] hover:bg-teal-50 text-stone-700 border border-teal-200 shadow-2xs transition-all cursor-pointer group">
                     <i id="headerRefreshIcon" class="fa-solid fa-arrows-rotate text-teal-600 group-hover:rotate-180 transition-transform duration-500"></i>
                     <span id="headerRefreshLabel">Refresh</span>
                     <span id="headerGaugePct" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-800">0%</span>
@@ -96,7 +110,7 @@
     </header>
 
     <!-- FLOATING GAUGE STATUS TOAST SAAT FETCH DATA BERJALAN -->
-    <div id="fetchStatusBanner" class="hidden max-w-5xl mx-auto px-4 mt-3 animate-fade-in">
+    <div id="fetchStatusBanner" class="hidden max-w-5xl mx-auto px-3 sm:px-4 mt-3 animate-fade-in">
         <div class="bg-[#FFFDF7]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl px-4 py-2.5 shadow-md shadow-purple-200/35 flex items-center justify-between gap-4">
             <div class="flex items-center space-x-2.5 text-xs">
                 <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
@@ -107,7 +121,7 @@
                     <span id="bannerStatusSub" class="text-[10px] text-stone-500">Menghubungkan ke server Google Sheets</span>
                 </div>
             </div>
-            <div class="flex items-center space-x-3 w-36 sm:w-52 shrink-0">
+            <div class="flex items-center space-x-3 w-32 sm:w-52 shrink-0">
                 <div class="w-full bg-purple-100 rounded-full h-2 overflow-hidden border border-purple-200/70">
                     <div id="bannerGaugeFill" class="bg-gradient-to-r from-[#9333EA] to-[#14B8A6] h-full w-0 transition-all duration-300 rounded-full"></div>
                 </div>
@@ -119,7 +133,7 @@
     <!-- ========================================== -->
     <!-- VIEW 1: FORMULIR EVALUASI (DEFAULT)        -->
     <!-- ========================================== -->
-    <main id="viewForm" class="max-w-4xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
+    <main id="viewForm" class="max-w-4xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
 
         <!-- SETUP INPUT UTAMA (NAMA STAFF & FILTER BULAN) -->
         <section class="relative z-30 bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-4">
@@ -130,14 +144,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- PILIH / KETIK NAMA STAFF -->
                 <div class="relative" id="staffAutocompleteWrapper">
-                    <label class="block text-[11px] font-semibold text-stone-700 mb-1 flex items-center justify-between">
+                    <label class="block text-[11px] font-semibold text-stone-700 mb-1.5 flex items-center justify-between">
                         <span>Participants Name (Nama Peserta) <span class="text-rose-500">*</span></span>
                         <span id="masterLoadedCountBadge" class="text-[10px] font-bold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md border border-purple-200">Memuat daftar...</span>
                     </label>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-600 text-xs pointer-events-none"></i>
-                        <input type="text" id="staffInput" autocomplete="off" onfocus="openStaffSuggestions()" oninput="onStaffSearchInput()" placeholder="Ketik nama, NIK, atau toko peserta..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl pl-9 pr-9 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
-                        <button type="button" id="clearStaffBtn" onclick="clearStaffSearch()" title="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-purple-700 text-xs cursor-pointer">
+                        <input type="text" id="staffInput" autocomplete="off" onfocus="openStaffSuggestions()" oninput="onStaffSearchInput()" placeholder="Ketik nama, NIK, atau toko peserta..." class="turquoise-cream-input min-h-[46px] w-full border border-teal-300/90 rounded-xl pl-9 pr-11 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                        <button type="button" id="clearStaffBtn" onclick="clearStaffSearch()" title="Hapus pencarian" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-stone-400 hover:text-purple-700 text-sm cursor-pointer">
                             <i class="fa-solid fa-circle-xmark"></i>
                         </button>
                     </div>
@@ -147,8 +161,8 @@
 
                 <!-- FILTER BULAN UNTUK RIWAYAT -->
                 <div>
-                    <label class="block text-[11px] font-semibold text-stone-700 mb-1"><i class="fa-solid fa-filter text-teal-600 mr-1"></i> Periode Riwayat Evaluasi</label>
-                    <select id="filterBulan" onchange="updateStaffHistory()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <label class="block text-[11px] font-semibold text-stone-700 mb-1.5"><i class="fa-solid fa-filter text-teal-600 mr-1"></i> Periode Riwayat Evaluasi</label>
+                    <select id="filterBulan" onchange="updateStaffHistory()" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
@@ -183,6 +197,127 @@
             </div>
         </section>
 
+        <!-- RANDOM CHALLENGE OF THE DAY WHEEL (RODA UNDIAN TOPIK INTERAKTIF) -->
+        <section class="relative z-20 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF8] to-[#F0FDFA] border border-purple-200/90 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-200/70 pb-3 mb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wider">Daily Briefing Gamification</span>
+                        <span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">4 Topik EMS</span>
+                    </div>
+                    <h2 class="text-sm font-extrabold text-purple-900 mt-1 flex items-center">
+                        <i class="fa-solid fa-dharmachakra text-teal-600 mr-2"></i> Random Challenge of the Day
+                    </h2>
+                    <p class="text-[11px] text-stone-500">Putar roda undian untuk menentukan topik sesi secara adil sekaligus membuka panduan Show &amp; Tell / Feel–Because</p>
+                </div>
+                <button type="button" id="spinWheelBtn" onclick="spinChallengeWheel()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] hover:from-[#6B21A8] hover:to-[#0F766E] active:scale-95 text-white text-xs font-extrabold shadow-md shadow-purple-300/40 transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <i id="spinWheelBtnIcon" class="fa-solid fa-dice"></i>
+                    <span id="spinWheelBtnText">Putar Roda Tantangan</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- RODA UNDIAN INTERAKTIF -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center py-2">
+                    <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+                        <!-- Jarum Penunjuk Atas -->
+                        <div class="wheel-pointer absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
+                            <div class="w-0 h-0 border-l-[11px] border-l-transparent border-r-[11px] border-r-transparent border-t-[18px] border-t-amber-500"></div>
+                        </div>
+
+                        <!-- Piringan Roda SVG -->
+                        <div id="challengeWheelDisc" style="transform: rotate(0deg); transition: transform 3.6s cubic-bezier(0.15, 0.85, 0.22, 1);" class="w-full h-full rounded-full shadow-xl shadow-purple-300/45 border-4 border-[#FFFDF8] overflow-hidden relative">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <!-- Kuadran 0 (Top-Right: 0° - 90°): Demo Mac -->
+                                <path d="M100,100 L100,0 A100,100 0 0,1 200,100 Z" fill="#7E22CE"/>
+                                <!-- Kuadran 1 (Bottom-Right: 90° - 180°): Demo Apple Watch -->
+                                <path d="M100,100 L200,100 A100,100 0 0,1 100,200 Z" fill="#0D9488"/>
+                                <!-- Kuadran 2 (Bottom-Left: 180° - 270°): Demo Aksesoris -->
+                                <path d="M100,100 L100,200 A100,100 0 0,1 0,100 Z" fill="#9333EA"/>
+                                <!-- Kuadran 3 (Top-Left: 270° - 360°): Question Exercise -->
+                                <path d="M100,100 L0,100 A100,100 0 0,1 100,0 Z" fill="#0F766E"/>
+
+                                <!-- Garis Pemisah -->
+                                <line x1="100" y1="0" x2="100" y2="200" stroke="#FFFDF8" stroke-width="2"/>
+                                <line x1="0" y1="100" x2="200" y2="100" stroke="#FFFDF8" stroke-width="2"/>
+
+                                <!-- Label Kuadran -->
+                                <g fill="#FFFFFF" font-size="9.5" font-weight="800" text-anchor="middle">
+                                    <text x="142" y="52" transform="rotate(45 142 52)">1. Demo</text>
+                                    <text x="134" y="63" transform="rotate(45 134 63)">Mac</text>
+
+                                    <text x="142" y="142" transform="rotate(135 142 142)">2. Apple</text>
+                                    <text x="134" y="153" transform="rotate(135 134 153)">Watch</text>
+
+                                    <text x="58" y="146" transform="rotate(225 58 146)">3. Demo</text>
+                                    <text x="66" y="157" transform="rotate(225 66 157)">Aksesoris</text>
+
+                                    <text x="58" y="54" transform="rotate(315 58 54)">4. Question</text>
+                                    <text x="66" y="65" transform="rotate(315 66 65)">Exercise</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Tombol Tengah Roda (Tap juga bisa memutar) -->
+                        <button type="button" onclick="spinChallengeWheel()" aria-label="Putar Roda" class="absolute z-10 w-14 h-14 rounded-full bg-[#FFFDF8] border-4 border-amber-400 shadow-lg flex flex-col items-center justify-center text-purple-900 hover:scale-105 active:scale-95 transition cursor-pointer">
+                            <span class="text-[9px] font-black tracking-tighter uppercase leading-none">SPIN</span>
+                            <i class="fa-solid fa-bolt text-amber-500 text-xs mt-0.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- HASIL UNDIAN & PANDUAN MISI + TIPS PENILAIAN -->
+                <div class="md:col-span-7 bg-[#FFFDF8] border border-purple-200/80 rounded-2xl p-4 space-y-3 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-2.5">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Topik Tantangan Terpilih</span>
+                            <h3 id="wheelResultTitle" class="text-sm sm:text-base font-extrabold text-purple-900">Belum diputar — klik "Putar Roda Tantangan"</h3>
+                        </div>
+                        <span id="wheelResultOptionBadge" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 text-[10px] font-extrabold">Siap Diacak</span>
+                    </div>
+
+                    <div id="wheelMissionBox" class="space-y-2 text-xs text-stone-700">
+                        <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/80">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 block mb-0.5">
+                                <i class="fa-solid fa-bullseye mr-1"></i> Misi Praktik (Maks. 5 Menit):
+                            </span>
+                            <p id="wheelMissionText" class="text-[11px] leading-relaxed text-stone-700">
+                                Putar roda untuk mendapatkan skenario demo produk atau latihan probing pelanggan secara acak, lalu kartu module di bawah akan otomatis terpilih.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div class="p-2.5 rounded-xl bg-[#FAF5FF] border border-purple-200/80">
+                                <span class="text-[10px] font-extrabold text-purple-800 block mb-0.5">
+                                    <i class="fa-solid fa-hand-sparkles mr-1 text-purple-600"></i> Tips Show &amp; Tell
+                                </span>
+                                <p id="wheelShowTellTip" class="text-[11px] text-stone-600 leading-snug">
+                                    Operasikan unit secara langsung di depan pelanggan sambil menunjukkan langkah praktisnya.
+                                </p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                                <span class="text-[10px] font-extrabold text-amber-900 block mb-0.5">
+                                    <i class="fa-solid fa-heart-pulse mr-1 text-amber-600"></i> Tips Feel – Because
+                                </span>
+                                <p id="wheelFeelBecauseTip" class="text-[11px] text-stone-600 leading-snug">
+                                    &quot;Anda akan merasa [Manfaat Nyata], karena [Alasan Teknis Fitur].&quot;
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <span id="wheelAutoApplyNote" class="text-[10px] font-semibold text-teal-700 hidden">
+                            <i class="fa-solid fa-circle-check mr-1"></i>Kartu module di bawah otomatis terpilih!
+                        </span>
+                        <button type="button" id="wheelApplyManualBtn" onclick="applyWheelResultToModule()" class="hidden min-h-[40px] px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-bold transition cursor-pointer ml-auto">
+                            <i class="fa-solid fa-arrow-down mr-1"></i>Pilih Kartu Module Ini
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- FORMULIR INPUT EVALUASI EMS -->
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-5">
             <div class="flex items-center justify-between border-b border-purple-100 pb-3">
@@ -194,7 +329,7 @@
 
             <!-- 4 PILIHAN MODULE (TOPIC) + KAMERA AUTO-RESIZE 720p -->
             <div>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
                     <div>
                         <label class="block text-xs font-bold text-stone-800 flex items-center">
                             <i class="fa-solid fa-layer-group text-purple-700 mr-1.5"></i> Topic / Module &amp; Dokumentasi Foto <span class="text-rose-500 ml-1">*</span>
@@ -207,7 +342,7 @@
                         <span id="selectedModuleIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200">
                             Belum ada module dipilih
                         </span>
-                        <button type="button" id="resetModuleChoiceBtn" onclick="resetModuleSelection()" class="hidden text-[10px] font-bold text-teal-700 hover:text-purple-800 underline cursor-pointer">
+                        <button type="button" id="resetModuleChoiceBtn" onclick="resetModuleSelection()" class="hidden min-h-[36px] px-2 text-[11px] font-bold text-teal-700 hover:text-purple-800 underline cursor-pointer">
                             Ganti Module
                         </button>
                     </div>
@@ -218,7 +353,7 @@
                     <div data-module-card="Demo Mac" onclick="selectEmsModule('Demo Mac')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Mac" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-laptop"></i>
                             </span>
                             <div>
@@ -228,15 +363,15 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Mac" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Mac', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Mac')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <button type="button" onclick="triggerModuleCamera('Demo Mac')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
                                 <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Mac" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Mac" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
                                     <span id="photoMeta_Demo_Mac" class="text-teal-700 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Mac')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                    <button type="button" onclick="removeModulePhoto('Demo Mac')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
@@ -246,7 +381,7 @@
                     <div data-module-card="Demo Apple Watch" onclick="selectEmsModule('Demo Apple Watch')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Apple Watch" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-clock"></i>
                             </span>
                             <div>
@@ -256,15 +391,15 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Apple_Watch" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Apple Watch', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Apple Watch')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <button type="button" onclick="triggerModuleCamera('Demo Apple Watch')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
                                 <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Apple_Watch" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Apple_Watch" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
                                     <span id="photoMeta_Demo_Apple_Watch" class="text-teal-700 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Apple Watch')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                    <button type="button" onclick="removeModulePhoto('Demo Apple Watch')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
@@ -274,7 +409,7 @@
                     <div data-module-card="Demo Aksesoris" onclick="selectEmsModule('Demo Aksesoris')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Aksesoris" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-headphones"></i>
                             </span>
                             <div>
@@ -284,15 +419,15 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Aksesoris" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Aksesoris', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Aksesoris')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <button type="button" onclick="triggerModuleCamera('Demo Aksesoris')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
                                 <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Aksesoris" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Aksesoris" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
                                     <span id="photoMeta_Demo_Aksesoris" class="text-teal-700 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Aksesoris')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                    <button type="button" onclick="removeModulePhoto('Demo Aksesoris')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
@@ -302,7 +437,7 @@
                     <div data-module-card="Question Exercise" onclick="selectEmsModule('Question Exercise')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Question Exercise" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-circle-question"></i>
                             </span>
                             <div>
@@ -312,15 +447,15 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Question_Exercise" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Question Exercise', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Question Exercise')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <button type="button" onclick="triggerModuleCamera('Question Exercise')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
                                 <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Question_Exercise" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Question_Exercise" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
                                     <span id="photoMeta_Question_Exercise" class="text-teal-700 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Question Exercise')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                    <button type="button" onclick="removeModulePhoto('Question Exercise')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
@@ -335,7 +470,7 @@
                         <span><i class="fa-solid fa-user-tie text-purple-700 mr-1.5"></i> Nama Assessor / Trainer <span class="text-rose-500">*</span></span>
                         <span id="assessorAutoBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold">Auto-fill</span>
                     </label>
-                    <input type="text" id="assessorInput" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="openAssessorSuggestions()" placeholder="Otomatis terisi atau ketik nama..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <input type="text" id="assessorInput" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="openAssessorSuggestions()" placeholder="Otomatis terisi atau ketik nama..." class="turquoise-cream-input min-h-[46px] w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                     <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#FFFDF8] border border-purple-300 rounded-2xl shadow-2xl shadow-purple-400/20 max-h-56 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
@@ -344,7 +479,7 @@
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
                         <i class="fa-solid fa-calendar-days text-teal-600 mr-1.5"></i> Tanggal Kegiatan <span class="text-rose-500 ml-1">*</span>
                     </label>
-                    <input type="date" id="dateInput" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-purple-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <input type="date" id="dateInput" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-purple-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                 </div>
 
                 <div>
@@ -352,7 +487,7 @@
                         <span><i class="fa-solid fa-star-half-stroke text-amber-500 mr-1.5"></i> Score (10 – 100) <span class="text-rose-500 ml-1">*</span></span>
                         <span id="scoreStatusBadge" class="text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200">Pilih Skor</span>
                     </label>
-                    <select id="scoreSelect" onchange="updateScoreBadge()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <select id="scoreSelect" onchange="updateScoreBadge()" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                         <option value="" selected disabled>-- Pilih Score (10 - 100) --</option>
                         <option value="100">100 — Istimewa (Sangat Lancar &amp; Natural)</option>
                         <option value="90">90 — Sangat Baik (Lancar &amp; Komunikatif)</option>
@@ -373,7 +508,7 @@
                 <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
                     <i class="fa-solid fa-comment-dots text-purple-700 mr-1.5"></i> Any Comment <span class="text-rose-500 ml-1">*</span>
                 </label>
-                <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="turquoise-cream-input min-h-[46px] w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
             </div>
 
             <!-- TERMS & CONDITIONS (TnC) BOX -->
@@ -449,8 +584,8 @@
                     </div>
                 </div>
 
-                <label for="tncCheckbox" class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-[#FFFDF7] border border-purple-200 hover:border-teal-500 transition cursor-pointer select-none">
-                    <input type="checkbox" id="tncCheckbox" onchange="toggleSubmitButtonState()" class="mt-0.5 w-4 h-4 rounded text-teal-600 border-purple-300 focus:ring-teal-300 cursor-pointer accent-teal-600">
+                <label for="tncCheckbox" class="min-h-[48px] flex items-center space-x-3 p-3 rounded-xl bg-[#FFFDF7] border border-purple-200 hover:border-teal-500 transition cursor-pointer select-none">
+                    <input type="checkbox" id="tncCheckbox" onchange="toggleSubmitButtonState()" class="w-5 h-5 shrink-0 rounded text-teal-600 border-purple-300 focus:ring-teal-300 cursor-pointer accent-teal-600">
                     <span class="text-xs font-bold text-stone-800 leading-snug">
                         Saya memahami TnC ini <span class="text-stone-500 font-normal">(dan menyatakan bahwa penilaian ini dilakukan sesuai standar Ecosystem Mastery Session 2026)</span>
                     </span>
@@ -458,7 +593,7 @@
             </div>
 
             <!-- TOMBOL SUBMIT -->
-            <button type="button" id="submitBtn" onclick="submitAssessment()" disabled class="w-full bg-gradient-to-r from-[#8B5CF6] via-[#7E22CE] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-purple-300/40 flex items-center justify-center space-x-2 cursor-pointer text-xs">
+            <button type="button" id="submitBtn" onclick="submitAssessment()" disabled class="min-h-[48px] w-full bg-gradient-to-r from-[#8B5CF6] via-[#7E22CE] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-purple-300/40 flex items-center justify-center space-x-2 cursor-pointer text-xs sm:text-sm">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Simpan Hasil Evaluasi EMS ke Database</span>
             </button>
@@ -473,16 +608,19 @@
         <section class="bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3">
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-extrabold uppercase tracking-wider">Rekap Harian</span>
                         <span id="discMonthBadge" class="text-[11px] font-bold text-purple-700">-</span>
+                        <span id="discTargetBadge" class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">
+                            <i class="fa-solid fa-bullseye mr-1 text-amber-700"></i>Target: - Sesi
+                        </span>
                     </div>
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
                         <i class="fa-solid fa-calendar-check mr-2 text-teal-600"></i> Kedisiplinan Bulanan (Geser Kanan untuk Tanggal)
                     </h2>
-                    <p class="text-[11px] text-stone-500">Jumlah hari otomatis menyesuaikan bulan yang dipilih tanpa mengganggu tampilan saat pindah bulan</p>
+                    <p class="text-[11px] text-stone-500">Target bulanan otomatis dihitung: <strong>Jumlah Hari Kalender × 2 Sesi</strong> (fleksibel dijalankan pagi/siang)</p>
                 </div>
-                <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer shrink-0">
+                <button type="button" onclick="fetchDataFromSheet()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 active:scale-95 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer shrink-0">
                     <i class="fa-solid fa-arrows-rotate mr-1.5 text-teal-600"></i>Sync Data
                 </button>
             </div>
@@ -490,7 +628,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Pilih Bulan</label>
-                    <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
@@ -498,20 +636,20 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Filter Toko</label>
-                    <select id="discStoreSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="discStoreSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Mode Tampilan</label>
-                    <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                        <option value="store" selected>Per Toko (Store — Rekomendasi Target)</option>
                         <option value="staff">Per Peserta (Staff)</option>
-                        <option value="store">Per Toko (Store)</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Nama / Toko</label>
-                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
+                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="turquoise-cream-input min-h-[44px] w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                 </div>
             </div>
 
@@ -538,10 +676,10 @@
     <!-- ========================================== -->
     <!-- VIEW 2: EXECUTIVE DASHBOARD (MANAJEMEN)    -->
     <!-- ========================================== -->
-    <main id="viewSummary" class="hidden max-w-6xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
+    <main id="viewSummary" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
 
         <!-- CONTROL TOWER FILTER BAR & EXPORT TOOLBAR -->
-        <section class="relative z-30 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
+        <section class="relative z-30 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3.5">
                 <div>
                     <div class="flex items-center space-x-2">
@@ -551,25 +689,25 @@
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
                         <i class="fa-solid fa-chart-line mr-2 text-purple-700"></i> EMS (Ecosystem Mastery System) — Executive Control Tower
                     </h2>
-                    <p class="text-[11px] text-stone-500">Monitoring kepatuhan harian, rata-rata skor kompetensi, ranking toko/trainer, dan prioritas retraining</p>
+                    <p class="text-[11px] text-stone-500">Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), rata-rata skor, dan prioritas retraining</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
-                    <button type="button" onclick="resetAllDashboardFilters()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer flex items-center">
+                    <button type="button" onclick="resetAllDashboardFilters()" class="min-h-[44px] sm:min-h-[38px] px-3 py-2 sm:py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer flex items-center">
                         <i class="fa-solid fa-rotate-left mr-1.5 text-amber-700"></i> Reset Filter
                     </button>
 
-                    <button type="button" onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-xs font-bold transition cursor-pointer flex items-center">
+                    <button type="button" onclick="copyExecutiveSummary()" class="min-h-[44px] sm:min-h-[38px] px-3 py-2 sm:py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 active:scale-95 border border-purple-200 text-purple-800 text-xs font-bold transition cursor-pointer flex items-center">
                         <i class="fa-solid fa-copy mr-1.5 text-purple-700"></i> Salin Laporan WA
                     </button>
 
                     <!-- DROPDOWN MENU EXPORT EXCEL -->
                     <div class="relative z-50" id="exportDropdownWrapper">
-                        <button type="button" onclick="toggleExportMenu()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] text-white text-xs font-bold transition cursor-pointer flex items-center shadow-md shadow-purple-300/40">
+                        <button type="button" onclick="toggleExportMenu()" class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] active:scale-95 text-white text-xs font-bold transition cursor-pointer flex items-center shadow-md shadow-purple-300/40">
                             <i class="fa-solid fa-file-excel mr-1.5"></i> Export Excel
                             <i class="fa-solid fa-chevron-down ml-1.5 text-[10px]"></i>
                         </button>
-                        <div id="exportMenuDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-[#FFFDF8] border border-purple-200 shadow-2xl shadow-purple-400/25 z-[999] overflow-hidden text-xs">
+                        <div id="exportMenuDropdown" class="hidden absolute right-0 mt-2 w-68 rounded-xl bg-[#FFFDF8] border border-purple-200 shadow-2xl shadow-purple-400/25 z-[999] overflow-hidden text-xs">
                             <div class="px-3 py-2 bg-purple-50 border-b border-purple-100 text-[10px] font-bold uppercase tracking-wider text-purple-800">
                                 Unduh Laporan Manajemen (.xlsx)
                             </div>
@@ -577,14 +715,14 @@
                                 <i class="fa-solid fa-layer-group text-purple-700 mt-0.5"></i>
                                 <div>
                                     <div class="font-bold text-stone-800">Executive Pack Lengkap (5 Sheet)</div>
-                                    <div class="text-[10px] text-stone-500">Summary, Matriks Toko, Matriks Peserta, Retraining &amp; Log</div>
+                                    <div class="text-[10px] text-stone-500">Summary, Matriks Toko vs Target, Peserta, Retraining &amp; Log</div>
                                 </div>
                             </button>
                             <button type="button" onclick="exportExcel('store_matrix')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
                                 <i class="fa-solid fa-store text-teal-600 mt-0.5"></i>
                                 <div>
-                                    <div class="font-bold text-stone-800">Leaderboard &amp; Matriks Toko</div>
-                                    <div class="text-[10px] text-stone-500">Pass rate, rata-rata skor &amp; kelengkapan modul</div>
+                                    <div class="font-bold text-stone-800">Leaderboard &amp; Matriks Toko vs Target</div>
+                                    <div class="text-[10px] text-stone-500">Actual/Target sesi, sisa sesi, pass rate &amp; rata-rata skor</div>
                                 </div>
                             </button>
                             <button type="button" onclick="exportExcel('staff_matrix')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
@@ -607,10 +745,10 @@
             </div>
 
             <!-- FILTER DASHBOARD -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-regular fa-calendar text-purple-700 mr-1"></i>Periode Bulan</label>
-                    <select id="sumFilterMonth" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="sumFilterMonth" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
@@ -620,28 +758,28 @@
 
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-store text-teal-600 mr-1"></i>Toko (Store)</label>
-                    <select id="sumFilterStore" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="sumFilterStore" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-chalkboard-user text-teal-600 mr-1"></i>Trainer / Assessor</label>
-                    <select id="sumFilterTrainer" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="sumFilterTrainer" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Trainer / Assessor</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-layer-group text-purple-700 mr-1"></i>Topic / Module</label>
-                    <select id="sumFilterTopic" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="sumFilterTopic" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Module</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-shield-halved text-teal-600 mr-1"></i>Status Kompetensi</label>
-                    <select id="sumFilterStatus" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="sumFilterStatus" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Status (Passed &amp; Retrain)</option>
                         <option value="PASSED">Hanya PASSED (Skor 80 ke atas)</option>
                         <option value="RETRAINING">Hanya RETRAINING (Skor di bawah 80)</option>
@@ -650,65 +788,75 @@
             </div>
         </section>
 
-        <!-- 5 EXECUTIVE KPI CARDS -->
-        <section class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-200/90 rounded-2xl p-4 shadow-md shadow-purple-200/20">
+        <!-- 6 EXECUTIVE KPI CARDS (TERMASUK CAPAIAN TARGET BULANAN) -->
+        <section class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-200/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-purple-200/20">
                 <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
                     <span>Total Sesi EMS</span>
                     <i class="fa-solid fa-file-signature text-purple-700"></i>
                 </div>
-                <div id="kpiTotalSessions" class="text-2xl font-extrabold text-stone-900">0</div>
+                <div id="kpiTotalSessions" class="text-xl sm:text-2xl font-extrabold text-stone-900">0</div>
                 <div id="kpiUniqueStaff" class="text-[10px] text-stone-600 mt-1">0 peserta unik</div>
             </div>
 
-            <div class="bg-[#FFFDF4]/95 backdrop-blur-sm border border-amber-200/90 rounded-2xl p-4 shadow-md shadow-amber-200/20">
+            <!-- KPI CAPAIAN TARGET BULANAN (JUMLAH HARI x 2 SESI) -->
+            <div class="bg-gradient-to-br from-[#F0FDFA] to-[#FFFDF4] backdrop-blur-sm border border-teal-300/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-teal-200/25">
+                <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
+                    <span>Capaian Target</span>
+                    <i class="fa-solid fa-bullseye text-teal-600"></i>
+                </div>
+                <div id="kpiTargetAchievementPct" class="text-xl sm:text-2xl font-extrabold text-teal-700">0%</div>
+                <div id="kpiTargetActualVsQuota" class="text-[10px] font-semibold text-stone-700 mt-1">0 / 0 sesi</div>
+            </div>
+
+            <div class="bg-[#FFFDF4]/95 backdrop-blur-sm border border-amber-200/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-amber-200/20">
                 <div class="flex items-center justify-between text-amber-900 text-[11px] font-bold mb-1">
                     <span>Rata-rata Skor</span>
                     <i class="fa-solid fa-star text-amber-500"></i>
                 </div>
-                <div id="kpiAvgScore" class="text-2xl font-extrabold text-amber-700">0.0</div>
+                <div id="kpiAvgScore" class="text-xl sm:text-2xl font-extrabold text-amber-700">0.0</div>
                 <div id="kpiScoreRange" class="text-[10px] text-stone-600 mt-1">Skala 10 – 100</div>
             </div>
 
-            <div class="bg-[#F0FDFA]/95 backdrop-blur-sm border border-teal-200/90 rounded-2xl p-4 shadow-md shadow-teal-200/20">
+            <div class="bg-[#F0FDFA]/95 backdrop-blur-sm border border-teal-200/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-teal-200/20">
                 <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
                     <span>Pass Rate (80+)</span>
                     <i class="fa-solid fa-award text-teal-600"></i>
                 </div>
-                <div id="kpiPassRate" class="text-2xl font-extrabold text-teal-700">0%</div>
+                <div id="kpiPassRate" class="text-xl sm:text-2xl font-extrabold text-teal-700">0%</div>
                 <div id="kpiPassedCount" class="text-[10px] text-stone-600 mt-1">0 sesi lulus</div>
             </div>
 
-            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-300/80 rounded-2xl p-4 shadow-md shadow-purple-200/20">
+            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-300/80 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-purple-200/20">
                 <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
                     <span>Perlu Retraining</span>
                     <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
                 </div>
-                <div id="kpiRetrainingCount" class="text-2xl font-extrabold text-purple-700">0</div>
+                <div id="kpiRetrainingCount" class="text-xl sm:text-2xl font-extrabold text-purple-700">0</div>
                 <div id="kpiRetrainingPct" class="text-[10px] text-stone-600 mt-1">0% dari total sesi</div>
             </div>
 
-            <div class="col-span-2 sm:col-span-1 bg-[#FFFDF4]/95 backdrop-blur-sm border border-teal-200/80 rounded-2xl p-4 shadow-md shadow-teal-200/20">
+            <div class="bg-[#FFFDF4]/95 backdrop-blur-sm border border-teal-200/80 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-teal-200/20">
                 <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
                     <span>Partisipasi Toko</span>
                     <i class="fa-solid fa-store text-teal-600"></i>
                 </div>
-                <div id="kpiStoreCoverage" class="text-2xl font-extrabold text-teal-700">0%</div>
+                <div id="kpiStoreCoverage" class="text-xl sm:text-2xl font-extrabold text-teal-700">0%</div>
                 <div id="kpiStoreDetail" class="text-[10px] text-stone-600 mt-1">0 / 0 toko aktif</div>
             </div>
         </section>
 
-        <!-- TABEL ANALISIS UTAMA: MATRIKS TOKO | MATRIKS PESERTA | LOG EVALUASI LENGKAP -->
-        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
+        <!-- TABEL ANALISIS UTAMA: MATRIKS TOKO VS TARGET | MATRIKS PESERTA | LOG EVALUASI LENGKAP -->
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3">
-                <div class="flex flex-wrap bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 gap-1">
-                    <button type="button" onclick="switchMatrixMode('store')" id="btnMatrixStore" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs">
-                        <i class="fa-solid fa-store mr-1.5"></i>Matriks Toko
+                <div class="flex flex-wrap bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 gap-1 w-full sm:w-auto">
+                    <button type="button" onclick="switchMatrixMode('store')" id="btnMatrixStore" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs">
+                        <i class="fa-solid fa-store mr-1.5"></i>Matriks Toko vs Target
                     </button>
-                    <button type="button" onclick="switchMatrixMode('staff')" id="btnMatrixStaff" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
+                    <button type="button" onclick="switchMatrixMode('staff')" id="btnMatrixStaff" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
                         <i class="fa-solid fa-user-check mr-1.5"></i>Matriks Peserta
                     </button>
-                    <button type="button" onclick="switchMatrixMode('log')" id="btnMatrixLog" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
+                    <button type="button" onclick="switchMatrixMode('log')" id="btnMatrixLog" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
                         <i class="fa-solid fa-list-check mr-1.5"></i>Log Detail Evaluasi
                     </button>
                 </div>
@@ -721,14 +869,14 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
-                <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                     <div class="relative w-full sm:w-72">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-teal-600 text-xs"></i>
-                        <input type="text" id="matrixSearchInput" onkeyup="renderActiveMatrix()" placeholder="Cari toko, peserta, atau trainer..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-teal-600 text-xs"></i>
+                        <input type="text" id="matrixSearchInput" onkeyup="renderActiveMatrix()" placeholder="Cari toko, peserta, atau trainer..." class="turquoise-cream-input min-h-[44px] sm:min-h-[38px] w-full border border-teal-300/90 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                     </div>
-                    <label class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-stone-700 bg-[#FAF5FF] px-2.5 py-1.5 rounded-xl border border-purple-200/80 cursor-pointer whitespace-nowrap">
-                        <input type="checkbox" id="onlyRetrainMatrixCb" onchange="renderActiveMatrix()" class="accent-teal-600 cursor-pointer">
+                    <label class="min-h-[44px] sm:min-h-[38px] inline-flex items-center space-x-2 text-[11px] font-semibold text-stone-700 bg-[#FAF5FF] px-3 py-1.5 rounded-xl border border-purple-200/80 cursor-pointer whitespace-nowrap">
+                        <input type="checkbox" id="onlyRetrainMatrixCb" onchange="renderActiveMatrix()" class="w-4 h-4 accent-teal-600 cursor-pointer">
                         <span>Hanya Perlu Retraining</span>
                     </label>
                 </div>
@@ -746,7 +894,7 @@
         </section>
 
         <!-- ACTIONABLE WATCHLIST -->
-        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-3">
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                     <h3 class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center">
@@ -782,8 +930,8 @@
     <!-- ========================================== -->
     <!-- VIEW 3: FOTO GALERI DOKUMENTASI EMS        -->
     <!-- ========================================== -->
-    <main id="viewGallery" class="hidden max-w-6xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
-        <section class="bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
+    <main id="viewGallery" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
+        <section class="bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3.5">
                 <div>
                     <div class="flex items-center space-x-2">
@@ -796,11 +944,11 @@
                     <p class="text-[11px] text-stone-500">Menampilkan foto sesi yang tersimpan di Google Drive maupun foto yang baru diambil pada sesi ini</p>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="resetGalleryFilters()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button type="button" onclick="resetGalleryFilters()" class="min-h-[44px] sm:min-h-[38px] flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
                         <i class="fa-solid fa-rotate-left mr-1"></i>Reset
                     </button>
-                    <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] text-white text-xs font-bold transition cursor-pointer shadow-sm">
+                    <button type="button" onclick="fetchDataFromSheet()" class="min-h-[44px] sm:min-h-[38px] flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] active:scale-95 text-white text-xs font-bold transition cursor-pointer shadow-sm">
                         <i class="fa-solid fa-arrows-rotate mr-1"></i>Sync Foto
                     </button>
                 </div>
@@ -809,7 +957,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Periode Bulan</label>
-                    <select id="galFilterMonth" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="galFilterMonth" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Periode</option>
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
@@ -818,7 +966,7 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Module / Topic</label>
-                    <select id="galFilterTopic" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="galFilterTopic" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Module</option>
                         <option value="Demo Mac">Demo Mac</option>
                         <option value="Demo Apple Watch">Demo Apple Watch</option>
@@ -828,13 +976,13 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Toko (Store)</label>
-                    <select id="galFilterStore" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                    <select id="galFilterStore" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Peserta / Trainer</label>
-                    <input type="text" id="galSearchInput" oninput="renderPhotoGallery()" placeholder="Ketik nama peserta atau trainer..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
+                    <input type="text" id="galSearchInput" oninput="renderPhotoGallery()" placeholder="Ketik nama peserta atau trainer..." class="turquoise-cream-input min-h-[44px] w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                 </div>
             </div>
         </section>
@@ -843,15 +991,112 @@
         </section>
     </main>
 
+    <!-- ======================================================== -->
+    <!-- MODAL KONFIRMASI SUBMIT MODERN (PENGGANTI alert() BROWSER)-->
+    <!-- ======================================================== -->
+    <div id="submitConfirmModal" class="hidden fixed inset-0 z-[110] bg-stone-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSubmitConfirmModal()">
+        <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
+            <!-- Header Modal -->
+            <div class="px-5 py-4 bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-100 block">Evaluasi EMS Terkirim</span>
+                        <h3 class="text-sm sm:text-base font-extrabold leading-tight">Ringkasan Penilaian Sesi</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSubmitConfirmModal()" aria-label="Tutup modal" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Body Ringkasan -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
+                <!-- Status Badge & Skor -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF5FF] to-[#F0FDFA] border border-purple-200/80">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Status Kompetensi</span>
+                        <span id="confirmModalStatusBadge" class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300">
+                            <i class="fa-solid fa-award"></i> PASSED
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Skor Evaluasi</span>
+                        <span id="confirmModalScore" class="text-2xl font-extrabold text-purple-900">100</span>
+                    </div>
+                </div>
+
+                <!-- Grid Detail Peserta -->
+                <div class="grid grid-cols-2 gap-2.5 bg-[#FFFDF7] border border-purple-100 rounded-2xl p-3.5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-[10px] text-stone-400 block">Nama Peserta</span>
+                        <strong id="confirmModalName" class="text-stone-900 text-xs font-extrabold block truncate">-</strong>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-[10px] text-stone-400 block">Toko (Store)</span>
+                        <strong id="confirmModalStore" class="text-teal-800 text-xs font-bold block truncate">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-stone-400 block">Topic / Module</span>
+                        <strong id="confirmModalModule" class="text-purple-800 text-xs font-bold block">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-stone-400 block">Tanggal Kegiatan</span>
+                        <strong id="confirmModalDate" class="text-stone-800 text-xs font-bold block">-</strong>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="text-[10px] text-stone-400 block">Assessor / Trainer</span>
+                        <strong id="confirmModalAssessor" class="text-stone-800 text-xs font-semibold block">-</strong>
+                    </div>
+                    <div class="col-span-2 pt-1.5 border-t border-purple-100">
+                        <span class="text-[10px] text-stone-400 block">Any Comment</span>
+                        <p id="confirmModalComment" class="text-stone-700 italic text-[11px] mt-0.5">-</p>
+                    </div>
+                </div>
+
+                <!-- Preview Foto 720p -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-stone-700"><i class="fa-solid fa-image text-teal-600 mr-1"></i> Dokumentasi Foto Sesi (JPEG 720p)</span>
+                        <span id="confirmModalPhotoMeta" class="text-[10px] font-semibold text-teal-700">720p Ready</span>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-purple-200 bg-stone-900 max-h-48 flex items-center justify-center">
+                        <img id="confirmModalPhotoPreview" src="" alt="Preview Foto 720p" class="w-full max-h-48 object-cover">
+                    </div>
+                </div>
+
+                <!-- Info Verifikasi No-CORS -->
+                <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-[11px] text-amber-900 leading-relaxed flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
+                    <span>Data telah dikirim ke Google Sheets. Gunakan tombol <strong>Refresh &amp; Verifikasi</strong> untuk memastikan baris terbaru sudah masuk ke riwayat dan dashboard.</span>
+                </div>
+            </div>
+
+            <!-- Footer Tombol Aksi -->
+            <div class="p-4 bg-[#FAF5FF] border-t border-purple-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
+                <button type="button" onclick="confirmModalRefreshAndVerify()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Refresh &amp; Verifikasi</span>
+                </button>
+                <button type="button" onclick="confirmModalResetForNextParticipant()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7E22CE] hover:from-[#7E22CE] hover:to-[#6B21A8] active:scale-95 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Input Peserta Lain</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL LIGHTBOX FOTO GALERI -->
-    <div id="photoLightboxModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="closePhotoLightbox()">
+    <div id="photoLightboxModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="closePhotoLightbox()">
         <div class="bg-[#FFFDF8] rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-200" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-4 py-3 bg-[#FAF5FF] border-b border-purple-200">
-                <div>
-                    <h4 id="lightboxTitle" class="text-xs font-extrabold text-stone-800">Preview Foto Dokumentasi</h4>
-                    <p id="lightboxSubtitle" class="text-[10px] text-stone-500">-</p>
+                <div class="min-w-0 pr-2">
+                    <h4 id="lightboxTitle" class="text-xs font-extrabold text-stone-800 truncate">Preview Foto Dokumentasi</h4>
+                    <p id="lightboxSubtitle" class="text-[10px] text-stone-500 truncate">-</p>
                 </div>
-                <button type="button" onclick="closePhotoLightbox()" class="w-7 h-7 rounded-lg bg-[#FFFDF7] hover:bg-purple-100 text-stone-600 flex items-center justify-center cursor-pointer border border-purple-200">
+                <button type="button" onclick="closePhotoLightbox()" class="min-w-[40px] min-h-[40px] rounded-xl bg-[#FFFDF7] hover:bg-purple-100 text-stone-600 flex items-center justify-center cursor-pointer border border-purple-200 shrink-0">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
@@ -860,7 +1105,7 @@
             </div>
             <div class="px-4 py-3 bg-[#FFFDF8] flex items-center justify-between gap-3 text-xs">
                 <span id="lightboxNote" class="text-stone-600 italic truncate">-</span>
-                <a id="lightboxDriveLink" href="#" target="_blank" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] transition">
+                <a id="lightboxDriveLink" href="#" target="_blank" class="hidden shrink-0 min-h-[40px] inline-flex items-center px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] transition">
                     <i class="fa-brands fa-google-drive mr-1"></i>Buka di Drive
                 </a>
             </div>
@@ -871,6 +1116,38 @@
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzv3FjH3kfKuvvVxglgmi1gb7PZNMSTgyca3hMkC0ni0U6nGhl7hP8pBRiQ4rOq5c0SQg/exec";
 
         const DEFAULT_TOPICS = ["Demo Mac", "Demo Apple Watch", "Demo Aksesoris", "Question Exercise"];
+
+        // Data tantangan roda undian interaktif
+        const CHALLENGE_WHEEL_TOPICS = [
+            {
+                module: "Demo Mac",
+                optionLabel: "Opsi A — Demo Produk",
+                mission: "Demonstrasikan 1 fitur ekosistem Mac (misal: Handoff, Universal Clipboard, AirDrop, atau efisiensi baterai Apple Silicon) secara langsung pada unit dalam waktu maksimal 5 menit.",
+                showTell: "Operasikan iPhone/Mac secara langsung: tunjukkan proses copy-paste lintas perangkat atau buka aplikasi berat tanpa lag.",
+                feelBecause: "\"Anda akan merasa alur kerja jauh lebih cepat dan bebas dari kabel, karena ekosistem macOS & Apple Silicon terintegrasi otomatis.\""
+            },
+            {
+                module: "Demo Apple Watch",
+                optionLabel: "Opsi A — Demo Produk",
+                mission: "Demonstrasikan fitur kesehatan, kebugaran, atau konektivitas Apple Watch (misal: ECG, Workout Ring, atau Camera Remote) secara interaktif dan natural dalam 5 menit.",
+                showTell: "Tunjukkan langsung tampilan sensor/Digital Crown atau notifikasi cepat di pergelangan tangan tanpa harus mengeluarkan iPhone.",
+                feelBecause: "\"Anda akan merasa lebih tenang memantau kesehatan harian setiap saat, karena sensor Apple Watch membaca data tubuh secara real-time.\""
+            },
+            {
+                module: "Demo Aksesoris",
+                optionLabel: "Opsi A — Demo Produk",
+                mission: "Demonstrasikan nilai tambah aksesoris resmi Apple (misal: AirPods ANC/Transparency, MagSafe, atau Apple Pencil) sebagai pelengkap utama perangkat pelanggan.",
+                showTell: "Peragakan kemudahan pairing instan AirPods atau tempelan magnetik MagSafe yang presisi langsung di depan pelanggan.",
+                feelBecause: "\"Anda akan merasa jauh lebih fokus dan praktis saat beraktivitas di luar, karena teknologi Active Noise Cancellation & chip Apple bekerja otomatis.\""
+            },
+            {
+                module: "Question Exercise",
+                optionLabel: "Opsi B — Probing Pelanggan",
+                mission: "Susun dan praktikkan minimal 3 pertanyaan probing terbuka (Open-Ended Questions) untuk menggali kebutuhan harian, perangkat lama, dan ekspektasi pelanggan sebelum merekomendasikan produk.",
+                showTell: "Ajukan pertanyaan berurutan dari aktivitas utama → kendala perangkat saat ini → ekspektasi mobilitas dengan nada ramah dan mendengarkan aktif.",
+                feelBecause: "\"Anda akan merasa rekomendasi kami benar-benar pas dengan kebutuhan Anda, karena setiap fitur yang kami pilih menjawab rutinitas harian Anda.\""
+            }
+        ];
 
         let masterEmployees = [];
         let masterBankFitur = [];
@@ -886,6 +1163,10 @@
         let currentStaffMatrixRows = [];
         let latestSummarySnapshot = "";
 
+        let wheelRotationDeg = 0;
+        let isWheelSpinning = false;
+        let lastSpunModule = "";
+
         let gaugeTimer = null;
         let gaugePercent = 0;
         let isFetching = false;
@@ -898,6 +1179,50 @@
             return `${y}-${m}-${d}`;
         }
 
+        // Helper Target Bulanan Otomatis: Jumlah Hari Kalender × 2 Sesi
+        function getMonthlyTargetInfo(ym) {
+            if (!ym || !/^\d{4}-\d{2}$/.test(ym)) {
+                return { daysInMonth: 0, targetSessions: 0, isSingleMonth: false };
+            }
+            const [yearStr, monthStr] = ym.split("-");
+            const year = parseInt(yearStr, 10);
+            const month = parseInt(monthStr, 10);
+            const daysInMonth = new Date(year, month, 0).getDate();
+            return {
+                daysInMonth,
+                targetSessions: daysInMonth * 2,
+                isSingleMonth: true
+            };
+        }
+
+        function getDashboardPeriodTarget(selMonth) {
+            if (selMonth && /^\d{4}-\d{2}$/.test(selMonth)) {
+                return getMonthlyTargetInfo(selMonth);
+            }
+            // Jika ALL, akumulasikan target dari bulan-bulan unik yang ada di riwayat (atau bulan berjalan jika kosong)
+            const uniqueMonths = new Set(
+                submitHistoryData
+                    .map(h => h.dateStr)
+                    .filter(m => m && /^\d{4}-\d{2}$/.test(m))
+            );
+            if (uniqueMonths.size === 0) {
+                uniqueMonths.add(getLocalDateISO().slice(0, 7));
+            }
+            let totalDays = 0;
+            let totalQuota = 0;
+            uniqueMonths.forEach(ym => {
+                const info = getMonthlyTargetInfo(ym);
+                totalDays += info.daysInMonth;
+                totalQuota += info.targetSessions;
+            });
+            return {
+                daysInMonth: totalDays,
+                targetSessions: totalQuota,
+                isSingleMonth: false,
+                monthCount: uniqueMonths.size
+            };
+        }
+
         window.onload = function() {
             const dateEl = document.getElementById('dateInput');
             if (dateEl) dateEl.value = getLocalDateISO();
@@ -906,6 +1231,79 @@
             renderMonthlyDiscipline();
             fetchDataFromSheet();
         };
+
+        // ==========================================
+        // RANDOM CHALLENGE OF THE DAY WHEEL
+        // ==========================================
+        function spinChallengeWheel() {
+            if (isWheelSpinning) return;
+            isWheelSpinning = true;
+
+            const btn = document.getElementById('spinWheelBtn');
+            const btnIcon = document.getElementById('spinWheelBtnIcon');
+            const btnText = document.getElementById('spinWheelBtnText');
+            const disc = document.getElementById('challengeWheelDisc');
+
+            if (btn) btn.disabled = true;
+            if (btnIcon) btnIcon.className = "fa-solid fa-spinner fa-spin";
+            if (btnText) btnText.innerText = "Mengacak Topik...";
+
+            // Pilih kuadran acak (0..3)
+            // Kuadran i berada pada sudut [i*90, (i+1)*90] searah jarum jam dari atas (0 deg)
+            // Agar titik tengah kuadran (i*90 + 45) berhenti tepat di jarum atas (0 deg / 360 deg),
+            // sudut rotasi modulo 360 harus = (360 - (i * 90 + 45)) % 360
+            const chosenIdx = Math.floor(Math.random() * CHALLENGE_WHEEL_TOPICS.length);
+            const targetAngleMod = (360 - (chosenIdx * 90 + 45) + 360) % 360;
+            const currentMod = ((wheelRotationDeg % 360) + 360) % 360;
+            const deltaToTarget = (targetAngleMod - currentMod + 360) % 360;
+            const extraSpins = 5 * 360; // 5 putaran penuh
+            wheelRotationDeg += extraSpins + deltaToTarget;
+
+            if (disc) {
+                disc.style.transform = `rotate(${wheelRotationDeg}deg)`;
+            }
+
+            setTimeout(() => {
+                isWheelSpinning = false;
+                if (btn) btn.disabled = false;
+                if (btnIcon) btnIcon.className = "fa-solid fa-rotate";
+                if (btnText) btnText.innerText = "Putar Ulang";
+
+                const selected = CHALLENGE_WHEEL_TOPICS[chosenIdx];
+                lastSpunModule = selected.module;
+
+                const titleEl = document.getElementById('wheelResultTitle');
+                const badgeEl = document.getElementById('wheelResultOptionBadge');
+                const missionEl = document.getElementById('wheelMissionText');
+                const showTellEl = document.getElementById('wheelShowTellTip');
+                const feelBecauseEl = document.getElementById('wheelFeelBecauseTip');
+                const autoNoteEl = document.getElementById('wheelAutoApplyNote');
+                const manualBtnEl = document.getElementById('wheelApplyManualBtn');
+
+                if (titleEl) titleEl.innerText = `${chosenIdx + 1}. ${selected.module}`;
+                if (badgeEl) {
+                    badgeEl.innerText = selected.optionLabel;
+                    badgeEl.className = "px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 border border-teal-300 text-[10px] font-extrabold";
+                }
+                if (missionEl) missionEl.innerText = selected.mission;
+                if (showTellEl) showTellEl.innerText = selected.showTell;
+                if (feelBecauseEl) feelBecauseEl.innerText = selected.feelBecause;
+                if (autoNoteEl) autoNoteEl.classList.remove('hidden');
+                if (manualBtnEl) manualBtnEl.classList.remove('hidden');
+
+                // Langsung pilih kartu module terkait
+                selectEmsModule(selected.module);
+            }, 3650);
+        }
+
+        function applyWheelResultToModule() {
+            if (!lastSpunModule) return;
+            selectEmsModule(lastSpunModule);
+            const container = document.getElementById('moduleCardsContainer');
+            if (container) {
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
 
         function getModuleDomKey(moduleName) {
             return moduleName.replace(/\s+/g, '_');
@@ -927,13 +1325,13 @@
                 if (cardMod === moduleName) {
                     if (radio) radio.checked = true;
                     card.className = "module-card group cursor-pointer rounded-2xl border-2 border-teal-600 bg-gradient-to-br from-[#7E22CE] via-[#9333EA] to-[#0D9488] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-lg shadow-purple-300/40 scale-[1.01] opacity-100";
-                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-[#FFFDF7] text-purple-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs";
+                    if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-[#FFFDF7] text-purple-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs";
                     if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-white leading-tight";
                     if (subEl) subEl.className = "module-sub text-[10px] text-teal-100";
                 } else {
                     if (radio) radio.checked = false;
-                    card.className = "module-card group cursor-pointer rounded-2xl border border-amber-200/80 bg-[#FFFDF7]/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-50 hover:opacity-80";
-                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-amber-100 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0";
+                    card.className = "module-card group cursor-pointer rounded-2xl border border-amber-200/80 bg-[#FFFDF7]/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-55 hover:opacity-85";
+                    if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-amber-100 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0";
                     if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-600 leading-tight";
                     if (subEl) subEl.className = "module-sub text-[10px] text-stone-400";
                 }
@@ -960,7 +1358,7 @@
 
                 if (radio) radio.checked = false;
                 card.className = "module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500 opacity-100";
-                if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
+                if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
                 if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-stone-800 leading-tight";
                 if (subEl) subEl.className = "module-sub text-[10px] text-stone-500";
             });
@@ -1243,8 +1641,8 @@
             const btnSummary = document.getElementById('tabBtnSummary');
             const btnGallery = document.getElementById('tabBtnGallery');
 
-            const activeClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40";
-            const inactiveClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-800";
+            const activeClass = "min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40 flex items-center";
+            const inactiveClass = "min-h-[44px] sm:min-h-[38px] shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-800 flex items-center";
 
             [viewForm, viewDiscipline, viewSummary, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
             [btnForm, btnDiscipline, btnSummary, btnGallery].forEach(b => { if (b) b.className = inactiveClass; });
@@ -1281,7 +1679,8 @@
             const sorted = [...months].sort();
             select.innerHTML = sorted.map(ym => {
                 const [year, month] = ym.split('-');
-                return `<option value="${ym}">${monthNames[Number(month) - 1] || month} ${year}</option>`;
+                const tInfo = getMonthlyTargetInfo(ym);
+                return `<option value="${ym}">${monthNames[Number(month) - 1] || month} ${year} (Target ${tInfo.targetSessions} Sesi)</option>`;
             }).join('') + '<option value="ALL">Semua Periode (All-Time)</option>';
             select.value = [...select.options].some(option => option.value === previous)
                 ? previous
@@ -1300,8 +1699,9 @@
             const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
             discSel.innerHTML = sortedMonths.map(ym => {
                 const [y, m] = ym.split("-");
-                const label = `${monthNames[parseInt(m, 10) - 1] || m} ${y}`;
-                return `<option value="${ym}">${label} (${ym})</option>`;
+                const tInfo = getMonthlyTargetInfo(ym);
+                const label = `${monthNames[parseInt(m, 10) - 1] || m} ${y} (${tInfo.daysInMonth}hr • ${tInfo.targetSessions} sesi)`;
+                return `<option value="${ym}">${label}</option>`;
             }).join('');
             discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths[sortedMonths.length - 1] || getLocalDateISO().slice(0, 7));
 
@@ -1323,20 +1723,23 @@
             const thead = document.getElementById('discTableHead');
             const tbody = document.getElementById('discTableBody');
             const badge = document.getElementById('discMonthBadge');
+            const targetBadge = document.getElementById('discTargetBadge');
             const meta = document.getElementById('discSummaryMeta');
             if (!discSel || !thead || !tbody) return;
 
-            const ym = discSel.value || "2026-12";
-            const parts = ym.split("-");
-            const year = parseInt(parts[0], 10) || 2026;
-            const monthIdx = (parseInt(parts[1], 10) || 12) - 1;
-            const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+            const ym = discSel.value || getLocalDateISO().slice(0, 7);
+            const targetInfo = getMonthlyTargetInfo(ym);
+            const daysInMonth = targetInfo.daysInMonth;
+            const monthlyTarget = targetInfo.targetSessions;
             const daysArr = Array.from({ length: daysInMonth }, (_, i) => String(i + 1).padStart(2, "0"));
 
             if (badge) badge.innerText = `${ym} • ${daysInMonth} Hari`;
+            if (targetBadge) {
+                targetBadge.innerHTML = `<i class="fa-solid fa-bullseye mr-1 text-amber-700"></i>Target Bulanan: ${monthlyTarget} Sesi (${daysInMonth} × 2)`;
+            }
 
             const storeFilter = (document.getElementById('discStoreSelect') && document.getElementById('discStoreSelect').value) || "ALL";
-            const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "staff";
+            const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "store";
             const query = ((document.getElementById('discSearchInput') && document.getElementById('discSearchInput').value) || "").trim().toLowerCase();
 
             const monthItems = submitHistoryData.filter(h => {
@@ -1352,9 +1755,10 @@
 
             thead.innerHTML = `
                 <tr>
-                    <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-30 min-w-[160px] sm:min-w-[200px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
-                    ${daysArr.map(d => `<th class="py-2 px-1.5 text-center min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
-                    <th class="py-2.5 px-2.5 text-center bg-teal-100/70 min-w-[64px]">Hari Aktif</th>
+                    <th class="py-2.5 px-2.5 sm:px-3 sticky left-0 bg-[#FAF5FF] z-30 min-w-[130px] sm:min-w-[195px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
+                    ${daysArr.map(d => `<th class="py-2 px-1 text-center min-w-[34px] sm:min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
+                    <th class="py-2.5 px-2 text-center bg-purple-100/70 min-w-[66px] border-r border-purple-200">Hari Aktif</th>
+                    <th class="py-2.5 px-2.5 text-center bg-teal-100/80 min-w-[92px]">Sesi / Target</th>
                 </tr>
             `;
 
@@ -1367,9 +1771,11 @@
                     rowMap[key] = {
                         title: mode === "store" ? (item.store || "-") : (item.name || "-"),
                         subtitle: mode === "store" ? (item.am || "-") : (item.store || "-"),
-                        days: {}
+                        days: {},
+                        totalSessions: 0
                     };
                 }
+                rowMap[key].totalSessions += 1;
                 const dayPart = (item.fullDate && item.fullDate.length >= 10) ? item.fullDate.slice(8, 10) : "";
                 if (dayPart && daysArr.includes(dayPart)) {
                     if (!rowMap[key].days[dayPart]) rowMap[key].days[dayPart] = { count: 0, anyFail: false, anyUnscored: false, lastScore: "" };
@@ -1380,16 +1786,21 @@
                 }
             });
 
-            const rows = Object.values(rowMap).sort((a, b) => Object.keys(b.days).length - Object.keys(a.days).length);
+            const rows = Object.values(rowMap).sort((a, b) => b.totalSessions - a.totalSessions || Object.keys(b.days).length - Object.keys(a.days).length);
             if (meta) meta.innerText = `${rows.length} ${mode === "store" ? "Toko" : "Peserta"} • ${monthItems.length} Sesi`;
 
             if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 2}" class="py-6 text-center text-stone-400">Belum ada data kedisiplinan pada bulan ${ym}.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 3}" class="py-6 text-center text-stone-400">Belum ada data kedisiplinan pada bulan ${ym}.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = rows.map(r => {
                 const activeDaysCount = Object.keys(r.days).length;
+                const pctTarget = monthlyTarget > 0 ? Math.round((r.totalSessions / monthlyTarget) * 100) : 0;
+                const targetPillCls = pctTarget >= 100
+                    ? "bg-teal-100 text-teal-900 border-teal-400"
+                    : (pctTarget >= 50 ? "bg-amber-50 text-amber-900 border-amber-300" : "bg-purple-50 text-purple-800 border-purple-200");
+
                 const cellsHtml = daysArr.map(d => {
                     const info = r.days[d];
                     if (!info) return `<td class="py-1.5 px-1 text-center text-stone-300 border-r border-purple-50">·</td>`;
@@ -1403,12 +1814,17 @@
 
                 return `
                     <tr class="hover:bg-teal-50/35">
-                        <td class="py-2 px-3 sticky left-0 bg-[#FFFDF8] z-10 border-r border-purple-100">
-                            <div class="font-bold text-stone-800 truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.title)}</div>
-                            <div class="text-[9px] text-teal-700 font-medium truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.subtitle)}</div>
+                        <td class="py-2 px-2.5 sm:px-3 sticky left-0 bg-[#FFFDF8] z-10 border-r border-purple-100">
+                            <div class="font-bold text-stone-800 truncate max-w-[118px] sm:max-w-[180px]">${escapeHtmlAttr(r.title)}</div>
+                            <div class="text-[9px] text-teal-700 font-medium truncate max-w-[118px] sm:max-w-[180px]">${escapeHtmlAttr(r.subtitle)}</div>
                         </td>
                         ${cellsHtml}
-                        <td class="py-2 px-2 text-center font-extrabold text-teal-800 bg-teal-50/50">${activeDaysCount}/${daysInMonth}</td>
+                        <td class="py-2 px-2 text-center font-bold text-purple-900 bg-purple-50/40 border-r border-purple-100 whitespace-nowrap">${activeDaysCount}/${daysInMonth} hr</td>
+                        <td class="py-2 px-2 text-center bg-teal-50/50 whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${targetPillCls}">
+                                ${r.totalSessions}/${monthlyTarget} (${pctTarget}%)
+                            </span>
+                        </td>
                     </tr>
                 `;
             }).join('');
@@ -1420,8 +1836,8 @@
             const btnStaff = document.getElementById('btnMatrixStaff');
             const btnLog = document.getElementById('btnMatrixLog');
 
-            const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs";
-            const inactiveCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800";
+            const activeCls = "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs";
+            const inactiveCls = "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800";
 
             btnStore.className = (mode === 'store') ? activeCls : inactiveCls;
             btnStaff.className = (mode === 'staff') ? activeCls : inactiveCls;
@@ -1619,7 +2035,7 @@
                 const pos = emp[6] ? String(emp[6]).trim() : "Staff";
                 const reg = emp[12] ? String(emp[12]).trim() : "";
                 return `
-                    <button type="button" onmousedown="selectStaffSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer group">
+                    <button type="button" onmousedown="selectStaffSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="min-h-[46px] w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer group">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-stone-800 group-hover:text-purple-800 truncate">${escapeHtmlAttr(name)}</div>
                             <div class="text-[10px] text-stone-500 truncate"><i class="fa-solid fa-store text-teal-600 mr-1"></i>${escapeHtmlAttr(store)} • ${escapeHtmlAttr(pos)}</div>
@@ -1678,7 +2094,7 @@
                 const store = emp[1] ? String(emp[1]).trim() : "-";
                 const pos = emp[6] ? String(emp[6]).trim() : "Staff";
                 return `
-                    <button type="button" onmousedown="selectAssessorSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3 py-2 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
+                    <button type="button" onmousedown="selectAssessorSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="min-h-[44px] w-full text-left px-3 py-2 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-stone-800 truncate">${escapeHtmlAttr(name)}</div>
                             <div class="text-[10px] text-stone-500 truncate">${escapeHtmlAttr(store)} • ${escapeHtmlAttr(pos)}</div>
@@ -1812,8 +2228,21 @@
             const assessedStores = new Set(filtered.map(i => i.store.toLowerCase()).filter(s => s && s !== "-"));
             const storeCovPct = scopedMasterStores.size > 0 ? Math.round((assessedStores.size / scopedMasterStores.size) * 100) : 0;
 
+            // Hitung Target Bulanan Otomatis (Jumlah Hari × 2 Sesi per toko)
+            const periodTargetInfo = getDashboardPeriodTarget(selMonth);
+            const perStoreQuota = periodTargetInfo.targetSessions;
+            const activeStoreDenominator = scopedMasterStores.size > 0
+                ? scopedMasterStores.size
+                : Math.max(assessedStores.size, 1);
+            const totalAllStoresQuota = perStoreQuota * activeStoreDenominator;
+            const targetAchievementPct = totalAllStoresQuota > 0
+                ? Math.round((totalSessions / totalAllStoresQuota) * 100)
+                : 0;
+
             document.getElementById('kpiTotalSessions').innerText = totalSessions;
             document.getElementById('kpiUniqueStaff').innerText = `${uniqueStaff} peserta unik`;
+            document.getElementById('kpiTargetAchievementPct').innerText = `${targetAchievementPct}%`;
+            document.getElementById('kpiTargetActualVsQuota').innerText = `${totalSessions} / ${totalAllStoresQuota} sesi (${perStoreQuota}/toko)`;
             document.getElementById('kpiAvgScore').innerText = avgScore;
             document.getElementById('kpiScoreRange').innerText = validScores.length > 0 ? `Min ${minScore} • Max ${maxScore}` : `Belum ada skor`;
             document.getElementById('kpiPassRate').innerText = `${passRate}%`;
@@ -1826,7 +2255,7 @@
             const topicsList = getDetectedTopics();
             currentActiveTopics = topicsList;
 
-            buildMatrixData(baseScopedHistory, topicsList, selTopic, selStatus);
+            buildMatrixData(baseScopedHistory, topicsList, selTopic, selStatus, perStoreQuota);
             renderActiveMatrix();
 
             const retrainingItems = filtered.filter(i => i.status === "RETRAINING" || i.status === "BELUM DINILAI");
@@ -1854,6 +2283,7 @@
             latestSummarySnapshot = [
                 `*EMS — ECOSYSTEM MASTERY SYSTEM (${monthLabel})*`,
                 `• Scope: Store=${selStore} | Trainer=${selTrainer} | Module=${selTopic}`,
+                `• Capaian Target: ${totalSessions}/${totalAllStoresQuota} sesi (${targetAchievementPct}% • Target ${perStoreQuota} sesi/toko)`,
                 `• Total Evaluasi: ${totalSessions} sesi (${uniqueStaff} peserta unik) | Rata-rata Skor: ${avgScore}`,
                 `• Tingkat Kelulusan: ${passRate}% (${passedSessions} PASSED / ${retrainingSessions} RETRAINING / ${unscoredSessions} BELUM DINILAI)`,
                 `• Cakupan Toko: ${storeCovPct}% (${assessedStores.size}/${scopedMasterStores.size} toko)`,
@@ -1863,7 +2293,7 @@
             ].join('\n');
         }
 
-        function buildMatrixData(scopedHistory, topicsList, selTopic, selStatus) {
+        function buildMatrixData(scopedHistory, topicsList, selTopic, selStatus, perStoreQuota = 60) {
             const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
 
             const storeMap = {};
@@ -1880,7 +2310,8 @@
                         totalPassed: 0,
                         totalRetrain: 0,
                         scoreSum: 0,
-                        scoreCnt: 0
+                        scoreCnt: 0,
+                        targetQuota: perStoreQuota
                     };
                 }
                 const st = storeMap[item.store];
@@ -1901,12 +2332,17 @@
             });
 
             currentStoreMatrixRows = Object.values(storeMap)
+                .map(st => {
+                    st.targetPct = st.targetQuota > 0 ? Math.round((st.totalSessions / st.targetQuota) * 100) : 0;
+                    st.remainingSessions = Math.max(0, st.targetQuota - st.totalSessions);
+                    return st;
+                })
                 .filter(st => {
                     const topicOk = selTopic === "ALL" || st.topics[selTopic];
                     const statusOk = selStatus === "ALL" || (selStatus === "RETRAINING" ? st.totalRetrain > 0 : st.totalPassed > 0);
                     return topicOk && statusOk;
                 })
-                .sort((a, b) => b.totalRetrain - a.totalRetrain || b.totalSessions - a.totalSessions);
+                .sort((a, b) => b.totalSessions - a.totalSessions || b.totalRetrain - a.totalRetrain);
 
             const staffMap = {};
             scopedHistory.forEach(item => {
@@ -1973,8 +2409,9 @@
             if (matrixMode === "store") {
                 thead.innerHTML = `
                     <tr>
-                        <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-20">Toko (Store)</th>
+                        <th class="py-2.5 px-2.5 sm:px-3 sticky left-0 bg-[#FAF5FF] z-20 min-w-[125px] sm:min-w-[175px]">Toko (Store)</th>
                         <th class="py-2.5 px-2.5">Area Manager</th>
+                        <th class="py-2.5 px-3 min-w-[155px] whitespace-nowrap">Capaian vs Target</th>
                         ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
                         <th class="py-2.5 px-3 text-right whitespace-nowrap">Pass Rate</th>
@@ -1989,7 +2426,7 @@
                 countLabel.innerText = `Menampilkan ${rows.length} toko`;
 
                 if (rows.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 4}" class="py-6 text-center text-stone-400">Tidak ada data toko pada filter ini.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 5}" class="py-6 text-center text-stone-400">Tidak ada data toko pada filter ini.</td></tr>`;
                     return;
                 }
 
@@ -2000,6 +2437,14 @@
                     const rateBadge = overallRate >= 80
                         ? "text-teal-700 font-extrabold"
                         : (overallRate >= 50 ? "text-amber-700 font-extrabold" : "text-purple-800 font-extrabold");
+
+                    const barWidthPct = Math.min(100, r.targetPct);
+                    const barColor = r.targetPct >= 100
+                        ? "bg-teal-600"
+                        : (r.targetPct >= 50 ? "bg-amber-500" : "bg-purple-600");
+                    const remainingText = r.remainingSessions === 0
+                        ? `<span class="text-teal-700 font-bold"><i class="fa-solid fa-check-circle mr-0.5"></i>Target tercapai</span>`
+                        : `<span class="text-stone-500">Kurang <strong class="text-purple-800">${r.remainingSessions}</strong> sesi</span>`;
 
                     const topicCells = displayTopics.map(t => {
                         const stat = r.topics[t];
@@ -2025,8 +2470,20 @@
 
                     return `
                         <tr class="hover:bg-teal-50/35">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 sm:px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">
+                                <span class="block truncate max-w-[115px] sm:max-w-[170px]">${escapeHtml(r.store)}</span>
+                            </td>
                             <td class="py-2.5 px-2.5 text-stone-500 text-[11px] whitespace-nowrap">${escapeHtml(r.am)}</td>
+                            <td class="py-2 px-3 whitespace-nowrap">
+                                <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+                                    <span class="text-stone-800">${r.totalSessions} / ${r.targetQuota}</span>
+                                    <span class="text-teal-700">${r.targetPct}%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-purple-100 rounded-full overflow-hidden mb-1">
+                                    <div class="${barColor} h-full rounded-full transition-all" style="width: ${barWidthPct}%"></div>
+                                </div>
+                                <div class="text-[9px] leading-none">${remainingText}</div>
+                            </td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStore}</td>
                             <td class="py-2.5 px-3 text-right ${rateBadge}">${overallRate}%</td>
@@ -2037,7 +2494,7 @@
             } else if (matrixMode === "staff") {
                 thead.innerHTML = `
                     <tr>
-                        <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-20">Participants Name</th>
+                        <th class="py-2.5 px-2.5 sm:px-3 sticky left-0 bg-[#FAF5FF] z-20 min-w-[125px] sm:min-w-[175px]">Participants Name</th>
                         <th class="py-2.5 px-2.5">Toko</th>
                         ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
@@ -2079,7 +2536,9 @@
 
                     return `
                         <tr class="hover:bg-teal-50/35">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">${escapeHtml(r.name)}</td>
+                            <td class="py-2.5 px-2.5 sm:px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">
+                                <span class="block truncate max-w-[115px] sm:max-w-[170px]">${escapeHtml(r.name)}</span>
+                            </td>
                             <td class="py-2.5 px-2.5 text-teal-800 font-medium text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStaff}</td>
@@ -2152,6 +2611,7 @@
             const selTopic = document.getElementById('sumFilterTopic').value;
             const topicsList = getDetectedTopics();
             const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
+            const periodTargetInfo = getDashboardPeriodTarget(selMonth);
 
             const wb = XLSX.utils.book_new();
             const dateStamp = getLocalDateISO();
@@ -2168,6 +2628,7 @@
                     ["EMS — ECOSYSTEM MASTERY SYSTEM (EXECUTIVE SUMMARY)"],
                     ["Tanggal Unduh", dateStamp],
                     ["Filter Periode", selMonth],
+                    ["Target Bulanan per Toko (Hari × 2 Sesi)", periodTargetInfo.targetSessions],
                     ["Filter Toko", selStore],
                     ["Filter Trainer", selTrainer],
                     ["Filter Modul", selTopic],
@@ -2192,28 +2653,61 @@
                 });
 
                 const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 32 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+                ws["!cols"] = [{ wch: 36 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
                 XLSX.utils.book_append_sheet(wb, ws, "Executive Summary");
             }
 
             function appendStoreMatrixSheet() {
-                const header = ["Toko (Store)", "Region", "Area Manager", ...displayTopics.map(t => `${t} (Pass/Tot)`), "Total Sesi", "Lulus", "Retraining", "Pass Rate"];
+                const header = [
+                    "Toko (Store)",
+                    "Region",
+                    "Area Manager",
+                    "Actual Sesi",
+                    "Target Bulanan",
+                    "Capaian Target (%)",
+                    "Sisa Sesi",
+                    ...displayTopics.map(t => `${t} (Pass/Tot)`),
+                    "Lulus",
+                    "Retraining",
+                    "Avg Skor",
+                    "Pass Rate"
+                ];
                 const rows = [header];
 
                 currentStoreMatrixRows.forEach(r => {
-                    const rate = r.totalSessions > 0 ? Math.round((r.totalPassed / r.totalSessions) * 100) + "%" : "0%";
+                    const assessed = r.totalPassed + r.totalRetrain;
+                    const rate = assessed > 0 ? Math.round((r.totalPassed / assessed) * 100) + "%" : "0%";
+                    const avgStore = r.scoreCnt > 0 ? Number((r.scoreSum / r.scoreCnt).toFixed(1)) : 0;
                     const topicCols = displayTopics.map(t => {
                         const st = r.topics[t];
                         if (!st) return "-";
                         const pct = Math.round((st.passed / st.total) * 100);
                         return `${pct}% (${st.passed}/${st.total})`;
                     });
-                    rows.push([r.store, r.region, r.am, ...topicCols, r.totalSessions, r.totalPassed, r.totalRetrain, rate]);
+                    rows.push([
+                        r.store,
+                        r.region,
+                        r.am,
+                        r.totalSessions,
+                        r.targetQuota,
+                        r.targetPct + "%",
+                        r.remainingSessions,
+                        ...topicCols,
+                        r.totalPassed,
+                        r.totalRetrain,
+                        avgStore,
+                        rate
+                    ]);
                 });
 
                 const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 28 }, { wch: 16 }, { wch: 22 }, ...displayTopics.map(() => ({ wch: 16 })), { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 12 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Matriks Toko");
+                ws["!cols"] = [
+                    { wch: 28 }, { wch: 16 }, { wch: 22 },
+                    { wch: 13 }, { wch: 15 }, { wch: 17 }, { wch: 12 },
+                    ...displayTopics.map(() => ({ wch: 16 })),
+                    { wch: 10 }, { wch: 12 }, { wch: 11 }, { wch: 12 }
+                ];
+                XLSX.utils.book_append_sheet(wb, ws, "Matriks Toko vs Target");
             }
 
             function appendStaffMatrixSheet() {
@@ -2268,7 +2762,7 @@
                 fileName = `EMS_Executive_Pack_${selMonth}_${dateStamp}.xlsx`;
             } else if (mode === "store_matrix") {
                 appendStoreMatrixSheet();
-                fileName = `EMS_Matriks_Toko_${selMonth}_${dateStamp}.xlsx`;
+                fileName = `EMS_Matriks_Toko_Target_${selMonth}_${dateStamp}.xlsx`;
             } else if (mode === "staff_matrix") {
                 appendStaffMatrixSheet();
                 fileName = `EMS_Matriks_Peserta_${selMonth}_${dateStamp}.xlsx`;
@@ -2423,6 +2917,91 @@
             }
         }
 
+        // ==========================================
+        // MODAL KONFIRMASI SUBMIT MODERN
+        // ==========================================
+        function openSubmitConfirmModal(summaryData) {
+            const modal = document.getElementById('submitConfirmModal');
+            if (!modal) return;
+
+            const isPassed = summaryData.score >= 80;
+            const statusBadge = document.getElementById('confirmModalStatusBadge');
+            if (statusBadge) {
+                if (isPassed) {
+                    statusBadge.innerHTML = `<i class="fa-solid fa-award"></i> PASSED (80+)`;
+                    statusBadge.className = "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300";
+                } else {
+                    statusBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> RETRAINING (&lt;80)`;
+                    statusBadge.className = "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
+                }
+            }
+
+            document.getElementById('confirmModalScore').innerText = summaryData.score;
+            document.getElementById('confirmModalName').innerText = summaryData.name;
+            document.getElementById('confirmModalStore').innerText = summaryData.store;
+            document.getElementById('confirmModalModule').innerText = summaryData.topic;
+            document.getElementById('confirmModalDate').innerText = summaryData.date;
+            document.getElementById('confirmModalAssessor').innerText = summaryData.assessor;
+            document.getElementById('confirmModalComment').innerText = summaryData.comment;
+            document.getElementById('confirmModalPhotoPreview').src = summaryData.photoBase64;
+            document.getElementById('confirmModalPhotoMeta').innerText = summaryData.photoMeta;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            const modal = document.getElementById('submitConfirmModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function resetFormForNextParticipant() {
+            // Reset peserta
+            const staffInput = document.getElementById('staffInput');
+            const clearBtn = document.getElementById('clearStaffBtn');
+            const profileCard = document.getElementById('profileCard');
+            if (staffInput) staffInput.value = "";
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (profileCard) profileCard.classList.add('hidden');
+            selectedStaffProfile = null;
+
+            // Hapus foto & reset pilihan module
+            Object.keys(modulePhotos).forEach(mod => removeModulePhoto(mod));
+            resetModuleSelection();
+
+            // Reset skor, komentar & TnC (Assessor & tanggal dipertahankan agar praktis saat input beruntun di toko yang sama)
+            const scoreSelect = document.getElementById('scoreSelect');
+            const scoreBadge = document.getElementById('scoreStatusBadge');
+            const commentInput = document.getElementById('coachingNoteInput');
+            const tncCb = document.getElementById('tncCheckbox');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (scoreSelect) scoreSelect.value = "";
+            if (scoreBadge) {
+                scoreBadge.innerText = "Pilih Skor";
+                scoreBadge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200";
+            }
+            if (commentInput) commentInput.value = "";
+            if (tncCb) tncCb.checked = false;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Simpan Hasil Evaluasi EMS ke Database</span>';
+            }
+
+            if (staffInput) staffInput.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmModalRefreshAndVerify() {
+            closeSubmitConfirmModal();
+            resetFormForNextParticipant();
+            fetchDataFromSheet();
+        }
+
+        function confirmModalResetForNextParticipant() {
+            closeSubmitConfirmModal();
+            resetFormForNextParticipant();
+        }
+
         function submitAssessment() {
             if (isSubmitting) return;
             if (!selectedStaffProfile) {
@@ -2507,6 +3086,18 @@
                 photoFileName: attachedPhoto ? attachedPhoto.fileName : ""
             };
 
+            const modalSnapshot = {
+                name: selectedStaffProfile.name,
+                store: selectedStaffProfile.store,
+                topic: topic,
+                date: submitDate,
+                score: scoreVal,
+                assessor: assessorVal,
+                comment: coachingNote,
+                photoBase64: attachedPhoto.base64,
+                photoMeta: `JPEG ${attachedPhoto.width}×${attachedPhoto.height}px (${attachedPhoto.sizeKB} KB)`
+            };
+
             isSubmitting = true;
             const submitButton = document.getElementById('submitBtn');
             if (submitButton) {
@@ -2524,10 +3115,15 @@
             })
             .then(() => {
                 setTimeout(() => {
-                    finishFetchGauge(true, "Permintaan pengiriman selesai");
-                    alert(`Permintaan evaluasi ${selectedStaffProfile.name} (${topic} — Skor: ${scoreVal}) telah dikirim. Karena koneksi menggunakan mode no-cors, browser tidak dapat memastikan apakah baris sudah tersimpan di Google Sheets. Silakan refresh data untuk memverifikasi hasilnya.`);
                     isSubmitting = false;
-                    location.reload();
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        if (submitButton.dataset.originalText) {
+                            submitButton.innerHTML = submitButton.dataset.originalText;
+                        }
+                    }
+                    finishFetchGauge(true, "Evaluasi terkirim ke Google Sheets");
+                    openSubmitConfirmModal(modalSnapshot);
                 }, 600);
             })
             .catch(error => {
