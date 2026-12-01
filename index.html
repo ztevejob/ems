@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMS — Ecosystem Mastery System</title>
+    <title>EMS — Ecosystem Mastery System | Retail Capability &amp; Coaching</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- SheetJS (XLSX) CDN untuk Export Excel Multi-Sheet (.xlsx) -->
@@ -11,51 +11,52 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        /* Animasi Smooth Fade-In & Fresh Salmon Glow */
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes purplePulse {
-            0%, 100% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.18); }
-            50% { box-shadow: 0 0 28px rgba(192, 132, 252, 0.35); }
         }
         @keyframes shimmerBar {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
         .animate-fade-in {
-            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .purple-box-glow {
-            animation: purplePulse 3s infinite ease-in-out;
+            animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .gauge-shimmer {
             background-size: 200% 100%;
             animation: shimmerBar 1.8s linear infinite;
         }
+        .turquoise-cream-input {
+            background-image: linear-gradient(135deg, #FFFDF7 0%, #F0FDFA 60%, #FAF5FF 100%);
+        }
+        .turquoise-cream-input:focus {
+            background-image: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 55%, #F3E8FF 100%);
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-[#FAF5FF] via-[#F3E8FF] to-[#EDE9FE] text-stone-800 min-h-screen pb-16 selection:bg-purple-500 selection:text-white transition-opacity duration-500" id="mainBody">
+<body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-screen pb-16 selection:bg-teal-600 selection:text-white transition-opacity duration-500" id="mainBody">
 
     <!-- HEADER -->
-    <header class="bg-white/85 backdrop-blur-lg border-b border-purple-200/80 sticky top-0 z-40 shadow-sm shadow-purple-200/40">
+    <header class="bg-[#FFFDF8]/90 backdrop-blur-lg border-b border-purple-200/80 sticky top-0 z-40 shadow-sm shadow-purple-200/35">
         <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="flex items-center justify-between w-full sm:w-auto">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#9333EA] via-[#A855F7] to-[#C084FC] flex items-center justify-center shadow-md shadow-purple-400/30">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7E22CE] via-[#A855F7] to-[#14B8A6] flex items-center justify-center shadow-md shadow-purple-300/40">
                         <i class="fa-solid fa-award text-white font-bold text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-purple-700 to-fuchsia-600 bg-clip-text text-transparent">EMS</h1>
-                        <p class="text-xs text-stone-500 font-medium">Ecosystem Mastery System</p>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-[#7E22CE] to-[#0F766E] bg-clip-text text-transparent">EMS</h1>
+                            <span class="hidden md:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-800 border border-amber-200">Capability &amp; Coaching</span>
+                        </div>
+                        <p class="text-xs text-stone-600 font-medium">Ecosystem Mastery System</p>
                     </div>
                 </div>
                 <!-- Tombol Refresh Mobile -->
                 <div class="flex sm:hidden items-center space-x-2">
-                    <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-600 border border-fuchsia-200 transition cursor-pointer">
-                        <i id="mobileRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-[10px]"></i>
+                    <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
+                        <i id="mobileRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-[10px] text-teal-600"></i>
                         <span id="mobileRefreshText">Refresh</span>
                     </button>
                 </div>
@@ -63,44 +64,42 @@
 
             <!-- NAVIGATION TABS & REFRESH GAUGE BAR -->
             <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2.5">
-                <!-- MENU TAB NAVIGASI (MOBILE SCROLLABLE) -->
-                <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap no-scrollbar bg-purple-50/90 p-1 rounded-xl border border-purple-200/80 w-full sm:w-auto">
-                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30">
-                        <i class="fa-solid fa-clipboard-check mr-1"></i>Input & Profiling
+                <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap no-scrollbar bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 w-full sm:w-auto">
+                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40">
+                        <i class="fa-solid fa-clipboard-check mr-1"></i>Input &amp; Profiling
                     </button>
-                    <button type="button" onclick="switchTab('discipline')" id="tabBtnDiscipline" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                    <button type="button" onclick="switchTab('discipline')" id="tabBtnDiscipline" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
                         <i class="fa-solid fa-calendar-check mr-1"></i>Kedisiplinan
                     </button>
-                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
                         <i class="fa-solid fa-chart-pie mr-1"></i>Dashboard
                     </button>
-                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700">
                         <i class="fa-solid fa-images mr-1"></i>Galeri
                     </button>
                 </nav>
 
                 <!-- TOMBOL REFRESH INTERAKTIF + MINI GAUGE INDICATOR -->
-                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-purple-50 text-stone-700 border border-purple-200 shadow-2xs transition-all cursor-pointer group">
-                    <i id="headerRefreshIcon" class="fa-solid fa-arrows-rotate text-fuchsia-500 group-hover:rotate-180 transition-transform duration-500"></i>
+                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF7] hover:bg-teal-50 text-stone-700 border border-teal-200 shadow-2xs transition-all cursor-pointer group">
+                    <i id="headerRefreshIcon" class="fa-solid fa-arrows-rotate text-teal-600 group-hover:rotate-180 transition-transform duration-500"></i>
                     <span id="headerRefreshLabel">Refresh</span>
-                    <span id="headerGaugePct" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-700">0%</span>
+                    <span id="headerGaugePct" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-800">0%</span>
                 </button>
 
                 <!-- STATUS KONEKSI -->
-                <span id="connectionBadge" class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200">
-                    <span id="connectionDot" class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span id="connectionBadge" class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+                    <span id="connectionDot" class="w-1.5 h-1.5 mr-1.5 bg-teal-500 rounded-full animate-pulse"></span>
                     <span id="connectionText">Terhubung</span>
                 </span>
             </div>
         </div>
-
     </header>
 
     <!-- FLOATING GAUGE STATUS TOAST SAAT FETCH DATA BERJALAN -->
     <div id="fetchStatusBanner" class="hidden max-w-5xl mx-auto px-4 mt-3 animate-fade-in">
-        <div class="bg-white/90 backdrop-blur-md border border-fuchsia-200/90 rounded-2xl px-4 py-2.5 shadow-md shadow-purple-200/40 flex items-center justify-between gap-4">
+        <div class="bg-[#FFFDF7]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl px-4 py-2.5 shadow-md shadow-purple-200/35 flex items-center justify-between gap-4">
             <div class="flex items-center space-x-2.5 text-xs">
-                <span class="w-6 h-6 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
                     <i id="bannerStatusIcon" class="fa-solid fa-cloud-arrow-down fa-bounce text-[11px]"></i>
                 </span>
                 <div>
@@ -109,10 +108,10 @@
                 </div>
             </div>
             <div class="flex items-center space-x-3 w-36 sm:w-52 shrink-0">
-                <div class="w-full bg-purple-100 rounded-full h-2 overflow-hidden border border-purple-200/60">
-                    <div id="bannerGaugeFill" class="bg-gradient-to-r from-[#9333EA] to-[#A855F7] h-full w-0 transition-all duration-300 rounded-full"></div>
+                <div class="w-full bg-purple-100 rounded-full h-2 overflow-hidden border border-purple-200/70">
+                    <div id="bannerGaugeFill" class="bg-gradient-to-r from-[#9333EA] to-[#14B8A6] h-full w-0 transition-all duration-300 rounded-full"></div>
                 </div>
-                <span id="bannerGaugeText" class="text-[11px] font-extrabold text-fuchsia-600 w-9 text-right">0%</span>
+                <span id="bannerGaugeText" class="text-[11px] font-extrabold text-teal-700 w-9 text-right">0%</span>
             </div>
         </div>
     </div>
@@ -123,34 +122,33 @@
     <main id="viewForm" class="max-w-4xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
 
         <!-- SETUP INPUT UTAMA (NAMA STAFF & FILTER BULAN) -->
-        <section class="relative z-30 bg-white/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/40 space-y-4">
-            <h2 class="text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center">
-                <i class="fa-solid fa-id-card-clip text-[#9333EA] mr-2"></i> Identitas Peserta (Participants Name) & Riwayat EMS
+        <section class="relative z-30 bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-4">
+            <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
+                <i class="fa-solid fa-id-card-clip text-teal-600 mr-2"></i> Identitas Peserta (Participants Name) &amp; Riwayat EMS
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- PILIH / KETIK NAMA STAFF (CUSTOM AUTOCOMPLETE INSTAN) -->
+                <!-- PILIH / KETIK NAMA STAFF -->
                 <div class="relative" id="staffAutocompleteWrapper">
-                    <label class="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center justify-between">
+                    <label class="block text-[11px] font-semibold text-stone-700 mb-1 flex items-center justify-between">
                         <span>Participants Name (Nama Peserta) <span class="text-rose-500">*</span></span>
-                        <span id="masterLoadedCountBadge" class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">Memuat daftar...</span>
+                        <span id="masterLoadedCountBadge" class="text-[10px] font-bold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md border border-purple-200">Memuat daftar...</span>
                     </label>
                     <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400 text-xs pointer-events-none"></i>
-                        <input type="text" id="staffInput" autocomplete="off" onfocus="openStaffSuggestions()" oninput="onStaffSearchInput()" placeholder="Ketik nama, NIK, atau toko peserta..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl pl-9 pr-9 py-2.5 text-xs font-semibold text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
-                        <button type="button" id="clearStaffBtn" onclick="clearStaffSearch()" title="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-purple-600 text-xs cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-600 text-xs pointer-events-none"></i>
+                        <input type="text" id="staffInput" autocomplete="off" onfocus="openStaffSuggestions()" oninput="onStaffSearchInput()" placeholder="Ketik nama, NIK, atau toko peserta..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl pl-9 pr-9 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                        <button type="button" id="clearStaffBtn" onclick="clearStaffSearch()" title="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-purple-700 text-xs cursor-pointer">
                             <i class="fa-solid fa-circle-xmark"></i>
                         </button>
                     </div>
-                    <!-- DROPDOWN SARAN NAMA PESERTA -->
-                    <div id="staffSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-300 rounded-2xl shadow-2xl shadow-purple-500/25 max-h-64 overflow-y-auto z-[60] divide-y divide-purple-100">
+                    <div id="staffSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#FFFDF8] border border-purple-300 rounded-2xl shadow-2xl shadow-purple-400/20 max-h-64 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
 
                 <!-- FILTER BULAN UNTUK RIWAYAT -->
                 <div>
-                    <label class="block text-[11px] font-semibold text-stone-600 mb-1"><i class="fa-solid fa-filter text-fuchsia-500 mr-1"></i> Periode Riwayat Evaluasi</label>
-                    <select id="filterBulan" onchange="updateStaffHistory()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
+                    <label class="block text-[11px] font-semibold text-stone-700 mb-1"><i class="fa-solid fa-filter text-teal-600 mr-1"></i> Periode Riwayat Evaluasi</label>
+                    <select id="filterBulan" onchange="updateStaffHistory()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
@@ -160,10 +158,10 @@
             </div>
 
             <!-- DETAIL PROFIL & RIWAYAT KEGIATAN -->
-            <div id="profileCard" class="hidden mt-4 p-4 rounded-xl bg-gradient-to-br from-purple-50/90 to-fuchsia-50/90 border border-purple-300/60 text-xs space-y-3 animate-fade-in">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-purple-200/80 pb-2 gap-2">
-                    <span class="font-bold text-purple-600 text-xs flex items-center"><i class="fa-solid fa-user-check mr-1.5"></i> Data Karyawan Terverifikasi</span>
-                    <span id="pStore" class="px-2.5 py-1 rounded-lg bg-white text-purple-600 font-bold border border-purple-200 shadow-xs"></span>
+            <div id="profileCard" class="hidden mt-4 p-4 rounded-xl bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] border border-purple-200/80 text-xs space-y-3 animate-fade-in">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-purple-200/70 pb-2 gap-2">
+                    <span class="font-bold text-purple-800 text-xs flex items-center"><i class="fa-solid fa-user-check text-teal-600 mr-1.5"></i> Data Karyawan Terverifikasi</span>
+                    <span id="pStore" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 font-bold border border-teal-200 shadow-2xs"></span>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-stone-700">
                     <div><span class="text-stone-400 block text-[10px]">NIK:</span> <strong id="pNik" class="text-stone-900">-</strong></div>
@@ -176,9 +174,8 @@
                     <div><span class="text-stone-400 block text-[10px]">Region:</span> <strong id="pReg" class="text-stone-900">-</strong></div>
                 </div>
 
-                <!-- RIWAYAT TOPIK SESUAI BULAN YANG DIPILIH -->
-                <div class="pt-2.5 border-t border-purple-200/80">
-                    <span class="text-fuchsia-600 font-semibold block mb-1.5 text-[11px]">Riwayat Modul Ecosystem Mastery Session pada Periode Terpilih:</span>
+                <div class="pt-2.5 border-t border-purple-200/70">
+                    <span class="text-teal-800 font-semibold block mb-1.5 text-[11px]">Riwayat Modul Ecosystem Mastery Session pada Periode Terpilih:</span>
                     <div id="historyTopics" class="flex flex-wrap gap-1.5 text-[11px] text-stone-500">
                         <span class="italic text-stone-400">Memuat riwayat...</span>
                     </div>
@@ -187,25 +184,30 @@
         </section>
 
         <!-- FORMULIR INPUT EVALUASI EMS -->
-        <section class="relative z-10 bg-white/90 backdrop-blur-md border border-purple-200/70 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/40 space-y-5">
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-5">
             <div class="flex items-center justify-between border-b border-purple-100 pb-3">
-                <h2 class="text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center">
-                    <i class="fa-solid fa-pen-to-square text-[#9333EA] mr-2"></i> Penilaian Sesi & Dokumentasi
+                <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-pen-to-square text-teal-600 mr-2"></i> Penilaian Sesi &amp; Dokumentasi
                 </h2>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200">EMS 2026</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">EMS 2026</span>
             </div>
 
             <!-- 4 PILIHAN MODULE (TOPIC) + KAMERA AUTO-RESIZE 720p -->
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                    <label class="block text-xs font-bold text-stone-700 flex items-center">
-                        <i class="fa-solid fa-layer-group text-[#9333EA] mr-1.5"></i> Topic / Module & Dokumentasi Foto <span class="text-rose-500 ml-1">*</span>
-                    </label>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-800 flex items-center">
+                            <i class="fa-solid fa-layer-group text-purple-700 mr-1.5"></i> Topic / Module &amp; Dokumentasi Foto <span class="text-rose-500 ml-1">*</span>
+                        </label>
+                        <p class="text-[10px] text-teal-800 font-medium mt-0.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Format selain JPEG (PNG/WebP/kamera) otomatis dikonversi ke JPEG &amp; di-resize ke maksimal 720p. Jika HEIC gagal terbuka di browser, ubah ke JPEG/PNG/WebP.
+                        </p>
+                    </div>
                     <div class="flex items-center space-x-2">
-                        <span id="selectedModuleIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 border border-purple-200">
+                        <span id="selectedModuleIndicator" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200">
                             Belum ada module dipilih
                         </span>
-                        <button type="button" id="resetModuleChoiceBtn" onclick="resetModuleSelection()" class="hidden text-[10px] font-bold text-stone-500 hover:text-purple-600 underline cursor-pointer">
+                        <button type="button" id="resetModuleChoiceBtn" onclick="resetModuleSelection()" class="hidden text-[10px] font-bold text-teal-700 hover:text-purple-800 underline cursor-pointer">
                             Ganti Module
                         </button>
                     </div>
@@ -213,10 +215,10 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="moduleCardsContainer">
                     <!-- MODULE 1: DEMO MAC -->
-                    <div data-module-card="Demo Mac" onclick="selectEmsModule('Demo Mac')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-[#9333EA]">
+                    <div data-module-card="Demo Mac" onclick="selectEmsModule('Demo Mac')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Mac" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-laptop"></i>
                             </span>
                             <div>
@@ -224,27 +226,27 @@
                                 <div class="module-sub text-[10px] text-stone-500">Opsi A — Demo Produk</div>
                             </div>
                         </div>
-                        <div class="pt-2 border-t border-purple-200/60" onclick="event.stopPropagation()">
+                        <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Mac" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Mac', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Mac')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-purple-50 text-purple-600 border border-purple-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
-                                <i class="fa-solid fa-camera"></i>
-                                <span>Foto Sesi (720p)</span>
+                            <button type="button" onclick="triggerModuleCamera('Demo Mac')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                                <i class="fa-solid fa-camera text-teal-600"></i>
+                                <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
-                            <div id="photoPreviewWrap_Demo_Mac" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-black/5">
+                            <div id="photoPreviewWrap_Demo_Mac" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Mac" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-white/95 flex items-center justify-between text-[9px] font-bold text-stone-700">
-                                    <span id="photoMeta_Demo_Mac" class="text-emerald-600 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Mac')" class="text-purple-600 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                    <span id="photoMeta_Demo_Mac" class="text-teal-700 truncate">720p Ready</span>
+                                    <button type="button" onclick="removeModulePhoto('Demo Mac')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- MODULE 2: DEMO APPLE WATCH -->
-                    <div data-module-card="Demo Apple Watch" onclick="selectEmsModule('Demo Apple Watch')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-[#9333EA]">
+                    <div data-module-card="Demo Apple Watch" onclick="selectEmsModule('Demo Apple Watch')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Apple Watch" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-clock"></i>
                             </span>
                             <div>
@@ -252,27 +254,27 @@
                                 <div class="module-sub text-[10px] text-stone-500">Opsi A — Demo Produk</div>
                             </div>
                         </div>
-                        <div class="pt-2 border-t border-purple-200/60" onclick="event.stopPropagation()">
+                        <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Apple_Watch" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Apple Watch', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Apple Watch')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-purple-50 text-purple-600 border border-purple-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
-                                <i class="fa-solid fa-camera"></i>
-                                <span>Foto Sesi (720p)</span>
+                            <button type="button" onclick="triggerModuleCamera('Demo Apple Watch')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                                <i class="fa-solid fa-camera text-teal-600"></i>
+                                <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
-                            <div id="photoPreviewWrap_Demo_Apple_Watch" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-black/5">
+                            <div id="photoPreviewWrap_Demo_Apple_Watch" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Apple_Watch" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-white/95 flex items-center justify-between text-[9px] font-bold text-stone-700">
-                                    <span id="photoMeta_Demo_Apple_Watch" class="text-emerald-600 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Apple Watch')" class="text-purple-600 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                    <span id="photoMeta_Demo_Apple_Watch" class="text-teal-700 truncate">720p Ready</span>
+                                    <button type="button" onclick="removeModulePhoto('Demo Apple Watch')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- MODULE 3: DEMO AKSESORIS -->
-                    <div data-module-card="Demo Aksesoris" onclick="selectEmsModule('Demo Aksesoris')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-[#9333EA]">
+                    <div data-module-card="Demo Aksesoris" onclick="selectEmsModule('Demo Aksesoris')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Aksesoris" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-headphones"></i>
                             </span>
                             <div>
@@ -280,27 +282,27 @@
                                 <div class="module-sub text-[10px] text-stone-500">Opsi A — Demo Produk</div>
                             </div>
                         </div>
-                        <div class="pt-2 border-t border-purple-200/60" onclick="event.stopPropagation()">
+                        <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Aksesoris" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Aksesoris', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Aksesoris')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-purple-50 text-purple-600 border border-purple-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
-                                <i class="fa-solid fa-camera"></i>
-                                <span>Foto Sesi (720p)</span>
+                            <button type="button" onclick="triggerModuleCamera('Demo Aksesoris')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                                <i class="fa-solid fa-camera text-teal-600"></i>
+                                <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
-                            <div id="photoPreviewWrap_Demo_Aksesoris" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-black/5">
+                            <div id="photoPreviewWrap_Demo_Aksesoris" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Aksesoris" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-white/95 flex items-center justify-between text-[9px] font-bold text-stone-700">
-                                    <span id="photoMeta_Demo_Aksesoris" class="text-emerald-600 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Demo Aksesoris')" class="text-purple-600 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                    <span id="photoMeta_Demo_Aksesoris" class="text-teal-700 truncate">720p Ready</span>
+                                    <button type="button" onclick="removeModulePhoto('Demo Aksesoris')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- MODULE 4: QUESTION EXERCISE -->
-                    <div data-module-card="Question Exercise" onclick="selectEmsModule('Question Exercise')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-[#9333EA]">
+                    <div data-module-card="Question Exercise" onclick="selectEmsModule('Question Exercise')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Question Exercise" class="sr-only">
                         <div class="flex items-center space-x-2.5">
-                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
+                            <span class="module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors">
                                 <i class="fa-solid fa-circle-question"></i>
                             </span>
                             <div>
@@ -308,17 +310,17 @@
                                 <div class="module-sub text-[10px] text-stone-500">Opsi B — Probing</div>
                             </div>
                         </div>
-                        <div class="pt-2 border-t border-purple-200/60" onclick="event.stopPropagation()">
+                        <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Question_Exercise" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Question Exercise', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Question Exercise')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-purple-50 text-purple-600 border border-purple-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
-                                <i class="fa-solid fa-camera"></i>
-                                <span>Foto Sesi (720p)</span>
+                            <button type="button" onclick="triggerModuleCamera('Question Exercise')" class="cam-btn w-full py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                                <i class="fa-solid fa-camera text-teal-600"></i>
+                                <span>Foto Sesi (Auto JPEG 720p)</span>
                             </button>
-                            <div id="photoPreviewWrap_Question_Exercise" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-black/5">
+                            <div id="photoPreviewWrap_Question_Exercise" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Question_Exercise" src="" alt="Preview" class="w-full h-24 object-cover">
-                                <div class="px-2 py-1 bg-white/95 flex items-center justify-between text-[9px] font-bold text-stone-700">
-                                    <span id="photoMeta_Question_Exercise" class="text-emerald-600 truncate">720p Ready</span>
-                                    <button type="button" onclick="removeModulePhoto('Question Exercise')" class="text-purple-600 hover:underline ml-1 cursor-pointer">Hapus</button>
+                                <div class="px-2 py-1 bg-[#FFFDF7] flex items-center justify-between text-[9px] font-bold text-stone-700 border-t border-purple-100">
+                                    <span id="photoMeta_Question_Exercise" class="text-teal-700 truncate">720p Ready</span>
+                                    <button type="button" onclick="removeModulePhoto('Question Exercise')" class="text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                         </div>
@@ -328,35 +330,32 @@
 
             <!-- GRID INPUT: TRAINER / ASSESSOR | TANGGAL KEGIATAN | SCORE (10-100) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <!-- NAMA ASSESSOR (AUTO-FILL DARI MASTER / CUSTOM AUTOCOMPLETE) -->
                 <div class="relative" id="assessorAutocompleteWrapper">
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center justify-between">
-                        <span><i class="fa-solid fa-user-tie text-[#9333EA] mr-1.5"></i> Nama Assessor / Trainer <span class="text-rose-500">*</span></span>
-                        <span id="assessorAutoBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-600 border border-emerald-200 font-bold">Auto-fill</span>
+                        <span><i class="fa-solid fa-user-tie text-purple-700 mr-1.5"></i> Nama Assessor / Trainer <span class="text-rose-500">*</span></span>
+                        <span id="assessorAutoBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold">Auto-fill</span>
                     </label>
-                    <input type="text" id="assessorInput" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="openAssessorSuggestions()" placeholder="Otomatis terisi atau ketik nama..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
-                    <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-300 rounded-2xl shadow-2xl shadow-purple-500/25 max-h-56 overflow-y-auto z-[60] divide-y divide-purple-100">
+                    <input type="text" id="assessorInput" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="openAssessorSuggestions()" placeholder="Otomatis terisi atau ketik nama..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#FFFDF8] border border-purple-300 rounded-2xl shadow-2xl shadow-purple-400/20 max-h-56 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
 
-                <!-- PILIHAN TANGGAL KEGIATAN -->
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
-                        <i class="fa-solid fa-calendar-days text-fuchsia-500 mr-1.5"></i> Tanggal Kegiatan <span class="text-rose-500 ml-1">*</span>
+                        <i class="fa-solid fa-calendar-days text-teal-600 mr-1.5"></i> Tanggal Kegiatan <span class="text-rose-500 ml-1">*</span>
                     </label>
-                    <input type="date" id="dateInput" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-fuchsia-600 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
+                    <input type="date" id="dateInput" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-purple-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                 </div>
 
-                <!-- PILIHAN SCORE (10 - 100) -->
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center justify-between">
-                        <span><i class="fa-solid fa-star-half-stroke text-amber-500 mr-1.5"></i> Score (10 – 100) <span class="text-rose-500">*</span></span>
-                        <span id="scoreStatusBadge" class="text-[10px] px-2 py-0.5 rounded-md font-bold bg-stone-100 text-stone-500">Pilih Skor</span>
+                        <span><i class="fa-solid fa-star-half-stroke text-amber-500 mr-1.5"></i> Score (10 – 100) <span class="text-rose-500 ml-1">*</span></span>
+                        <span id="scoreStatusBadge" class="text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200">Pilih Skor</span>
                     </label>
-                    <select id="scoreSelect" onchange="updateScoreBadge()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-stone-800 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
+                    <select id="scoreSelect" onchange="updateScoreBadge()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                         <option value="" selected disabled>-- Pilih Score (10 - 100) --</option>
-                        <option value="100">100 — Istimewa (Sangat Lancar & Natural)</option>
-                        <option value="90">90 — Sangat Baik (Lancar & Komunikatif)</option>
+                        <option value="100">100 — Istimewa (Sangat Lancar &amp; Natural)</option>
+                        <option value="90">90 — Sangat Baik (Lancar &amp; Komunikatif)</option>
                         <option value="80">80 — Baik / Lulus Standar (PASSED)</option>
                         <option value="70">70 — Cukup (Perlu Pendampingan / Retraining)</option>
                         <option value="60">60 — Kurang (Retraining)</option>
@@ -372,83 +371,76 @@
             <!-- ANY COMMENT -->
             <div>
                 <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
-                    <i class="fa-solid fa-comment-dots text-[#9333EA] mr-1.5"></i> Any Comment <span class="text-rose-500 ml-1">*</span>
+                    <i class="fa-solid fa-comment-dots text-purple-700 mr-1.5"></i> Any Comment <span class="text-rose-500 ml-1">*</span>
                 </label>
-                <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
+                <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
             </div>
 
-            <!-- TERMS & CONDITIONS (TnC) BOX + CHECKLIST PERSETUJUAN -->
-            <div class="rounded-2xl border border-purple-200/90 bg-gradient-to-br from-purple-50/80 via-white to-fuchsia-50/70 p-4 space-y-3">
+            <!-- TERMS & CONDITIONS (TnC) BOX -->
+            <div class="rounded-2xl border border-purple-200/90 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] p-4 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-purple-700 uppercase tracking-wide flex items-center">
-                        <i class="fa-solid fa-file-contract text-[#9333EA] mr-2"></i> TERMS & CONDITIONS (TnC): ECOSYSTEM MASTERY SESSION 2026
+                    <span class="text-xs font-extrabold text-purple-800 uppercase tracking-wide flex items-center">
+                        <i class="fa-solid fa-file-contract text-teal-600 mr-2"></i> TERMS &amp; CONDITIONS (TnC): ECOSYSTEM MASTERY SESSION 2026
                     </span>
                     <span class="text-[10px] text-stone-500 font-medium hidden sm:inline">Baca sebelum submit</span>
                 </div>
 
-                <div class="max-h-52 overflow-y-auto pr-2 text-[11px] text-stone-700 leading-relaxed space-y-2.5 bg-white/85 border border-purple-100 rounded-xl p-3.5">
+                <div class="max-h-52 overflow-y-auto pr-2 text-[11px] text-stone-700 leading-relaxed space-y-2.5 bg-[#FFFDF7]/90 border border-purple-200/60 rounded-xl p-3.5">
                     <div>
                         <strong class="text-stone-900 block">Tujuan Program:</strong>
                         Meningkatkan kepercayaan diri, penguasaan produk, dan keterampilan komunikasi staf dalam berinteraksi dengan pelanggan melalui latihan rutin yang terstruktur.
                     </div>
-
                     <div>
-                        <strong class="text-stone-900 block">1. Waktu & Durasi Pelaksanaan</strong>
+                        <strong class="text-stone-900 block">1. Waktu &amp; Durasi Pelaksanaan</strong>
                         <ul class="list-disc pl-4 space-y-0.5">
                             <li><strong>Jadwal:</strong> Dilaksanakan setiap hari pada saat briefing pagi dan briefing siang.</li>
                             <li><strong>Ketentuan Perangkapan Sesi:</strong> Apabila jumlah peserta/staf pada briefing pagi kurang, giliran dapat dirangkap pada sesi briefing siang sekaligus untuk maksimal 2 orang.</li>
                             <li><strong>Durasi:</strong> Maksimal 5 menit aktivitas per sesi.</li>
                         </ul>
                     </div>
-
                     <div>
-                        <strong class="text-stone-900 block">2. Pilihan Materi & Fokus Sesi</strong>
+                        <strong class="text-stone-900 block">2. Pilihan Materi &amp; Fokus Sesi</strong>
                         <p class="mb-0.5">Setiap sesi, staf wajib memilih salah satu dari dua fokus berikut (dengan topik/fitur yang berbeda setiap harinya):</p>
                         <ul class="list-disc pl-4 space-y-0.5">
-                            <li><strong>Opsi A — Demo Produk (Mac, Apple Watch, & Aksesoris):</strong> Melatih kelancaran dan kepercayaan diri saat mendemonstrasikan ekosistem perangkat secara langsung.</li>
+                            <li><strong>Opsi A — Demo Produk (Mac, Apple Watch, &amp; Aksesoris):</strong> Melatih kelancaran dan kepercayaan diri saat mendemonstrasikan ekosistem perangkat secara langsung.</li>
                             <li><strong>Opsi B — Questions Exercise (Probing):</strong> Melatih kemampuan menggali kebutuhan pelanggan dengan menyusun minimal 3 pertanyaan efektif.</li>
                         </ul>
                     </div>
-
                     <div>
-                        <strong class="text-stone-900 block">3. Ketentuan Persiapan & Pelaksanaan</strong>
+                        <strong class="text-stone-900 block">3. Ketentuan Persiapan &amp; Pelaksanaan</strong>
                         <ul class="list-disc pl-4 space-y-0.5">
                             <li><strong>Relevansi Materi:</strong> Fitur yang dibawakan tidak harus fitur terbaru, namun wajib relevan dengan kebutuhan pelanggan di tahun 2026.</li>
                             <li><strong>Riset Mandiri:</strong> Staf wajib melakukan riset fitur dan menyiapkan draf pertanyaan efektif sebelum dibawakan. Minim persiapan akan memengaruhi penilaian.</li>
                             <li><strong>Alat Bantu (Cue Card):</strong> Staf diperbolehkan membawa catatan kecil di kertas berisi poin-poin panduan agar penyampaian tetap terarah.</li>
                         </ul>
                     </div>
-
                     <div>
-                        <strong class="text-stone-900 block">4. Standar Penyampaian & Penilaian</strong>
+                        <strong class="text-stone-900 block">4. Standar Penyampaian &amp; Penilaian</strong>
                         <p class="mb-1">Penyampaian materi wajib mengalir secara natural (tidak kaku/menghafal teks) dengan menggabungkan fungsi dan manfaat secara jelas sesuai pola berikut:</p>
                         <ol class="list-decimal pl-4 space-y-1">
                             <li>
-                                <strong>Penjelasan Fungsi (Show & Tell):</strong> Menunjukkan cara kerja dan kemudahan fitur secara langsung sambil mengoperasikan unit agar staf terbiasa menjelaskan kegunaan praktis produk di depan pelanggan.
+                                <strong>Penjelasan Fungsi (Show &amp; Tell):</strong> Menunjukkan cara kerja dan kemudahan fitur secara langsung sambil mengoperasikan unit agar staf terbiasa menjelaskan kegunaan praktis produk di depan pelanggan.
                                 <ul class="list-disc pl-4 text-stone-600 mt-0.5">
-                                    <li><em>Contoh (Handoff):</em> "Coba Bapak lihat, saya cukup copy tulisan dari iPhone ini, lalu tinggal saya paste langsung ke MacBook tanpa kabel. Sesimpel itu memindahkan datanya."</li>
-                                    <li><em>Contoh (ECG):</em> "Hanya dengan menempelkan jari di tombol Digital Crown seperti ini selama 30 detik, alat ini langsung membaca irama jantung kita secara akurat."</li>
+                                    <li><em>Contoh (Handoff):</em> &quot;Coba Bapak lihat, saya cukup copy tulisan dari iPhone ini, lalu tinggal saya paste langsung ke MacBook tanpa kabel. Sesimpel itu memindahkan datanya.&quot;</li>
+                                    <li><em>Contoh (ECG):</em> &quot;Hanya dengan menempelkan jari di tombol Digital Crown seperti ini selama 30 detik, alat ini langsung membaca irama jantung kita secara akurat.&quot;</li>
                                 </ul>
                             </li>
                             <li>
-                                <strong>Penyampaian Manfaat + Alasan (Feel – Because):</strong> Menghubungkan manfaat nyata yang dirasakan pelanggan dengan alasan teknis di balik fitur tersebut ("Anda akan merasa [Manfaat], karena [Alasan Teknis]"), sehingga nilai produk terasa relevan dengan kebutuhan sehari-hari pelanggan.
+                                <strong>Penyampaian Manfaat + Alasan (Feel – Because):</strong> Menghubungkan manfaat nyata yang dirasakan pelanggan dengan alasan teknis di balik fitur tersebut (&quot;Anda akan merasa [Manfaat], karena [Alasan Teknis]&quot;).
                                 <ul class="list-disc pl-4 text-stone-600 mt-0.5">
-                                    <li><em>Contoh:</em> "Jadi Anda akan merasa jauh lebih bebas bekerja di mana saja tanpa pusing mencari colokan, karena efisiensi chip Apple Silicon terbaru yang sangat hemat daya."</li>
+                                    <li><em>Contoh:</em> &quot;Jadi Anda akan merasa jauh lebih bebas bekerja di mana saja tanpa pusing mencari colokan, karena efisiensi chip Apple Silicon terbaru yang sangat hemat daya.&quot;</li>
                                 </ul>
                             </li>
                         </ol>
                         <p class="mt-1">Penilaian difokuskan pada tingkat kesiapan/persiapan, kelancaran alur penyampaian, ketepatan menjelaskan fungsi fitur, serta kejelasan menghubungkannya dengan manfaat yang dirasakan pelanggan.</p>
                     </div>
-
                     <div>
-                        <strong class="text-stone-900 block">5. Administrasi & Pelaporan Harian</strong>
+                        <strong class="text-stone-900 block">5. Administrasi &amp; Pelaporan Harian</strong>
                         <ul class="list-disc pl-4 space-y-0.5">
                             <li><strong>Kewajiban Input:</strong> Store Trainer (ST) wajib menginput hasil penilaian setiap kali sesi selesai dilaksanakan pada hari yang sama.</li>
-                            <li><strong>Tautan Pelaporan:</strong> <a href="https://forms.gle/xgpoaSB4Bmc9MeY59" target="_blank" class="text-purple-600 underline font-semibold">https://forms.gle/xgpoaSB4Bmc9MeY59</a></li>
                             <li><strong>Ketentuan Backup:</strong> Apabila Store Trainer sedang libur (off) atau belum ada Store Trainer di toko, tanggung jawab penginputan nilai wajib dialihkan kepada Supervisor (SPV) atau Kasir agar data tetap masuk setiap hari tanpa terputus.</li>
                         </ul>
                     </div>
-
                     <div>
                         <strong class="text-stone-900 block">6. Evaluasi Kinerja</strong>
                         <ul class="list-disc pl-4 space-y-0.5">
@@ -457,9 +449,8 @@
                     </div>
                 </div>
 
-                <!-- CHECKLIST PERSETUJUAN TnC -->
-                <label for="tncCheckbox" class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-purple-200 hover:border-[#9333EA] transition cursor-pointer select-none">
-                    <input type="checkbox" id="tncCheckbox" onchange="toggleSubmitButtonState()" class="mt-0.5 w-4 h-4 rounded text-[#9333EA] border-purple-300 focus:ring-purple-300 cursor-pointer accent-[#9333EA]">
+                <label for="tncCheckbox" class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-[#FFFDF7] border border-purple-200 hover:border-teal-500 transition cursor-pointer select-none">
+                    <input type="checkbox" id="tncCheckbox" onchange="toggleSubmitButtonState()" class="mt-0.5 w-4 h-4 rounded text-teal-600 border-purple-300 focus:ring-teal-300 cursor-pointer accent-teal-600">
                     <span class="text-xs font-bold text-stone-800 leading-snug">
                         Saya memahami TnC ini <span class="text-stone-500 font-normal">(dan menyatakan bahwa penilaian ini dilakukan sesuai standar Ecosystem Mastery Session 2026)</span>
                     </span>
@@ -467,7 +458,7 @@
             </div>
 
             <!-- TOMBOL SUBMIT -->
-            <button type="button" id="submitBtn" onclick="submitAssessment()" disabled class="w-full bg-gradient-to-r from-[#9333EA] via-[#A855F7] to-[#C084FC] hover:from-[#7E22CE] hover:to-[#9333EA] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-purple-400/30 flex items-center justify-center space-x-2 cursor-pointer text-xs">
+            <button type="button" id="submitBtn" onclick="submitAssessment()" disabled class="w-full bg-gradient-to-r from-[#8B5CF6] via-[#7E22CE] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-purple-300/40 flex items-center justify-center space-x-2 cursor-pointer text-xs">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Simpan Hasil Evaluasi EMS ke Database</span>
             </button>
@@ -479,66 +470,65 @@
     <!-- VIEW KEDISIPLINAN BULANAN (HORIZONTAL DATE)  -->
     <!-- ========================================== -->
     <main id="viewDiscipline" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-4 sm:space-y-6 animate-fade-in">
-        <section class="bg-white/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/40 space-y-4">
+        <section class="bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 text-[10px] font-extrabold uppercase tracking-wider">Rekap Harian</span>
-                        <span id="discMonthBadge" class="text-[11px] font-bold text-fuchsia-600">-</span>
+                        <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-extrabold uppercase tracking-wider">Rekap Harian</span>
+                        <span id="discMonthBadge" class="text-[11px] font-bold text-purple-700">-</span>
                     </div>
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
-                        <i class="fa-solid fa-calendar-check mr-2 text-[#9333EA]"></i> Kedisiplinan Bulanan (Geser Kanan untuk Tanggal)
+                        <i class="fa-solid fa-calendar-check mr-2 text-teal-600"></i> Kedisiplinan Bulanan (Geser Kanan untuk Tanggal)
                     </h2>
                     <p class="text-[11px] text-stone-500">Jumlah hari otomatis menyesuaikan bulan yang dipilih tanpa mengganggu tampilan saat pindah bulan</p>
                 </div>
-                <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-stone-700 text-xs font-bold transition cursor-pointer shrink-0">
-                    <i class="fa-solid fa-arrows-rotate mr-1.5 text-fuchsia-500"></i>Sync Data
+                <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrows-rotate mr-1.5 text-teal-600"></i>Sync Data
                 </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Pilih Bulan</label>
-                    <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Pilih Bulan</label>
+                    <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Filter Toko</label>
-                    <select id="discStoreSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Filter Toko</label>
+                    <select id="discStoreSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Mode Tampilan</label>
-                    <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Mode Tampilan</label>
+                    <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="staff">Per Peserta (Staff)</option>
                         <option value="store">Per Toko (Store)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Cari Nama / Toko</label>
-                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Nama / Toko</label>
+                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-600 pt-1">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 mr-1"></span> Ada Sesi (Skor ≥80)</span>
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 mr-1"></span> Ada Sesi (Skor &lt;80)</span>
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-stone-50 border border-stone-200 mr-1"></span> Kosong</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-teal-100 border border-teal-400 mr-1"></span> Ada Sesi (Skor 80 ke atas)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 mr-1"></span> Ada Sesi (Skor di bawah 80)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-[#FFFDF7] border border-amber-200 mr-1"></span> Kosong</span>
                 </div>
-                <span id="discSummaryMeta" class="font-bold text-purple-700">0 Baris</span>
+                <span id="discSummaryMeta" class="font-bold text-purple-800">0 Baris</span>
             </div>
 
-            <!-- HORIZONTAL SCROLLING DATE GRID -->
             <div class="overflow-x-auto max-h-[28rem] overflow-y-auto rounded-xl border border-purple-200/80">
                 <table class="w-full text-left border-collapse text-[11px]">
-                    <thead id="discTableHead" class="bg-purple-50 text-[10px] text-purple-900 uppercase sticky top-0 z-20 border-b border-purple-200">
+                    <thead id="discTableHead" class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 text-[10px] text-purple-950 uppercase sticky top-0 z-20 border-b border-purple-200">
                     </thead>
-                    <tbody id="discTableBody" class="divide-y divide-purple-100 text-stone-700 bg-white">
+                    <tbody id="discTableBody" class="divide-y divide-purple-100 text-stone-700 bg-[#FFFDF8]">
                     </tbody>
                 </table>
             </div>
@@ -551,70 +541,64 @@
     <main id="viewSummary" class="hidden max-w-6xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
 
         <!-- CONTROL TOWER FILTER BAR & EXPORT TOOLBAR -->
-        <section class="relative z-30 bg-white/90 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/40 space-y-4">
+        <section class="relative z-30 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3.5">
                 <div>
                     <div class="flex items-center space-x-2">
-                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 text-[10px] font-extrabold uppercase tracking-wider">Management Intelligence</span>
+                        <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-extrabold uppercase tracking-wider">Management Intelligence</span>
                         <span id="activeFilterCountBadge" class="text-[10px] font-semibold text-stone-500">Semua Data Aktif</span>
                     </div>
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
-                        <i class="fa-solid fa-chart-line mr-2 text-[#9333EA]"></i> Ecosystem Mastery System — Executive Control Tower
+                        <i class="fa-solid fa-chart-line mr-2 text-purple-700"></i> EMS (Ecosystem Mastery System) — Executive Control Tower
                     </h2>
                     <p class="text-[11px] text-stone-500">Monitoring kepatuhan harian, rata-rata skor kompetensi, ranking toko/trainer, dan prioritas retraining</p>
                 </div>
 
-                <!-- ACTION TOOLBAR -->
                 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
-                    <button type="button" onclick="resetAllDashboardFilters()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer flex items-center">
-                        <i class="fa-solid fa-rotate-left mr-1.5 text-stone-500"></i> Reset Filter
+                    <button type="button" onclick="resetAllDashboardFilters()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer flex items-center">
+                        <i class="fa-solid fa-rotate-left mr-1.5 text-amber-700"></i> Reset Filter
                     </button>
 
-                    <button type="button" onclick="fetchDataFromSheet()" id="dashRefreshBtn" class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-stone-700 text-xs font-semibold transition cursor-pointer flex items-center shadow-2xs">
-                        <i id="dashRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-fuchsia-500"></i>
-                        <span id="dashRefreshText">Sync Data</span>
-                    </button>
-
-                    <button type="button" onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-xl bg-fuchsia-50 hover:bg-fuchsia-100 border border-fuchsia-200 text-fuchsia-700 text-xs font-bold transition cursor-pointer flex items-center">
-                        <i class="fa-solid fa-copy mr-1.5"></i> Salin Laporan WA
+                    <button type="button" onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-xs font-bold transition cursor-pointer flex items-center">
+                        <i class="fa-solid fa-copy mr-1.5 text-purple-700"></i> Salin Laporan WA
                     </button>
 
                     <!-- DROPDOWN MENU EXPORT EXCEL -->
                     <div class="relative z-50" id="exportDropdownWrapper">
-                        <button type="button" onclick="toggleExportMenu()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#A855F7] hover:from-[#7E22CE] hover:to-[#9333EA] text-white text-xs font-bold transition cursor-pointer flex items-center shadow-md shadow-purple-400/30">
+                        <button type="button" onclick="toggleExportMenu()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] text-white text-xs font-bold transition cursor-pointer flex items-center shadow-md shadow-purple-300/40">
                             <i class="fa-solid fa-file-excel mr-1.5"></i> Export Excel
                             <i class="fa-solid fa-chevron-down ml-1.5 text-[10px]"></i>
                         </button>
-                        <div id="exportMenuDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white border border-purple-200 shadow-2xl shadow-purple-400/30 z-[999] overflow-hidden text-xs">
-                            <div class="px-3 py-2 bg-purple-50 border-b border-purple-100 text-[10px] font-bold uppercase tracking-wider text-purple-600">
+                        <div id="exportMenuDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-[#FFFDF8] border border-purple-200 shadow-2xl shadow-purple-400/25 z-[999] overflow-hidden text-xs">
+                            <div class="px-3 py-2 bg-purple-50 border-b border-purple-100 text-[10px] font-bold uppercase tracking-wider text-purple-800">
                                 Unduh Laporan Manajemen (.xlsx)
                             </div>
-                            <button type="button" onclick="exportExcel('full')" class="w-full text-left px-3.5 py-2.5 bg-white hover:bg-purple-50 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
-                                <i class="fa-solid fa-layer-group text-[#9333EA] mt-0.5"></i>
+                            <button type="button" onclick="exportExcel('full')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
+                                <i class="fa-solid fa-layer-group text-purple-700 mt-0.5"></i>
                                 <div>
                                     <div class="font-bold text-stone-800">Executive Pack Lengkap (5 Sheet)</div>
-                                    <div class="text-[10px] text-stone-500">Summary, Matriks Toko, Matriks Peserta, Retraining & Log</div>
+                                    <div class="text-[10px] text-stone-500">Summary, Matriks Toko, Matriks Peserta, Retraining &amp; Log</div>
                                 </div>
                             </button>
-                            <button type="button" onclick="exportExcel('store_matrix')" class="w-full text-left px-3.5 py-2.5 bg-white hover:bg-purple-50 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
-                                <i class="fa-solid fa-store text-fuchsia-500 mt-0.5"></i>
+                            <button type="button" onclick="exportExcel('store_matrix')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
+                                <i class="fa-solid fa-store text-teal-600 mt-0.5"></i>
                                 <div>
-                                    <div class="font-bold text-stone-800">Leaderboard & Matriks Toko</div>
-                                    <div class="text-[10px] text-stone-500">Pass rate, rata-rata skor & kelengkapan modul</div>
+                                    <div class="font-bold text-stone-800">Leaderboard &amp; Matriks Toko</div>
+                                    <div class="text-[10px] text-stone-500">Pass rate, rata-rata skor &amp; kelengkapan modul</div>
                                 </div>
                             </button>
-                            <button type="button" onclick="exportExcel('staff_matrix')" class="w-full text-left px-3.5 py-2.5 bg-white hover:bg-purple-50 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
-                                <i class="fa-solid fa-users text-amber-500 mt-0.5"></i>
+                            <button type="button" onclick="exportExcel('staff_matrix')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer border-b border-purple-100">
+                                <i class="fa-solid fa-users text-amber-600 mt-0.5"></i>
                                 <div>
                                     <div class="font-bold text-stone-800">Rapor Kompetensi per Staff</div>
-                                    <div class="text-[10px] text-stone-500">Status & nilai per modul untuk seluruh karyawan</div>
+                                    <div class="text-[10px] text-stone-500">Status &amp; nilai per modul untuk seluruh karyawan</div>
                                 </div>
                             </button>
-                            <button type="button" onclick="exportExcel('watchlist')" class="w-full text-left px-3.5 py-2.5 bg-white hover:bg-purple-50 flex items-start space-x-2.5 transition cursor-pointer">
+                            <button type="button" onclick="exportExcel('watchlist')" class="w-full text-left px-3.5 py-2.5 bg-[#FFFDF8] hover:bg-teal-50/70 flex items-start space-x-2.5 transition cursor-pointer">
                                 <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5"></i>
                                 <div>
                                     <div class="font-bold text-stone-800">Action Plan Retraining</div>
-                                    <div class="text-[10px] text-stone-500">Daftar peserta skor &lt;80 beserta catatan</div>
+                                    <div class="text-[10px] text-stone-500">Daftar peserta skor di bawah 80 beserta catatan</div>
                                 </div>
                             </button>
                         </div>
@@ -622,11 +606,11 @@
                 </div>
             </div>
 
-            <!-- 8 FILTER RELEVAN UNTUK MANAJEMEN (2 BARIS x 4 KOLOM) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- FILTER DASHBOARD -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-regular fa-calendar text-[#9333EA] mr-1"></i>Periode Bulan</label>
-                    <select id="sumFilterMonth" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-regular fa-calendar text-purple-700 mr-1"></i>Periode Bulan</label>
+                    <select id="sumFilterMonth" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
@@ -635,53 +619,32 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-globe text-[#9333EA] mr-1"></i>Region</label>
-                    <select id="sumFilterRegion" onchange="onHierarchyFilterChange('region')" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
-                        <option value="ALL">Semua Region</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-map-location-dot text-[#9333EA] mr-1"></i>Sub-Region</label>
-                    <select id="sumFilterSubRegion" onchange="onHierarchyFilterChange('subregion')" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
-                        <option value="ALL">Semua Sub-Region</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-user-tie text-[#9333EA] mr-1"></i>Area Manager (AM)</label>
-                    <select id="sumFilterAm" onchange="onHierarchyFilterChange('am')" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
-                        <option value="ALL">Semua Area Manager</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-store text-fuchsia-500 mr-1"></i>Toko (Store)</label>
-                    <select id="sumFilterStore" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-store text-teal-600 mr-1"></i>Toko (Store)</label>
+                    <select id="sumFilterStore" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-chalkboard-user text-fuchsia-500 mr-1"></i>Trainer / Assessor</label>
-                    <select id="sumFilterTrainer" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-chalkboard-user text-teal-600 mr-1"></i>Trainer / Assessor</label>
+                    <select id="sumFilterTrainer" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Trainer / Assessor</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-layer-group text-fuchsia-500 mr-1"></i>Topic / Module</label>
-                    <select id="sumFilterTopic" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-layer-group text-purple-700 mr-1"></i>Topic / Module</label>
+                    <select id="sumFilterTopic" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Module</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1"><i class="fa-solid fa-shield-halved text-fuchsia-500 mr-1"></i>Status Kompetensi</label>
-                    <select id="sumFilterStatus" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
-                        <option value="ALL">Semua Status (Passed & Retrain)</option>
-                        <option value="PASSED">Hanya PASSED (Skor ≥ 80)</option>
-                        <option value="RETRAINING">Hanya RETRAINING (Skor &lt; 80)</option>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-shield-halved text-teal-600 mr-1"></i>Status Kompetensi</label>
+                    <select id="sumFilterStatus" onchange="renderManagementSummary()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                        <option value="ALL">Semua Status (Passed &amp; Retrain)</option>
+                        <option value="PASSED">Hanya PASSED (Skor 80 ke atas)</option>
+                        <option value="RETRAINING">Hanya RETRAINING (Skor di bawah 80)</option>
                     </select>
                 </div>
             </div>
@@ -689,147 +652,113 @@
 
         <!-- 5 EXECUTIVE KPI CARDS -->
         <section class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            <div class="bg-white/95 backdrop-blur-sm border border-purple-200/80 rounded-2xl p-4 shadow-md shadow-purple-200/25">
-                <div class="flex items-center justify-between text-stone-500 text-[11px] font-semibold mb-1">
+            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-200/90 rounded-2xl p-4 shadow-md shadow-purple-200/20">
+                <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
                     <span>Total Sesi EMS</span>
-                    <i class="fa-solid fa-file-signature text-[#9333EA]"></i>
+                    <i class="fa-solid fa-file-signature text-purple-700"></i>
                 </div>
-                <div id="kpiTotalSessions" class="text-2xl font-extrabold text-stone-800">0</div>
-                <div id="kpiUniqueStaff" class="text-[10px] text-stone-500 mt-1">0 peserta unik</div>
+                <div id="kpiTotalSessions" class="text-2xl font-extrabold text-stone-900">0</div>
+                <div id="kpiUniqueStaff" class="text-[10px] text-stone-600 mt-1">0 peserta unik</div>
             </div>
 
-            <div class="bg-white/95 backdrop-blur-sm border border-amber-200/90 rounded-2xl p-4 shadow-md shadow-purple-200/25">
-                <div class="flex items-center justify-between text-stone-500 text-[11px] font-semibold mb-1">
+            <div class="bg-[#FFFDF4]/95 backdrop-blur-sm border border-amber-200/90 rounded-2xl p-4 shadow-md shadow-amber-200/20">
+                <div class="flex items-center justify-between text-amber-900 text-[11px] font-bold mb-1">
                     <span>Rata-rata Skor</span>
                     <i class="fa-solid fa-star text-amber-500"></i>
                 </div>
-                <div id="kpiAvgScore" class="text-2xl font-extrabold text-amber-600">0.0</div>
-                <div id="kpiScoreRange" class="text-[10px] text-stone-500 mt-1">Skala 10 – 100</div>
+                <div id="kpiAvgScore" class="text-2xl font-extrabold text-amber-700">0.0</div>
+                <div id="kpiScoreRange" class="text-[10px] text-stone-600 mt-1">Skala 10 – 100</div>
             </div>
 
-            <div class="bg-white/95 backdrop-blur-sm border border-emerald-200/90 rounded-2xl p-4 shadow-md shadow-purple-200/25">
-                <div class="flex items-center justify-between text-stone-500 text-[11px] font-semibold mb-1">
-                    <span>Pass Rate (≥80)</span>
-                    <i class="fa-solid fa-award text-emerald-500"></i>
+            <div class="bg-[#F0FDFA]/95 backdrop-blur-sm border border-teal-200/90 rounded-2xl p-4 shadow-md shadow-teal-200/20">
+                <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
+                    <span>Pass Rate (80+)</span>
+                    <i class="fa-solid fa-award text-teal-600"></i>
                 </div>
-                <div id="kpiPassRate" class="text-2xl font-extrabold text-emerald-600">0%</div>
-                <div id="kpiPassedCount" class="text-[10px] text-stone-500 mt-1">0 sesi lulus</div>
+                <div id="kpiPassRate" class="text-2xl font-extrabold text-teal-700">0%</div>
+                <div id="kpiPassedCount" class="text-[10px] text-stone-600 mt-1">0 sesi lulus</div>
             </div>
 
-            <div class="bg-white/95 backdrop-blur-sm border border-purple-300/80 rounded-2xl p-4 shadow-md shadow-purple-200/25">
-                <div class="flex items-center justify-between text-stone-500 text-[11px] font-semibold mb-1">
+            <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-300/80 rounded-2xl p-4 shadow-md shadow-purple-200/20">
+                <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
                     <span>Perlu Retraining</span>
                     <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
                 </div>
-                <div id="kpiRetrainingCount" class="text-2xl font-extrabold text-purple-600">0</div>
-                <div id="kpiRetrainingPct" class="text-[10px] text-stone-500 mt-1">0% dari total sesi</div>
+                <div id="kpiRetrainingCount" class="text-2xl font-extrabold text-purple-700">0</div>
+                <div id="kpiRetrainingPct" class="text-[10px] text-stone-600 mt-1">0% dari total sesi</div>
             </div>
 
-            <div class="col-span-2 sm:col-span-1 bg-white/95 backdrop-blur-sm border border-fuchsia-200/90 rounded-2xl p-4 shadow-md shadow-purple-200/25">
-                <div class="flex items-center justify-between text-stone-500 text-[11px] font-semibold mb-1">
+            <div class="col-span-2 sm:col-span-1 bg-[#FFFDF4]/95 backdrop-blur-sm border border-teal-200/80 rounded-2xl p-4 shadow-md shadow-teal-200/20">
+                <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
                     <span>Partisipasi Toko</span>
-                    <i class="fa-solid fa-store text-fuchsia-500"></i>
+                    <i class="fa-solid fa-store text-teal-600"></i>
                 </div>
-                <div id="kpiStoreCoverage" class="text-2xl font-extrabold text-fuchsia-600">0%</div>
-                <div id="kpiStoreDetail" class="text-[10px] text-stone-500 mt-1">0 / 0 toko aktif</div>
-            </div>
-        </section>
-
-        <!-- PERFORMA PER MODULE + LEADERBOARD AREA MANAGER & TRAINER -->
-        <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- KARTU 4 MODULE (7 KOLOM) -->
-            <div class="lg:col-span-7 bg-white/90 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 shadow-md shadow-purple-200/25 space-y-3">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-grid-2 text-[#9333EA] mr-2"></i> Performa per Module (Klik untuk Filter)
-                    </h3>
-                    <button type="button" onclick="resetTopicFilter()" id="resetTopicBtn" class="hidden text-[11px] text-purple-600 font-bold hover:underline cursor-pointer">
-                        Reset Module
-                    </button>
-                </div>
-                <div id="topicCardsGrid" class="grid grid-cols-2 gap-3">
-                    <!-- Diisi dinamis oleh JS -->
-                </div>
-            </div>
-
-            <!-- LEADERBOARD AREA MANAGER / SUB-REGION (5 KOLOM) -->
-            <div class="lg:col-span-5 bg-white/90 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 shadow-md shadow-purple-200/25 space-y-3">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-ranking-star text-fuchsia-500 mr-2"></i> Ringkasan per Area Manager
-                    </h3>
-                    <span class="text-[10px] text-stone-400 font-medium">Klik AM untuk filter</span>
-                </div>
-                <div id="amLeaderboardContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-                    <!-- Diisi dinamis oleh JS -->
-                </div>
+                <div id="kpiStoreCoverage" class="text-2xl font-extrabold text-teal-700">0%</div>
+                <div id="kpiStoreDetail" class="text-[10px] text-stone-600 mt-1">0 / 0 toko aktif</div>
             </div>
         </section>
 
         <!-- TABEL ANALISIS UTAMA: MATRIKS TOKO | MATRIKS PESERTA | LOG EVALUASI LENGKAP -->
-        <section class="relative z-10 bg-white/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/40 space-y-4">
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3">
-                <div class="flex flex-wrap bg-purple-50/90 p-1 rounded-xl border border-purple-200/80 gap-1">
-                    <button type="button" onclick="switchMatrixMode('store')" id="btnMatrixStore" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-xs">
+                <div class="flex flex-wrap bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 gap-1">
+                    <button type="button" onclick="switchMatrixMode('store')" id="btnMatrixStore" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs">
                         <i class="fa-solid fa-store mr-1.5"></i>Matriks Toko
                     </button>
-                    <button type="button" onclick="switchMatrixMode('staff')" id="btnMatrixStaff" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-500 hover:text-purple-600">
+                    <button type="button" onclick="switchMatrixMode('staff')" id="btnMatrixStaff" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
                         <i class="fa-solid fa-user-check mr-1.5"></i>Matriks Peserta
                     </button>
-                    <button type="button" onclick="switchMatrixMode('log')" id="btnMatrixLog" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-500 hover:text-purple-600">
+                    <button type="button" onclick="switchMatrixMode('log')" id="btnMatrixLog" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800">
                         <i class="fa-solid fa-list-check mr-1.5"></i>Log Detail Evaluasi
                     </button>
                 </div>
 
-                <!-- Legenda & Filter Cepat Matriks -->
                 <div class="flex flex-wrap items-center gap-3 text-[10px] text-stone-600 font-medium">
-                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-400 mr-1"></span> Lulus (≥80)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-teal-100 border border-teal-500 mr-1"></span> Lulus (80+)</span>
                     <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-400 mr-1"></span> Parsial (50–79%)</span>
-                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-purple-100 border border-rose-400 mr-1"></span> Retraining (&lt;80)</span>
-                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-stone-100 border border-stone-300 mr-1"></span> Belum (—)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-purple-100 border border-purple-500 mr-1"></span> Retraining (&lt;80)</span>
+                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-[#FFFDF7] border border-stone-300 mr-1"></span> Belum (—)</span>
                 </div>
             </div>
 
-            <!-- Search & Quick Filter Bar -->
             <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                     <div class="relative w-full sm:w-72">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-purple-400 text-xs"></i>
-                        <input type="text" id="matrixSearchInput" onkeyup="renderActiveMatrix()" placeholder="Cari toko, peserta, atau trainer..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#9333EA]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-teal-600 text-xs"></i>
+                        <input type="text" id="matrixSearchInput" onkeyup="renderActiveMatrix()" placeholder="Cari toko, peserta, atau trainer..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                     </div>
-                    <label class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-stone-600 bg-purple-50/70 px-2.5 py-1.5 rounded-xl border border-purple-200/70 cursor-pointer whitespace-nowrap">
-                        <input type="checkbox" id="onlyRetrainMatrixCb" onchange="renderActiveMatrix()" class="accent-[#9333EA] cursor-pointer">
+                    <label class="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-stone-700 bg-[#FAF5FF] px-2.5 py-1.5 rounded-xl border border-purple-200/80 cursor-pointer whitespace-nowrap">
+                        <input type="checkbox" id="onlyRetrainMatrixCb" onchange="renderActiveMatrix()" class="accent-teal-600 cursor-pointer">
                         <span>Hanya Perlu Retraining</span>
                     </label>
                 </div>
-                <span id="matrixRowCount" class="text-[11px] text-stone-500 font-semibold">Menampilkan 0 baris</span>
+                <span id="matrixRowCount" class="text-[11px] text-stone-600 font-semibold">Menampilkan 0 baris</span>
             </div>
 
-            <!-- CONTAINER TABEL MATRIKS -->
             <div class="overflow-x-auto max-h-[26rem] overflow-y-auto rounded-xl border border-purple-200/80">
                 <table class="w-full text-left border-collapse text-xs">
-                    <thead id="matrixTableHead" class="bg-purple-50 text-[10px] text-purple-800 uppercase sticky top-0 z-10 border-b border-purple-200">
+                    <thead id="matrixTableHead" class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 text-[10px] text-purple-950 uppercase sticky top-0 z-10 border-b border-purple-200">
                     </thead>
-                    <tbody id="matrixTableBody" class="divide-y divide-purple-100 text-stone-700 bg-white">
+                    <tbody id="matrixTableBody" class="divide-y divide-purple-100 text-stone-700 bg-[#FFFDF8]">
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- ACTIONABLE WATCHLIST: DAFTAR PRIORITAS RETRAINING & COACHING -->
-        <section class="relative z-10 bg-white/95 backdrop-blur-md border border-purple-300/80 rounded-2xl p-5 shadow-lg shadow-purple-200/40 space-y-3">
+        <!-- ACTIONABLE WATCHLIST -->
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
-                    <h3 class="text-xs font-bold text-purple-700 uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-bell text-[#9333EA] mr-2"></i> Action Plan: Daftar Prioritas Pendampingan & Retraining (Skor &lt; 80)
+                    <h3 class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-bell text-teal-600 mr-2"></i> Action Plan: Daftar Prioritas Pendampingan &amp; Retraining (Skor &lt; 80)
                     </h3>
                     <p class="text-[10px] text-stone-500 mt-0.5">Peserta yang membutuhkan sesi ulang / pendampingan intensif oleh Store Trainer atau Area Manager</p>
                 </div>
-                <span id="watchlistBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-300">0 Kasus</span>
+                <span id="watchlistBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-300">0 Kasus</span>
             </div>
             <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-purple-200/80">
                 <table class="w-full text-left border-collapse text-xs">
-                    <thead class="bg-purple-50 sticky top-0 border-b border-purple-200 text-[10px] text-purple-800 uppercase">
+                    <thead class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 sticky top-0 border-b border-purple-200 text-[10px] text-purple-950 uppercase">
                         <tr>
                             <th class="py-2.5 px-2.5">Date</th>
                             <th class="py-2.5 px-2.5">Participants Name</th>
@@ -841,7 +770,7 @@
                             <th class="py-2.5 px-2.5">Any Comment</th>
                         </tr>
                     </thead>
-                    <tbody id="watchlistTableBody" class="divide-y divide-purple-100 text-stone-700 bg-white">
+                    <tbody id="watchlistTableBody" class="divide-y divide-purple-100 text-stone-700 bg-[#FFFDF8]">
                         <tr><td colspan="8" class="py-4 text-center text-stone-400">Tidak ada peserta yang memerlukan retraining pada periode ini.</td></tr>
                     </tbody>
                 </table>
@@ -850,39 +779,37 @@
 
     </main>
 
-
     <!-- ========================================== -->
     <!-- VIEW 3: FOTO GALERI DOKUMENTASI EMS        -->
     <!-- ========================================== -->
     <main id="viewGallery" class="hidden max-w-6xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
-        <section class="bg-white/90 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/40 space-y-4">
+        <section class="bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3.5">
                 <div>
                     <div class="flex items-center space-x-2">
-                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 text-[10px] font-extrabold uppercase tracking-wider">Dokumentasi Sesi</span>
-                        <span id="galleryCountBadge" class="text-[10px] font-bold text-purple-600">0 Foto</span>
+                        <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-extrabold uppercase tracking-wider">Dokumentasi Sesi</span>
+                        <span id="galleryCountBadge" class="text-[10px] font-bold text-purple-700">0 Foto</span>
                     </div>
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
-                        <i class="fa-solid fa-photo-film mr-2 text-[#9333EA]"></i> Galeri Foto Evaluasi EMS
+                        <i class="fa-solid fa-photo-film mr-2 text-teal-600"></i> Galeri Foto Evaluasi EMS
                     </h2>
                     <p class="text-[11px] text-stone-500">Menampilkan foto sesi yang tersimpan di Google Drive maupun foto yang baru diambil pada sesi ini</p>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="resetGalleryFilters()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer">
+                    <button type="button" onclick="resetGalleryFilters()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
                         <i class="fa-solid fa-rotate-left mr-1"></i>Reset
                     </button>
-                    <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white text-xs font-bold transition cursor-pointer shadow-sm">
+                    <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] text-white text-xs font-bold transition cursor-pointer shadow-sm">
                         <i class="fa-solid fa-arrows-rotate mr-1"></i>Sync Foto
                     </button>
                 </div>
             </div>
 
-            <!-- Filter Galeri -->
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Periode Bulan</label>
-                    <select id="galFilterMonth" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Periode Bulan</label>
+                    <select id="galFilterMonth" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Periode</option>
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
@@ -890,8 +817,8 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Module / Topic</label>
-                    <select id="galFilterTopic" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Module / Topic</label>
+                    <select id="galFilterTopic" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Module</option>
                         <option value="Demo Mac">Demo Mac</option>
                         <option value="Demo Apple Watch">Demo Apple Watch</option>
@@ -900,41 +827,40 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Toko (Store)</label>
-                    <select id="galFilterStore" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Toko (Store)</label>
+                    <select id="galFilterStore" onchange="renderPhotoGallery()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Cari Peserta / Trainer</label>
-                    <input type="text" id="galSearchInput" oninput="renderPhotoGallery()" placeholder="Ketik nama peserta atau trainer..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Peserta / Trainer</label>
+                    <input type="text" id="galSearchInput" oninput="renderPhotoGallery()" placeholder="Ketik nama peserta atau trainer..." class="turquoise-cream-input w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                 </div>
             </div>
         </section>
 
-        <!-- Grid Kartu Foto Galeri -->
         <section id="galleryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         </section>
     </main>
 
     <!-- MODAL LIGHTBOX FOTO GALERI -->
     <div id="photoLightboxModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="closePhotoLightbox()">
-        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-200" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 bg-purple-50 border-b border-purple-200">
+        <div class="bg-[#FFFDF8] rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-200" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-4 py-3 bg-[#FAF5FF] border-b border-purple-200">
                 <div>
                     <h4 id="lightboxTitle" class="text-xs font-extrabold text-stone-800">Preview Foto Dokumentasi</h4>
                     <p id="lightboxSubtitle" class="text-[10px] text-stone-500">-</p>
                 </div>
-                <button type="button" onclick="closePhotoLightbox()" class="w-7 h-7 rounded-lg bg-white hover:bg-purple-100 text-stone-600 flex items-center justify-center cursor-pointer border border-purple-200">
+                <button type="button" onclick="closePhotoLightbox()" class="w-7 h-7 rounded-lg bg-[#FFFDF7] hover:bg-purple-100 text-stone-600 flex items-center justify-center cursor-pointer border border-purple-200">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             </div>
             <div class="bg-stone-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
                 <img id="lightboxImage" src="" alt="Foto Dokumentasi" class="max-h-[65vh] w-auto object-contain">
             </div>
-            <div class="px-4 py-3 bg-white flex items-center justify-between gap-3 text-xs">
+            <div class="px-4 py-3 bg-[#FFFDF8] flex items-center justify-between gap-3 text-xs">
                 <span id="lightboxNote" class="text-stone-600 italic truncate">-</span>
-                <a id="lightboxDriveLink" href="#" target="_blank" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-[11px] transition">
+                <a id="lightboxDriveLink" href="#" target="_blank" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] transition">
                     <i class="fa-brands fa-google-drive mr-1"></i>Buka di Drive
                 </a>
             </div>
@@ -942,7 +868,7 @@
     </div>
 
     <script>
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw3xpWCCfAgf8NiE43z9bYSfO2vFNqP_9nwEEBHxI-rmsvcZvM-FhTZk-iMhJYezVVb9A/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzv3FjH3kfKuvvVxglgmi1gb7PZNMSTgyca3hMkC0ni0U6nGhl7hP8pBRiQ4rOq5c0SQg/exec";
 
         const DEFAULT_TOPICS = ["Demo Mac", "Demo Apple Watch", "Demo Aksesoris", "Question Exercise"];
 
@@ -951,17 +877,15 @@
         let submitHistoryData = [];
         let selectedStaffProfile = null;
         let selectedEmsModule = "";
-        let modulePhotos = {}; // { "Demo Mac": { base64, width, height, sizeKB, fileName } }
+        let modulePhotos = {};
 
-        // State Executive Dashboard & Export
-        let matrixMode = "store"; // 'store' | 'staff' | 'log'
+        let matrixMode = "store";
         let currentFilteredHistory = [];
         let currentActiveTopics = [];
         let currentStoreMatrixRows = [];
         let currentStaffMatrixRows = [];
         let latestSummarySnapshot = "";
 
-        // State Gauge Bar Progress (Tunggal di Banner)
         let gaugeTimer = null;
         let gaugePercent = 0;
         let isFetching = false;
@@ -983,9 +907,6 @@
             fetchDataFromSheet();
         };
 
-        // ==========================================
-        // INTERAKSI MODULE CARD (DIM UNSELECTED) & KAMERA 720p
-        // ==========================================
         function getModuleDomKey(moduleName) {
             return moduleName.replace(/\s+/g, '_');
         }
@@ -1005,14 +926,14 @@
 
                 if (cardMod === moduleName) {
                     if (radio) radio.checked = true;
-                    card.className = "module-card group cursor-pointer rounded-2xl border-2 border-[#9333EA] bg-gradient-to-br from-[#9333EA] to-[#A855F7] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-lg shadow-purple-400/30 scale-[1.01] opacity-100";
-                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-white text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 shadow-xs";
+                    card.className = "module-card group cursor-pointer rounded-2xl border-2 border-teal-600 bg-gradient-to-br from-[#7E22CE] via-[#9333EA] to-[#0D9488] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-lg shadow-purple-300/40 scale-[1.01] opacity-100";
+                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-[#FFFDF7] text-purple-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs";
                     if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-white leading-tight";
-                    if (subEl) subEl.className = "module-sub text-[10px] text-white/90";
+                    if (subEl) subEl.className = "module-sub text-[10px] text-teal-100";
                 } else {
                     if (radio) radio.checked = false;
-                    card.className = "module-card group cursor-pointer rounded-2xl border border-stone-200 bg-stone-100/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-40 grayscale-[45%] hover:opacity-75";
-                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-stone-200 text-stone-500 flex items-center justify-center text-xs font-bold shrink-0";
+                    card.className = "module-card group cursor-pointer rounded-2xl border border-amber-200/80 bg-[#FFFDF7]/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-50 hover:opacity-80";
+                    if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-amber-100 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0";
                     if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-600 leading-tight";
                     if (subEl) subEl.className = "module-sub text-[10px] text-stone-400";
                 }
@@ -1020,7 +941,7 @@
 
             if (badge) {
                 badge.innerText = `Terpilih: ${moduleName}`;
-                badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200";
+                badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200";
             }
             if (resetBtn) resetBtn.classList.remove('hidden');
         }
@@ -1038,15 +959,15 @@
                 const subEl = card.querySelector('.module-sub');
 
                 if (radio) radio.checked = false;
-                card.className = "module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-[#9333EA] opacity-100";
-                if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
+                card.className = "module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500 opacity-100";
+                if (iconBox) iconBox.className = "module-icon w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
                 if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-stone-800 leading-tight";
                 if (subEl) subEl.className = "module-sub text-[10px] text-stone-500";
             });
 
             if (badge) {
                 badge.innerText = "Belum ada module dipilih";
-                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 border border-purple-200";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200";
             }
             if (resetBtn) resetBtn.classList.add('hidden');
         }
@@ -1067,9 +988,11 @@
             const metaEl = document.getElementById(`photoMeta_${key}`);
             const wrapEl = document.getElementById(`photoPreviewWrap_${key}`);
             const imgEl = document.getElementById(`photoPreviewImg_${key}`);
+            const extMatch = (file.name || "").match(/\.([a-zA-Z0-9]+)$/);
+            const rawExt = extMatch ? extMatch[1].toLowerCase() : (file.type ? file.type.split("/")[1] : "img");
 
             if (wrapEl) wrapEl.classList.remove('hidden');
-            if (metaEl) metaEl.innerText = "Memproses 720p...";
+            if (metaEl) metaEl.innerText = `${rawExt.toUpperCase()} → Auto JPEG 720p...`;
 
             resizeImageTo720p(file, 0.82)
                 .then(result => {
@@ -1081,11 +1004,16 @@
                         fileName: `${moduleName.replace(/\s+/g, '_')}_${Date.now()}.jpg`
                     };
                     if (imgEl) imgEl.src = result.dataUrl;
-                    if (metaEl) metaEl.innerText = `${result.width}×${result.height}px (${result.sizeKB} KB)`;
+                    if (metaEl) metaEl.innerText = `${rawExt.toUpperCase()} → JPEG ${result.width}×${result.height}px (${result.sizeKB} KB)`;
                 })
                 .catch(err => {
                     console.error("Resize error:", err);
-                    alert("Gagal memproses foto kamera. Silakan coba ambil ulang.");
+                    const isHeic = /heic|heif/i.test(rawExt) || /heic|heif/i.test(file.type || "");
+                    alert(
+                        isHeic
+                            ? "Format HEIC/HEIF tidak didukung oleh decoder browser ini. Silakan gunakan foto JPG/JPEG, PNG, atau WebP, atau atur kamera ke format JPEG."
+                            : "Gagal memproses foto. Pastikan file gambar valid (JPG/PNG/WebP) lalu coba ulang."
+                    );
                     removeModulePhoto(moduleName);
                 });
         }
@@ -1101,9 +1029,6 @@
             if (wrapEl) wrapEl.classList.add('hidden');
         }
 
-        /**
-         * Resize foto otomatis ke resolusi maksimal 720p (1280x720 / 720x1280 sesuai orientasi)
-         */
         function resizeImageTo720p(file, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1118,14 +1043,12 @@
                         let targetH = img.height;
 
                         if (targetW >= targetH) {
-                            // Landscape
                             if (targetW > MAX_LONG || targetH > MAX_SHORT) {
                                 const ratio = Math.min(MAX_LONG / targetW, MAX_SHORT / targetH);
                                 targetW = Math.round(targetW * ratio);
                                 targetH = Math.round(targetH * ratio);
                             }
                         } else {
-                            // Portrait
                             if (targetH > MAX_LONG || targetW > MAX_SHORT) {
                                 const ratio = Math.min(MAX_LONG / targetH, MAX_SHORT / targetW);
                                 targetW = Math.round(targetW * ratio);
@@ -1137,6 +1060,8 @@
                         canvas.width = targetW;
                         canvas.height = targetH;
                         const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = "#FFFDF7";
+                        ctx.fillRect(0, 0, targetW, targetH);
                         ctx.drawImage(img, 0, 0, targetW, targetH);
 
                         const dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -1156,9 +1081,6 @@
             });
         }
 
-        // ==========================================
-        // KONTROL GAUGE PROGRESS BAR & TOMBOL REFRESH
-        // ==========================================
         function startFetchGauge(titleText = "Mengambil data terbaru...", subText = "Menghubungkan ke database Google Sheets") {
             isFetching = true;
             gaugePercent = 5;
@@ -1175,26 +1097,21 @@
             const hPct = document.getElementById('headerGaugePct');
             const mIcon = document.getElementById('mobileRefreshIcon');
             const mText = document.getElementById('mobileRefreshText');
-            const dIcon = document.getElementById('dashRefreshIcon');
-            const dText = document.getElementById('dashRefreshText');
 
             if (hIcon) hIcon.classList.add('fa-spin');
             if (hLabel) hLabel.innerText = "Syncing";
             if (hPct) { hPct.classList.remove('hidden'); hPct.innerText = "5%"; }
             if (mIcon) mIcon.classList.add('fa-spin');
             if (mText) mText.innerText = "5%";
-            if (dIcon) dIcon.classList.add('fa-spin');
-            if (dText) dText.innerText = "Memuat...";
 
             const connDot = document.getElementById('connectionDot');
             const connText = document.getElementById('connectionText');
             const connBadge = document.getElementById('connectionBadge');
             if (connDot && connText && connBadge) {
-                connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200";
-                connDot.className = "w-1.5 h-1.5 mr-1.5 bg-fuchsia-500 rounded-full animate-ping";
+                connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200";
+                connDot.className = "w-1.5 h-1.5 mr-1.5 bg-purple-500 rounded-full animate-ping";
                 connText.innerText = "Syncing...";
             }
-
 
             banner.classList.remove('hidden');
             bannerTitle.innerText = titleText;
@@ -1205,7 +1122,6 @@
 
             clearInterval(gaugeTimer);
             gaugeTimer = setInterval(() => {
-                // Persentase ini indikator estimasi, bukan ukuran transfer aktual.
                 if (gaugePercent < 35) {
                     gaugePercent += 3;
                     bannerSub.innerText = "Membaca data Master Karyawan...";
@@ -1242,8 +1158,6 @@
             const hPct = document.getElementById('headerGaugePct');
             const mIcon = document.getElementById('mobileRefreshIcon');
             const mText = document.getElementById('mobileRefreshText');
-            const dIcon = document.getElementById('dashRefreshIcon');
-            const dText = document.getElementById('dashRefreshText');
 
             const connDot = document.getElementById('connectionDot');
             const connText = document.getElementById('connectionText');
@@ -1256,24 +1170,24 @@
             if (isSuccess) {
                 bannerTitle.innerText = customMessage || "Sinkronisasi data selesai (100%)";
                 bannerSub.innerText = `Terakhir diperbarui pukul ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
-                bannerIcon.className = "fa-solid fa-circle-check text-emerald-600 text-xs";
-                bannerFill.className = "bg-emerald-500 h-full w-full transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-emerald-600 w-9 text-right";
+                bannerIcon.className = "fa-solid fa-circle-check text-teal-700 text-xs";
+                bannerFill.className = "bg-teal-600 h-full w-full transition-all duration-300 rounded-full";
+                bannerText.className = "text-[11px] font-extrabold text-teal-700 w-9 text-right";
 
                 if (connDot && connText && connBadge) {
-                    connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200";
-                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full animate-pulse";
+                    connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200";
+                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-teal-500 rounded-full animate-pulse";
                     connText.innerText = "Terhubung";
                 }
             } else {
                 bannerTitle.innerText = "Gagal menyinkronkan data";
                 bannerSub.innerText = "Periksa koneksi internet Anda lalu klik Refresh";
-                bannerIcon.className = "fa-solid fa-triangle-exclamation text-purple-600 text-xs";
-                bannerFill.className = "bg-purple-500 h-full w-full transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-purple-600 w-9 text-right";
+                bannerIcon.className = "fa-solid fa-triangle-exclamation text-purple-700 text-xs";
+                bannerFill.className = "bg-purple-600 h-full w-full transition-all duration-300 rounded-full";
+                bannerText.className = "text-[11px] font-extrabold text-purple-700 w-9 text-right";
 
                 if (connDot && connText && connBadge) {
-                    connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-600 border border-purple-200";
+                    connBadge.className = "hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200";
                     connDot.className = "w-1.5 h-1.5 mr-1.5 bg-purple-500 rounded-full";
                     connText.innerText = "Terputus";
                 }
@@ -1285,14 +1199,12 @@
                 if (hPct) hPct.classList.add('hidden');
                 if (mIcon) mIcon.classList.remove('fa-spin');
                 if (mText) mText.innerText = "Refresh";
-                if (dIcon) dIcon.classList.remove('fa-spin');
-                if (dText) dText.innerText = "Sync Data";
             }, 600);
 
             setTimeout(() => {
                 banner.classList.add('hidden');
-                bannerFill.className = "bg-gradient-to-r from-[#9333EA] to-[#A855F7] h-full w-0 transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-fuchsia-600 w-9 text-right";
+                bannerFill.className = "bg-gradient-to-r from-[#9333EA] to-[#14B8A6] h-full w-0 transition-all duration-300 rounded-full";
+                bannerText.className = "text-[11px] font-extrabold text-teal-700 w-9 text-right";
             }, 2200);
         }
 
@@ -1331,8 +1243,8 @@
             const btnSummary = document.getElementById('tabBtnSummary');
             const btnGallery = document.getElementById('tabBtnGallery');
 
-            const activeClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30";
-            const inactiveClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600";
+            const activeClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40";
+            const inactiveClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-800";
 
             [viewForm, viewDiscipline, viewSummary, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
             [btnForm, btnDiscipline, btnSummary, btnGallery].forEach(b => { if (b) b.className = inactiveClass; });
@@ -1440,9 +1352,9 @@
 
             thead.innerHTML = `
                 <tr>
-                    <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-30 min-w-[160px] sm:min-w-[200px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
+                    <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-30 min-w-[160px] sm:min-w-[200px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
                     ${daysArr.map(d => `<th class="py-2 px-1.5 text-center min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
-                    <th class="py-2.5 px-2.5 text-center bg-purple-100/70 min-w-[64px]">Hari Aktif</th>
+                    <th class="py-2.5 px-2.5 text-center bg-teal-100/70 min-w-[64px]">Hari Aktif</th>
                 </tr>
             `;
 
@@ -1484,19 +1396,19 @@
                     const cls = info.anyFail
                         ? "bg-purple-100 text-purple-800 border-purple-300 font-extrabold"
                         : (info.anyUnscored
-                            ? "bg-stone-100 text-stone-600 border-stone-300 font-extrabold"
-                            : "bg-emerald-100 text-emerald-800 border-emerald-300 font-extrabold");
+                            ? "bg-amber-50 text-amber-800 border-amber-300 font-extrabold"
+                            : "bg-teal-100 text-teal-900 border-teal-400 font-extrabold");
                     return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${escapeHtmlAttr(info.lastScore)})">${info.count}</span></td>`;
                 }).join('');
 
                 return `
-                    <tr class="hover:bg-purple-50/40">
-                        <td class="py-2 px-3 sticky left-0 bg-white z-10 border-r border-purple-100">
+                    <tr class="hover:bg-teal-50/35">
+                        <td class="py-2 px-3 sticky left-0 bg-[#FFFDF8] z-10 border-r border-purple-100">
                             <div class="font-bold text-stone-800 truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.title)}</div>
-                            <div class="text-[9px] text-fuchsia-600 truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.subtitle)}</div>
+                            <div class="text-[9px] text-teal-700 font-medium truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.subtitle)}</div>
                         </td>
                         ${cellsHtml}
-                        <td class="py-2 px-2 text-center font-extrabold text-purple-700 bg-purple-50/40">${activeDaysCount}/${daysInMonth}</td>
+                        <td class="py-2 px-2 text-center font-extrabold text-teal-800 bg-teal-50/50">${activeDaysCount}/${daysInMonth}</td>
                     </tr>
                 `;
             }).join('');
@@ -1508,8 +1420,8 @@
             const btnStaff = document.getElementById('btnMatrixStaff');
             const btnLog = document.getElementById('btnMatrixLog');
 
-            const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-xs";
-            const inactiveCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-500 hover:text-purple-600";
+            const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs";
+            const inactiveCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800";
 
             btnStore.className = (mode === 'store') ? activeCls : inactiveCls;
             btnStaff.className = (mode === 'staff') ? activeCls : inactiveCls;
@@ -1550,6 +1462,7 @@
                         const key = String(emp && emp[2] || "").trim().toLowerCase();
                         if (key && !employeeByName.has(key)) employeeByName.set(key, emp);
                     });
+
                     if(data.submitHistory && data.submitHistory.length > 1) {
                         submitHistoryData = data.submitHistory.slice(1).map(row => {
                             let rawDate = row[7] || row[0];
@@ -1666,7 +1579,6 @@
             const input = document.getElementById('staffInput');
             const clearBtn = document.getElementById('clearStaffBtn');
             if (clearBtn && input) clearBtn.classList.toggle('hidden', !input.value.trim());
-            // Profil baru diisi saat nama dipilih/tepat sama, bukan saat teks parsial diketik.
             const exactMatch = input && masterEmployees.some(emp => getEmpName(emp).toLowerCase() === input.value.trim().toLowerCase());
             if (exactMatch) autofillProfile();
         }
@@ -1678,7 +1590,7 @@
 
             const query = input.value.trim().toLowerCase();
             if (masterEmployees.length === 0) {
-                dropdown.innerHTML = `<div class="px-3.5 py-3 text-xs text-purple-600 font-semibold flex items-center"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Sedang memuat daftar karyawan dari database...</div>`;
+                dropdown.innerHTML = `<div class="px-3.5 py-3 text-xs text-purple-800 font-semibold flex items-center"><i class="fa-solid fa-spinner fa-spin mr-2 text-teal-600"></i>Sedang memuat daftar karyawan dari database...</div>`;
                 dropdown.classList.remove('hidden');
                 return;
             }
@@ -1707,12 +1619,12 @@
                 const pos = emp[6] ? String(emp[6]).trim() : "Staff";
                 const reg = emp[12] ? String(emp[12]).trim() : "";
                 return `
-                    <button type="button" onmousedown="selectStaffSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3.5 py-2.5 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer group">
+                    <button type="button" onmousedown="selectStaffSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer group">
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-stone-800 group-hover:text-purple-700 truncate">${escapeHtmlAttr(name)}</div>
-                            <div class="text-[10px] text-stone-500 truncate"><i class="fa-solid fa-store text-purple-400 mr-1"></i>${escapeHtmlAttr(store)} • ${escapeHtmlAttr(pos)}</div>
+                            <div class="text-xs font-bold text-stone-800 group-hover:text-purple-800 truncate">${escapeHtmlAttr(name)}</div>
+                            <div class="text-[10px] text-stone-500 truncate"><i class="fa-solid fa-store text-teal-600 mr-1"></i>${escapeHtmlAttr(store)} • ${escapeHtmlAttr(pos)}</div>
                         </div>
-                        ${reg ? `<span class="shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-md bg-purple-50 text-purple-600 border border-purple-200">${escapeHtmlAttr(reg)}</span>` : ''}
+                        ${reg ? `<span class="shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-md bg-purple-100/80 text-purple-800 border border-purple-200">${escapeHtmlAttr(reg)}</span>` : ''}
                     </button>
                 `;
             }).join('');
@@ -1733,7 +1645,6 @@
 
         function getEmpName(e) {
             if (!e) return "";
-            // Master Karyawan: No(0), Store(1), Nama(2), ...
             const name = e[2] ? String(e[2]).trim() : "";
             const fallback = e[1] ? String(e[1]).trim() : "";
             return name || fallback;
@@ -1767,7 +1678,7 @@
                 const store = emp[1] ? String(emp[1]).trim() : "-";
                 const pos = emp[6] ? String(emp[6]).trim() : "Staff";
                 return `
-                    <button type="button" onmousedown="selectAssessorSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3 py-2 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer">
+                    <button type="button" onmousedown="selectAssessorSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3 py-2 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-stone-800 truncate">${escapeHtmlAttr(name)}</div>
                             <div class="text-[10px] text-stone-500 truncate">${escapeHtmlAttr(store)} • ${escapeHtmlAttr(pos)}</div>
@@ -1801,24 +1712,15 @@
 
         function getDetectedTopics() {
             const fromHistory = [...new Set(submitHistoryData.map(h => h.topic).filter(t => t && t !== "-"))];
-            const combined = [...new Set([...DEFAULT_TOPICS, ...fromHistory])];
-            return combined;
+            return [...new Set([...DEFAULT_TOPICS, ...fromHistory])];
         }
 
-        // ==========================================
-        // POPULATE & CASCADING FILTERS (EXECUTIVE)
-        // ==========================================
         function populateSummaryFilters() {
-            const regionSelect = document.getElementById('sumFilterRegion');
-            const subRegionSelect = document.getElementById('sumFilterSubRegion');
-            const amSelect = document.getElementById('sumFilterAm');
             const storeSelect = document.getElementById('sumFilterStore');
             const trainerSelect = document.getElementById('sumFilterTrainer');
             const topicSelect = document.getElementById('sumFilterTopic');
+            if (!storeSelect || !trainerSelect || !topicSelect) return;
 
-            const regions = [...new Set(masterEmployees.map(e => e[12]).filter(Boolean))].sort();
-            const subRegions = [...new Set(masterEmployees.map(e => e[11]).filter(Boolean))].sort();
-            const ams = [...new Set(masterEmployees.map(e => e[8]).filter(Boolean))].sort();
             const stores = [...new Set([
                 ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
@@ -1826,56 +1728,13 @@
             const trainers = [...new Set(submitHistoryData.map(h => h.assessor).filter(t => t && t !== "-"))].sort();
             const topics = getDetectedTopics();
 
-            const previous = [regionSelect.value, subRegionSelect.value, amSelect.value, storeSelect.value, trainerSelect.value, topicSelect.value];
-            regionSelect.innerHTML = `<option value="ALL">Semua Region</option>` + regions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            subRegionSelect.innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            const previous = [storeSelect.value, trainerSelect.value, topicSelect.value];
             storeSelect.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
             trainerSelect.innerHTML = `<option value="ALL">Semua Trainer / Assessor</option>` + trainers.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
             topicSelect.innerHTML = `<option value="ALL">Semua Module (${topics.length})</option>` + topics.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            [regionSelect, subRegionSelect, amSelect, storeSelect, trainerSelect, topicSelect].forEach((el, i) => {
+            [storeSelect, trainerSelect, topicSelect].forEach((el, i) => {
                 if ([...el.options].some(option => option.value === previous[i])) el.value = previous[i];
             });
-        }
-
-        function onHierarchyFilterChange(level) {
-            const regionSelect = document.getElementById('sumFilterRegion');
-            const subRegionSelect = document.getElementById('sumFilterSubRegion');
-            const amSelect = document.getElementById('sumFilterAm');
-            const storeSelect = document.getElementById('sumFilterStore');
-            if (!regionSelect || !subRegionSelect || !amSelect || !storeSelect) return;
-
-            // Reset child selections before deriving their available options.
-            if (level === 'region') {
-                subRegionSelect.value = 'ALL';
-                amSelect.value = 'ALL';
-                storeSelect.value = 'ALL';
-            } else if (level === 'subregion') {
-                amSelect.value = 'ALL';
-                storeSelect.value = 'ALL';
-            } else if (level === 'am') {
-                storeSelect.value = 'ALL';
-            }
-
-            const selRegion = regionSelect.value;
-            const selSubReg = subRegionSelect.value;
-            const selAm = amSelect.value;
-            const regionScope = masterEmployees.filter(e => selRegion === "ALL" || String(e[12] || "").trim().toLowerCase() === selRegion.toLowerCase());
-            const subRegions = [...new Set(regionScope.map(e => String(e[11] || "").trim()).filter(Boolean))].sort();
-            if (level === 'region') {
-                subRegionSelect.innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            }
-
-            const subRegionScope = regionScope.filter(e => selSubReg === "ALL" || String(e[11] || "").trim().toLowerCase() === selSubReg.toLowerCase());
-            const ams = [...new Set(subRegionScope.map(e => String(e[8] || "").trim()).filter(Boolean))].sort();
-            if (level === 'region' || level === 'subregion') {
-                amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            }
-
-            const scopedEmps = subRegionScope.filter(e => selAm === "ALL" || String(e[8] || "").trim().toLowerCase() === selAm.toLowerCase());
-            const stores = [...new Set(scopedEmps.map(e => String(e[1] || "").trim()).filter(Boolean))].sort();
-            storeSelect.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
-            renderManagementSummary();
         }
 
         function resetAllDashboardFilters() {
@@ -1885,9 +1744,8 @@
                 const currentMonth = getLocalDateISO().slice(0, 7);
                 monthSelect.value = months.includes(currentMonth) ? currentMonth : (months[months.length - 1] || 'ALL');
             }
-            document.getElementById('sumFilterRegion').value = "ALL";
             populateSummaryFilters();
-            ['sumFilterRegion', 'sumFilterSubRegion', 'sumFilterAm', 'sumFilterStore', 'sumFilterTrainer', 'sumFilterTopic'].forEach(id => {
+            ['sumFilterStore', 'sumFilterTrainer', 'sumFilterTopic'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = "ALL";
             });
@@ -1897,41 +1755,14 @@
             renderManagementSummary();
         }
 
-        function quickSelectTopic(topicName) {
-            const topicSelect = document.getElementById('sumFilterTopic');
-            topicSelect.value = (topicSelect.value === topicName) ? "ALL" : topicName;
-            renderManagementSummary();
-        }
-
-        function quickSelectAm(amName) {
-            const amSelect = document.getElementById('sumFilterAm');
-            amSelect.value = (amSelect.value === amName) ? "ALL" : amName;
-            onHierarchyFilterChange('am');
-        }
-
-        function resetTopicFilter() {
-            document.getElementById('sumFilterTopic').value = "ALL";
-            renderManagementSummary();
-        }
-
-        // ==========================================
-        // RENDER EXECUTIVE CONTROL TOWER
-        // ==========================================
         function renderManagementSummary() {
             const selMonth = document.getElementById('sumFilterMonth').value;
-            const selRegion = document.getElementById('sumFilterRegion').value;
-            const selSubReg = document.getElementById('sumFilterSubRegion').value;
-            const selAm = document.getElementById('sumFilterAm').value;
             const selStore = document.getElementById('sumFilterStore').value;
             const selTrainer = document.getElementById('sumFilterTrainer').value;
             const selTopic = document.getElementById('sumFilterTopic').value;
             const selStatus = document.getElementById('sumFilterStatus').value;
 
-            // Hitung jumlah filter aktif untuk badge informasi
             let activeFilters = 0;
-            if (selRegion !== "ALL") activeFilters++;
-            if (selSubReg !== "ALL") activeFilters++;
-            if (selAm !== "ALL") activeFilters++;
             if (selStore !== "ALL") activeFilters++;
             if (selTrainer !== "ALL") activeFilters++;
             if (selTopic !== "ALL") activeFilters++;
@@ -1940,22 +1771,13 @@
                 ? `${activeFilters} Filter Aktif`
                 : `Semua Data Aktif`;
 
-            const resetBtn = document.getElementById('resetTopicBtn');
-            if (selTopic !== "ALL") resetBtn.classList.remove('hidden');
-            else resetBtn.classList.add('hidden');
-
-            // Base Scope (semua filter kecuali Topic & Status, untuk menghitung kartu per modul)
             const baseScopedHistory = submitHistoryData.filter(item => {
                 const matchMonth = (selMonth === "ALL") || (item.dateStr === selMonth);
-                const matchRegion = (selRegion === "ALL") || (item.region.toLowerCase() === selRegion.toLowerCase());
-                const matchSubReg = (selSubReg === "ALL") || (item.subRegion.toLowerCase() === selSubReg.toLowerCase());
-                const matchAm = (selAm === "ALL") || (item.am.toLowerCase() === selAm.toLowerCase());
                 const matchStore = (selStore === "ALL") || (item.store.toLowerCase() === selStore.toLowerCase());
                 const matchTrainer = (selTrainer === "ALL") || (item.assessor.toLowerCase() === selTrainer.toLowerCase());
-                return matchMonth && matchRegion && matchSubReg && matchAm && matchStore && matchTrainer;
+                return matchMonth && matchStore && matchTrainer;
             });
 
-            // Filtered Penuh
             const filtered = baseScopedHistory.filter(item => {
                 const matchTopic = (selTopic === "ALL") || (item.topic.toLowerCase() === selTopic.toLowerCase());
                 const matchStatus = (selStatus === "ALL") || (item.status === selStatus);
@@ -1963,7 +1785,6 @@
             });
             currentFilteredHistory = filtered;
 
-            // 1. Hitung 5 Executive KPI
             const totalSessions = filtered.length;
             const passedSessions = filtered.filter(i => i.status === "PASSED").length;
             const retrainingSessions = filtered.filter(i => i.status === "RETRAINING").length;
@@ -1983,11 +1804,8 @@
             const scopedMasterStores = new Set(
                 masterEmployees
                     .filter(e => {
-                        const rMatch = (selRegion === "ALL") || (e[12] && e[12].toLowerCase() === selRegion.toLowerCase());
-                        const srMatch = (selSubReg === "ALL") || (e[11] && e[11].toLowerCase() === selSubReg.toLowerCase());
-                        const aMatch = (selAm === "ALL") || (e[8] && e[8].toLowerCase() === selAm.toLowerCase());
                         const stMatch = (selStore === "ALL") || (e[1] && e[1].toLowerCase() === selStore.toLowerCase());
-                        return rMatch && srMatch && aMatch && stMatch && e[1];
+                        return stMatch && e[1];
                     })
                     .map(e => String(e[1]).trim().toLowerCase())
             );
@@ -2005,151 +1823,49 @@
             document.getElementById('kpiStoreCoverage').innerText = `${storeCovPct}%`;
             document.getElementById('kpiStoreDetail').innerText = `${assessedStores.size} / ${scopedMasterStores.size} toko aktif`;
 
-            // 2. Render Kartu Ringkasan per Module (4 Module)
             const topicsList = getDetectedTopics();
             currentActiveTopics = topicsList;
 
-            const topicGrid = document.getElementById('topicCardsGrid');
-            topicGrid.innerHTML = topicsList.map(topic => {
-                const items = baseScopedHistory.filter(h => h.topic.toLowerCase() === topic.toLowerCase());
-                const tot = items.length;
-                const pass = items.filter(h => h.status === "PASSED").length;
-                const retrain = items.filter(h => h.status === "RETRAINING").length;
-                const pending = items.filter(h => h.status === "BELUM DINILAI").length;
-                const assessed = pass + retrain;
-                const rate = assessed > 0 ? Math.round((pass / assessed) * 100) : 0;
-                const tScores = items.map(i => i.numericScore).filter(s => s !== null);
-                const tAvg = tScores.length > 0 ? (tScores.reduce((a, b) => a + b, 0) / tScores.length).toFixed(1) : "—";
-                const isSelected = selTopic.toLowerCase() === topic.toLowerCase();
-
-                const borderClass = isSelected
-                    ? "border-[#9333EA] ring-2 ring-purple-300 bg-gradient-to-br from-purple-50 to-fuchsia-50"
-                    : "border-purple-200/80 hover:border-[#9333EA] bg-white";
-                const rateColor = tot === 0 ? "text-stone-400" : (rate >= 80 ? "text-emerald-600" : (rate >= 60 ? "text-amber-600" : "text-purple-600"));
-
-                return `
-                    <div onclick="quickSelectTopic(this.getAttribute('data-topic'))" data-topic="${escapeHtmlAttr(topic)}" class="rounded-2xl p-3.5 border ${borderClass} transition-all cursor-pointer shadow-xs flex flex-col justify-between">
-                        <div class="flex justify-between items-start gap-1 mb-1.5">
-                            <span class="text-xs font-extrabold text-stone-800 leading-tight">${escapeHtml(topic)}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-600 font-bold border border-purple-200">${tot} sesi</span>
-                        </div>
-                        <div class="flex items-baseline justify-between mt-1">
-                            <div class="text-xl font-extrabold ${rateColor}">${tot > 0 ? rate + '%' : '—'}</div>
-                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Avg: ${tAvg}</span>
-                        </div>
-                        <div class="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden my-2">
-                            <div class="bg-emerald-500 h-full rounded-full transition-all" style="width: ${rate}%"></div>
-                        </div>
-                        <div class="flex justify-between items-center text-[10px] font-semibold">
-                            <span class="text-emerald-600">✓ ${pass} Lulus</span>
-                            <span class="${retrain > 0 ? 'text-purple-600 font-bold' : 'text-stone-400'}">⚠ ${retrain} Retrain${pending ? ` • ${pending} Belum Dinilai` : ''}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // 3. Render Leaderboard Area Manager
-            renderAmLeaderboard(filtered, selAm);
-
-            // 4. Siapkan Data Matriks per Toko & per Staff
             buildMatrixData(baseScopedHistory, topicsList, selTopic, selStatus);
             renderActiveMatrix();
 
-            // 5. Watchlist Retraining
             const retrainingItems = filtered.filter(i => i.status === "RETRAINING" || i.status === "BELUM DINILAI");
             document.getElementById('watchlistBadge').innerText = `${retrainingItems.length} Kasus`;
             const watchlistBody = document.getElementById('watchlistTableBody');
 
             if (retrainingItems.length === 0) {
-                watchlistBody.innerHTML = `<tr><td colspan="8" class="py-5 text-center text-emerald-600 font-semibold">Seluruh evaluasi pada filter ini memenuhi standar kompetensi (Skor ≥ 80)!</td></tr>`;
+                watchlistBody.innerHTML = `<tr><td colspan="8" class="py-5 text-center text-teal-700 font-semibold">Seluruh evaluasi pada filter ini memenuhi standar kompetensi (Skor 80 ke atas)!</td></tr>`;
             } else {
                 watchlistBody.innerHTML = retrainingItems.map(item => `
-                    <tr class="hover:bg-purple-50/60">
+                    <tr class="hover:bg-purple-50/50">
                         <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${escapeHtml(item.fullDate)}</td>
                         <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(item.name)}</td>
-                        <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${escapeHtml(item.store)}</td>
+                        <td class="py-2.5 px-2.5 text-teal-800 font-semibold whitespace-nowrap">${escapeHtml(item.store)}</td>
                         <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${escapeHtml(item.am)}</td>
-                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200 font-semibold whitespace-nowrap">${escapeHtml(item.topic)}</span></td>
+                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200 font-semibold whitespace-nowrap">${escapeHtml(item.topic)}</span></td>
                         <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(item.assessor)}</td>
-                        <td class="py-2.5 px-2.5 font-extrabold text-purple-600">${item.status === "BELUM DINILAI" ? "BELUM DINILAI" : escapeHtml(item.score)}</td>
+                        <td class="py-2.5 px-2.5 font-extrabold text-purple-800">${item.status === "BELUM DINILAI" ? "BELUM DINILAI" : escapeHtml(item.score)}</td>
                         <td class="py-2.5 px-2.5 text-stone-600 italic">${escapeHtml(item.coachingNote || '-')}</td>
                     </tr>
                 `).join('');
             }
 
-            // 6. Snapshot Teks untuk WhatsApp / Email
             const monthLabel = document.getElementById('sumFilterMonth').selectedOptions[0].text;
             latestSummarySnapshot = [
                 `*EMS — ECOSYSTEM MASTERY SYSTEM (${monthLabel})*`,
-                `• Scope: Region=${selRegion} | AM=${selAm} | Store=${selStore} | Module=${selTopic}`,
+                `• Scope: Store=${selStore} | Trainer=${selTrainer} | Module=${selTopic}`,
                 `• Total Evaluasi: ${totalSessions} sesi (${uniqueStaff} peserta unik) | Rata-rata Skor: ${avgScore}`,
                 `• Tingkat Kelulusan: ${passRate}% (${passedSessions} PASSED / ${retrainingSessions} RETRAINING / ${unscoredSessions} BELUM DINILAI)`,
                 `• Cakupan Toko: ${storeCovPct}% (${assessedStores.size}/${scopedMasterStores.size} toko)`,
-                retrainingItems.length > 0 
+                retrainingItems.length > 0
                     ? `\n*Prioritas Pendampingan (${retrainingItems.length}):*\n` + retrainingItems.slice(0, 10).map(r => `- ${escapeHtml(r.name)} (${escapeHtml(r.store)}) — ${escapeHtml(r.topic)} [Skor: ${r.score}]`).join('\n')
                     : `\n• Tidak ada antrean retraining.`
             ].join('\n');
         }
 
-        function renderAmLeaderboard(filteredData, activeAm) {
-            const container = document.getElementById('amLeaderboardContainer');
-            if (!container) return;
-
-            const amMap = {};
-            filteredData.forEach(item => {
-                const amName = item.am || "Lainnya";
-                if (!amMap[amName]) {
-                    amMap[amName] = { am: amName, total: 0, passed: 0, scoreSum: 0, scoreCnt: 0 };
-                }
-                amMap[amName].total++;
-                if (item.status === "PASSED") amMap[amName].passed++;
-                if (item.numericScore !== null) {
-                    amMap[amName].scoreSum += item.numericScore;
-                    amMap[amName].scoreCnt++;
-                }
-            });
-
-            const list = Object.values(amMap).sort((a, b) => {
-                const rateA = a.total > 0 ? a.passed / a.total : 0;
-                const rateB = b.total > 0 ? b.passed / b.total : 0;
-                return rateB - rateA || b.total - a.total;
-            });
-
-            if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-xs text-stone-400">Belum ada data Area Manager pada filter ini.</div>`;
-                return;
-            }
-
-            container.innerHTML = list.map((row, idx) => {
-                const rate = row.total > 0 ? Math.round((row.passed / row.total) * 100) : 0;
-                const avg = row.scoreCnt > 0 ? (row.scoreSum / row.scoreCnt).toFixed(1) : "-";
-                const isSelected = activeAm.toLowerCase() === row.am.toLowerCase();
-                const barColor = rate >= 80 ? "bg-emerald-500" : (rate >= 60 ? "bg-amber-500" : "bg-purple-500");
-
-                return `
-                    <div onclick="quickSelectAm(this.getAttribute('data-am'))" data-am="${escapeHtmlAttr(row.am)}" class="p-2.5 rounded-xl border ${isSelected ? 'border-[#9333EA] bg-purple-50' : 'border-purple-100 bg-[#FAF5FF] hover:border-purple-300'} transition cursor-pointer">
-                        <div class="flex justify-between items-center text-xs mb-1">
-                            <span class="font-bold text-stone-800 truncate pr-2">
-                                <span class="text-[10px] font-extrabold text-rose-500 mr-1">#${idx + 1}</span>${escapeHtml(row.am)}
-                            </span>
-                            <div class="flex items-center space-x-2 shrink-0 text-[10px] font-bold">
-                                <span class="text-stone-500">${row.total} sesi</span>
-                                <span class="text-amber-600">Avg ${avg}</span>
-                                <span class="${rate >= 80 ? 'text-emerald-600' : 'text-purple-600'}">${rate}%</span>
-                            </div>
-                        </div>
-                        <div class="w-full bg-stone-200/70 h-1.5 rounded-full overflow-hidden">
-                            <div class="${barColor} h-full rounded-full" style="width: ${rate}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
         function buildMatrixData(scopedHistory, topicsList, selTopic, selStatus) {
             const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
 
-            // A. MATRIKS PER TOKO
             const storeMap = {};
             scopedHistory.forEach(item => {
                 if (!item.store || item.store === "-") return;
@@ -2192,7 +1908,6 @@
                 })
                 .sort((a, b) => b.totalRetrain - a.totalRetrain || b.totalSessions - a.totalSessions);
 
-            // B. MATRIKS PER STAFF
             const staffMap = {};
             scopedHistory.forEach(item => {
                 if (!item.name) return;
@@ -2258,7 +1973,7 @@
             if (matrixMode === "store") {
                 thead.innerHTML = `
                     <tr>
-                        <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-20">Toko (Store)</th>
+                        <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-20">Toko (Store)</th>
                         <th class="py-2.5 px-2.5">Area Manager</th>
                         ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
@@ -2283,20 +1998,20 @@
                     const overallRate = assessed > 0 ? Math.round((r.totalPassed / assessed) * 100) : 0;
                     const avgStore = r.scoreCnt > 0 ? (r.scoreSum / r.scoreCnt).toFixed(1) : "—";
                     const rateBadge = overallRate >= 80
-                        ? "text-emerald-600 font-extrabold"
-                        : (overallRate >= 50 ? "text-amber-600 font-extrabold" : "text-purple-600 font-extrabold");
+                        ? "text-teal-700 font-extrabold"
+                        : (overallRate >= 50 ? "text-amber-700 font-extrabold" : "text-purple-800 font-extrabold");
 
                     const topicCells = displayTopics.map(t => {
                         const stat = r.topics[t];
                         if (!stat) return `<td class="py-2 px-2 text-center text-stone-300">—</td>`;
                         const pct = Math.round((stat.passed / stat.total) * 100);
-                        let cellClass = "bg-emerald-50 text-emerald-700 border-emerald-300";
+                        let cellClass = "bg-teal-50 text-teal-800 border-teal-300";
                         let icon = "✓";
                         if (pct < 50) {
-                            cellClass = "bg-purple-50 text-purple-700 border-purple-300";
+                            cellClass = "bg-purple-50 text-purple-800 border-purple-300";
                             icon = "⚠";
                         } else if (pct < 80) {
-                            cellClass = "bg-amber-50 text-amber-700 border-amber-300";
+                            cellClass = "bg-amber-50 text-amber-800 border-amber-300";
                             icon = "◐";
                         }
                         return `
@@ -2309,11 +2024,11 @@
                     }).join('');
 
                     return `
-                        <tr class="hover:bg-purple-50/50">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${escapeHtml(r.store)}</td>
+                        <tr class="hover:bg-teal-50/35">
+                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">${escapeHtml(r.store)}</td>
                             <td class="py-2.5 px-2.5 text-stone-500 text-[11px] whitespace-nowrap">${escapeHtml(r.am)}</td>
                             ${topicCells}
-                            <td class="py-2.5 px-2.5 text-center font-bold text-amber-600">${avgStore}</td>
+                            <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStore}</td>
                             <td class="py-2.5 px-3 text-right ${rateBadge}">${overallRate}%</td>
                         </tr>
                     `;
@@ -2322,7 +2037,7 @@
             } else if (matrixMode === "staff") {
                 thead.innerHTML = `
                     <tr>
-                        <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-20">Participants Name</th>
+                        <th class="py-2.5 px-3 sticky left-0 bg-[#FAF5FF] z-20">Participants Name</th>
                         <th class="py-2.5 px-2.5">Toko</th>
                         ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
@@ -2349,32 +2064,31 @@
                         const sc = r.topicScores[t] || "";
                         if (!status) return `<td class="py-2 px-2 text-center text-stone-300">—</td>`;
                         if (status === "PASSED") {
-                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">✓ ${escapeHtml(sc)}</span></td>`;
+                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-300 text-[10px] font-bold">✓ ${escapeHtml(sc)}</span></td>`;
                         }
                         if (status === "BELUM DINILAI") {
-                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-stone-100 text-stone-500 border border-stone-200 text-[10px] font-bold">Belum dinilai</span></td>`;
+                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">Belum dinilai</span></td>`;
                         }
-                        return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 text-[10px] font-bold">⚠ ${escapeHtml(sc)}</span></td>`;
+                        return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-300 text-[10px] font-bold">⚠ ${escapeHtml(sc)}</span></td>`;
                     }).join('');
 
                     const isComplete = r.passedTopicsCount === displayTopics.length && displayTopics.length > 0;
                     const progressBadge = isComplete
-                        ? `<span class="text-emerald-600 font-extrabold">${r.passedTopicsCount}/${displayTopics.length} ★</span>`
-                        : `<span class="text-fuchsia-600 font-bold">${r.passedTopicsCount}/${displayTopics.length}</span>`;
+                        ? `<span class="text-teal-700 font-extrabold">${r.passedTopicsCount}/${displayTopics.length} ★</span>`
+                        : `<span class="text-purple-800 font-bold">${r.passedTopicsCount}/${displayTopics.length}</span>`;
 
                     return `
-                        <tr class="hover:bg-purple-50/50">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${escapeHtml(r.name)}</td>
-                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
+                        <tr class="hover:bg-teal-50/35">
+                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">${escapeHtml(r.name)}</td>
+                            <td class="py-2.5 px-2.5 text-teal-800 font-medium text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
                             ${topicCells}
-                            <td class="py-2.5 px-2.5 text-center font-bold text-amber-600">${avgStaff}</td>
+                            <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStaff}</td>
                             <td class="py-2.5 px-3 text-right whitespace-nowrap">${progressBadge}</td>
                         </tr>
                     `;
                 }).join('');
 
             } else {
-                // MODE LOG DETAIL EVALUASI
                 thead.innerHTML = `
                     <tr>
                         <th class="py-2.5 px-3">Date</th>
@@ -2405,14 +2119,14 @@
 
                 tbody.innerHTML = rows.map(r => {
                     const scoreBadge = r.status === "PASSED"
-                        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 font-extrabold">${escapeHtml(r.score)}</span>`
+                        ? `<span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-300 font-extrabold">${escapeHtml(r.score)}</span>`
                         : (r.status === "BELUM DINILAI"
-                            ? `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200 font-extrabold">BELUM DINILAI</span>`
-                            : `<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 font-extrabold">${escapeHtml(r.score)}</span>`);
+                            ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-extrabold">BELUM DINILAI</span>`
+                            : `<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-300 font-extrabold">${escapeHtml(r.score)}</span>`);
                     return `
-                        <tr class="hover:bg-purple-50/50">
+                        <tr class="hover:bg-teal-50/35">
                             <td class="py-2.5 px-3 text-stone-500 whitespace-nowrap">${escapeHtml(r.fullDate)}</td>
-                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 text-teal-800 font-medium whitespace-nowrap">${escapeHtml(r.store)}</td>
                             <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(r.name)}</td>
                             <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(r.assessor)}</td>
                             <td class="py-2.5 px-2.5 font-semibold text-stone-700 whitespace-nowrap">${escapeHtml(r.topic)}</td>
@@ -2424,9 +2138,6 @@
             }
         }
 
-        // ==========================================
-        // FITUR EXPORT EXCEL (.XLSX) MULTI-SHEET
-        // ==========================================
         function exportExcel(mode) {
             document.getElementById('exportMenuDropdown').classList.add('hidden');
 
@@ -2436,8 +2147,8 @@
             }
 
             const selMonth = document.getElementById('sumFilterMonth').value;
-            const selRegion = document.getElementById('sumFilterRegion').value;
-            const selAm = document.getElementById('sumFilterAm').value;
+            const selStore = document.getElementById('sumFilterStore').value;
+            const selTrainer = document.getElementById('sumFilterTrainer').value;
             const selTopic = document.getElementById('sumFilterTopic').value;
             const topicsList = getDetectedTopics();
             const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
@@ -2457,8 +2168,8 @@
                     ["EMS — ECOSYSTEM MASTERY SYSTEM (EXECUTIVE SUMMARY)"],
                     ["Tanggal Unduh", dateStamp],
                     ["Filter Periode", selMonth],
-                    ["Filter Region", selRegion],
-                    ["Filter Area Manager", selAm],
+                    ["Filter Toko", selStore],
+                    ["Filter Trainer", selTrainer],
                     ["Filter Modul", selTopic],
                     [],
                     ["RINGKASAN KPI UTAMA", "NILAI"],
@@ -2535,7 +2246,7 @@
             }
 
             function appendRawDataSheet() {
-                const header = ["Timestamp", "Store", "Trainer Name", "Participants name", "Participants Sales Coach", "Topic", "Month", "Date", "Score", "Any Comment"];
+                const header = ["Timestamp", "Store", "Trainer Name", "Participants name", "Participant Email", "Topic", "Month", "Date", "Score", "Any Comment"];
                 const rows = [header];
 
                 currentFilteredHistory.forEach(i => {
@@ -2596,7 +2307,6 @@
             }
 
             const normalizedName = nameVal.toLowerCase();
-            // Cocokkan hanya ke kolom Nama (index 2), dengan fallback getEmpName().
             const emp = normalizedName
                 ? masterEmployees.find(e => getEmpName(e).toLowerCase() === normalizedName)
                 : null;
@@ -2670,10 +2380,10 @@
                 for (let topic in uniqueTopicsMap) {
                     let statuses = uniqueTopicsMap[topic];
                     let isPassed = statuses.every(s => s === "PASSED");
-                    let badgeStyle = isPassed 
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-300" 
-                        : "bg-rose-100 text-rose-700 border-rose-300";
-                    let icon = isPassed ? "fa-circle-check text-emerald-600" : "fa-triangle-exclamation text-rose-600";
+                    let badgeStyle = isPassed
+                        ? "bg-teal-50 text-teal-800 border-teal-300"
+                        : "bg-purple-100 text-purple-800 border-purple-300";
+                    let icon = isPassed ? "fa-circle-check text-teal-700" : "fa-triangle-exclamation text-purple-700";
                     const isUnscored = statuses.every(s => s === "BELUM DINILAI");
                     let statusLabel = isPassed ? "PASSED" : (isUnscored ? "BELUM DINILAI" : "RETRAINING");
 
@@ -2681,7 +2391,7 @@
                         <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-lg border ${badgeStyle} text-[11px] font-semibold shadow-2xs">
                             <i class="fa-solid ${icon}"></i>
                             <span>${escapeHtml(topic)}</span>
-                            <span class="text-[9px] px-1.5 py-0.2 rounded bg-white/80 font-bold">${statusLabel}</span>
+                            <span class="text-[9px] px-1.5 py-0.2 rounded bg-[#FFFDF7] font-bold">${statusLabel}</span>
                         </div>
                     `;
                 }
@@ -2705,11 +2415,11 @@
             if (!badge || isNaN(val)) return;
 
             if (val >= 80) {
-                badge.innerText = "PASSED (≥80)";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                badge.innerText = "PASSED (80+)";
+                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-teal-50 text-teal-800 border border-teal-200";
             } else {
                 badge.innerText = "RETRAINING (<80)";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-rose-50 text-rose-700 border border-rose-200";
+                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-purple-100 text-purple-800 border border-purple-200";
             }
         }
 
@@ -2780,7 +2490,6 @@
             }
 
             const monthStr = submitDate.slice(0, 7);
-            const salesCoachVal = "-";
 
             const payload = {
                 timestamp: new Date().toISOString(),
@@ -2788,7 +2497,7 @@
                 trainerName: assessorVal,
                 participantsName: selectedStaffProfile.name,
                 email: participantEmail,
-                participantsSalesCoach: salesCoachVal,
+                participantsSalesCoach: participantEmail,
                 topic: topic,
                 month: monthStr,
                 date: submitDate,
@@ -2833,9 +2542,6 @@
             });
         }
 
-        // ==========================================
-        // FITUR FOTO GALERI DOKUMENTASI
-        // ==========================================
         function extractDriveFileId(url) {
             if (!url) return "";
             const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
@@ -2885,7 +2591,6 @@
         function buildGalleryItems() {
             const items = [];
 
-            // 1. Foto lokal yang baru diambil di sesi ini
             Object.keys(modulePhotos).forEach(modName => {
                 const p = modulePhotos[modName];
                 if (p && p.base64) {
@@ -2906,7 +2611,6 @@
                 }
             });
 
-            // 2. Foto tersimpan dari riwayat sheet (Kolom K / Photo URL)
             submitHistoryData.forEach(h => {
                 if (h.photoUrl && h.photoUrl !== "-" && !h.photoUrl.toLowerCase().startsWith("gagal")) {
                     items.push({
@@ -2953,25 +2657,25 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-white/90 border border-purple-200 rounded-2xl p-8 text-center space-y-2">
+                    <div class="col-span-full bg-[#FFFDF8] border border-purple-200 rounded-2xl p-8 text-center space-y-2">
                         <i class="fa-solid fa-images text-3xl text-purple-300"></i>
                         <p class="text-xs font-bold text-stone-700">Belum ada foto dokumentasi untuk filter ini</p>
-                        <p class="text-[11px] text-stone-400">Ambil foto sesi pada kartu Module di tab Input & Profiling atau pastikan kolom Photo URL di Google Sheet terisi.</p>
+                        <p class="text-[11px] text-stone-400">Ambil foto sesi pada kartu Module di tab Input &amp; Profiling atau pastikan kolom Photo URL di Google Sheet terisi.</p>
                     </div>
                 `;
                 return;
             }
 
             grid.innerHTML = filtered.map((item, idx) => `
-                <div onclick="openPhotoLightbox(${idx})" data-gallery-idx="${idx}" class="gallery-item bg-white/95 border border-purple-200/80 hover:border-[#9333EA] rounded-2xl overflow-hidden shadow-md shadow-purple-200/25 transition cursor-pointer group flex flex-col justify-between">
-                    <div class="relative h-48 bg-purple-50 overflow-hidden">
+                <div onclick="openPhotoLightbox(${idx})" data-gallery-idx="${idx}" class="gallery-item bg-[#FFFDF8] border border-purple-200/80 hover:border-teal-500 rounded-2xl overflow-hidden shadow-md shadow-purple-200/20 transition cursor-pointer group flex flex-col justify-between">
+                    <div class="relative h-48 bg-[#FAF5FF] overflow-hidden">
                         <img src="${escapeHtmlAttr(item.src)}" alt="${escapeHtmlAttr(item.topic)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-white/90 backdrop-blur-xs text-purple-700 border border-purple-200 text-[10px] font-extrabold shadow-2xs">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#FFFDF7]/95 backdrop-blur-xs text-purple-800 border border-purple-200 text-[10px] font-extrabold shadow-2xs">
                             ${escapeHtmlAttr(item.topic)}
                         </span>
                         ${item.isLocalDraft
-                            ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-extrabold">Draft Sesi</span>`
-                            : `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-purple-900/75 text-white text-[10px] font-bold">Skor: ${escapeHtmlAttr(item.score)}</span>`
+                            ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold">Draft Sesi</span>`
+                            : `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-teal-800/85 text-white text-[10px] font-bold">Skor: ${escapeHtmlAttr(item.score)}</span>`
                         }
                     </div>
                     <div class="p-3.5 space-y-1.5">
@@ -2979,10 +2683,10 @@
                             <div class="text-xs font-extrabold text-stone-800 truncate">${escapeHtmlAttr(item.name)}</div>
                             <span class="text-[10px] text-stone-400 shrink-0">${escapeHtmlAttr(item.fullDate)}</span>
                         </div>
-                        <div class="text-[10px] text-fuchsia-600 font-semibold truncate">
+                        <div class="text-[10px] text-teal-800 font-semibold truncate">
                             <i class="fa-solid fa-store mr-1"></i>${escapeHtmlAttr(item.store)} • Assessor: ${escapeHtmlAttr(item.assessor)}
                         </div>
-                        <p class="text-[11px] text-stone-500 italic line-clamp-2 pt-1 border-t border-purple-50">${escapeHtmlAttr(item.note)}</p>
+                        <p class="text-[11px] text-stone-500 italic line-clamp-2 pt-1 border-t border-purple-100">${escapeHtmlAttr(item.note)}</p>
                     </div>
                 </div>
             `).join('');
