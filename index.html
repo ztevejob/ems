@@ -78,6 +78,9 @@
                     <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
                         <i class="fa-solid fa-chart-pie mr-1.5"></i>Dashboard
                     </button>
+                    <button type="button" onclick="switchTab('matrixlog')" id="tabBtnMatrixLog" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
+                        <i class="fa-solid fa-table-cells-large mr-1.5"></i>Matriks &amp; Log
+                    </button>
                     <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center">
                         <i class="fa-solid fa-images mr-1.5"></i>Galeri
                     </button>
@@ -110,7 +113,7 @@
 
     <!-- BOTTOM NAVIGATION BAR KHUSUS ANDROID & HANDPHONE (Satu Jempol Mudah Diakses) -->
     <nav aria-label="Navigasi Utama Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#FFFDF8]/95 backdrop-blur-xl border-t border-purple-200/90 shadow-[0_-6px_20px_rgba(88,28,135,0.08)] pb-safe-bottom">
-        <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
+        <div class="grid grid-cols-5 gap-1 px-1.5 pt-1.5">
             <button type="button" onclick="switchTab('form')" id="mobTabBtnForm" class="min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer bg-gradient-to-br from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm">
                 <i class="fa-solid fa-clipboard-check text-sm"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Input</span>
@@ -122,6 +125,10 @@
             <button type="button" onclick="switchTab('summary')" id="mobTabBtnSummary" class="min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50">
                 <i class="fa-solid fa-chart-pie text-sm"></i>
                 <span class="text-[10px] font-bold tracking-tight">Dashboard</span>
+            </button>
+            <button type="button" onclick="switchTab('matrixlog')" id="mobTabBtnMatrixLog" class="min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50">
+                <i class="fa-solid fa-table-cells-large text-sm"></i>
+                <span class="text-[9.5px] font-bold tracking-tight leading-none">Matriks &amp; Log</span>
             </button>
             <button type="button" onclick="switchTab('gallery')" id="mobTabBtnGallery" class="min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50">
                 <i class="fa-solid fa-images text-sm"></i>
@@ -218,7 +225,7 @@
             </div>
         </section>
 
-        <!-- RANDOM CHALLENGE OF THE DAY WHEEL (RODA UNDIAN TOPIK INTERAKTIF — TEKS SEJAJAR TANPA TERTUMPUK) -->
+        <!-- RANDOM CHALLENGE OF THE DAY WHEEL -->
         <section class="relative z-20 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF8] to-[#F0FDFA] border border-purple-200/90 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-200/70 pb-3 mb-4">
                 <div>
@@ -241,46 +248,32 @@
                 <!-- RODA UNDIAN INTERAKTIF -->
                 <div class="md:col-span-5 flex flex-col items-center justify-center py-2">
                     <div class="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
-                        <!-- Jarum Penunjuk Atas -->
                         <div class="wheel-pointer absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
                             <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amber-500"></div>
                         </div>
 
-                        <!-- Piringan Roda SVG (Fixed Rotated Multiline Labels) -->
                         <div id="challengeWheelDisc" style="transform: rotate(0deg); transition: transform 3.6s cubic-bezier(0.15, 0.85, 0.22, 1);" class="w-full h-full rounded-full shadow-xl shadow-purple-300/45 border-4 border-[#FFFDF8] overflow-hidden relative">
                             <svg viewBox="0 0 240 240" class="w-full h-full">
-                                <!-- Kuadran 0 (Top-Right: 0° - 90°): Demo Mac -->
                                 <path d="M120,120 L120,0 A120,120 0 0,1 240,120 Z" fill="#7E22CE"/>
-                                <!-- Kuadran 1 (Bottom-Right: 90° - 180°): Demo Apple Watch -->
                                 <path d="M120,120 L240,120 A120,120 0 0,1 120,240 Z" fill="#0D9488"/>
-                                <!-- Kuadran 2 (Bottom-Left: 180° - 270°): Demo Aksesoris -->
                                 <path d="M120,120 L120,240 A120,120 0 0,1 0,120 Z" fill="#9333EA"/>
-                                <!-- Kuadran 3 (Top-Left: 270° - 360°): Question Exercise -->
                                 <path d="M120,120 L0,120 A120,120 0 0,1 120,0 Z" fill="#0F766E"/>
 
-                                <!-- Garis Pemisah Kuadran -->
                                 <line x1="120" y1="0" x2="120" y2="240" stroke="#FFFDF8" stroke-width="2.5"/>
                                 <line x1="0" y1="120" x2="240" y2="120" stroke="#FFFDF8" stroke-width="2.5"/>
 
-                                <!-- Label Kuadran 1: Top-Right (Poros 172, 68 @ 45deg) -->
                                 <g transform="rotate(45 172 68)" fill="#FFFFFF" text-anchor="middle" font-weight="800">
                                     <text x="172" y="61" font-size="11">1. Demo</text>
                                     <text x="172" y="75" font-size="11.5">Mac</text>
                                 </g>
-
-                                <!-- Label Kuadran 2: Bottom-Right (Poros 172, 172 @ 135deg) -->
                                 <g transform="rotate(135 172 172)" fill="#FFFFFF" text-anchor="middle" font-weight="800">
                                     <text x="172" y="165" font-size="10.5">2. Apple</text>
                                     <text x="172" y="179" font-size="11">Watch</text>
                                 </g>
-
-                                <!-- Label Kuadran 3: Bottom-Left (Poros 68, 172 @ -135deg) -->
                                 <g transform="rotate(-135 68 172)" fill="#FFFFFF" text-anchor="middle" font-weight="800">
                                     <text x="68" y="165" font-size="10.5">3. Demo</text>
                                     <text x="68" y="179" font-size="10.5">Aksesoris</text>
                                 </g>
-
-                                <!-- Label Kuadran 4: Top-Left (Poros 68, 68 @ -45deg) -->
                                 <g transform="rotate(-45 68 68)" fill="#FFFFFF" text-anchor="middle" font-weight="800">
                                     <text x="68" y="61" font-size="10.5">4. Question</text>
                                     <text x="68" y="75" font-size="10.5">Exercise</text>
@@ -288,7 +281,6 @@
                             </svg>
                         </div>
 
-                        <!-- Tombol Tengah Roda (Tap juga bisa memutar) -->
                         <button type="button" onclick="spinChallengeWheel()" aria-label="Putar Roda" class="absolute z-10 w-14 h-14 rounded-full bg-[#FFFDF8] border-4 border-amber-400 shadow-lg flex flex-col items-center justify-center text-purple-900 hover:scale-105 active:scale-95 transition cursor-pointer">
                             <span class="text-[9px] font-black tracking-tighter uppercase leading-none">SPIN</span>
                             <i class="fa-solid fa-bolt text-amber-500 text-xs mt-0.5"></i>
@@ -829,7 +821,6 @@
                 <div id="kpiUniqueStaff" class="text-[10px] text-stone-600 mt-1">0 peserta unik</div>
             </div>
 
-            <!-- KPI CAPAIAN TARGET BULANAN (JUMLAH HARI x 2 SESI) -->
             <div class="bg-gradient-to-br from-[#F0FDFA] to-[#FFFDF4] backdrop-blur-sm border border-teal-300/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-teal-200/25">
                 <div class="flex items-center justify-between text-teal-900 text-[11px] font-bold mb-1">
                     <span>Capaian Target</span>
@@ -876,9 +867,8 @@
             </div>
         </section>
 
-        <!-- VISUAL ANALYTICS CHARTS (4 CHART RELEVAN & TIDAK MUBAZIR) -->
+        <!-- VISUAL ANALYTICS CHARTS -->
         <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- CHART 1: PROPORSI TOPIC YANG DIMINATI (%) DENGAN ANGKA DI DALAM CHART -->
             <div class="lg:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
                     <div>
@@ -897,7 +887,6 @@
                 </p>
             </div>
 
-            <!-- CHART 2: KUALITAS & KELULUSAN PER TOPIC (AVG SCORE VS PASS RATE) -->
             <div class="lg:col-span-7 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
                     <div>
@@ -916,7 +905,6 @@
                 </p>
             </div>
 
-            <!-- CHART 3: TREN KEPATUHAN SESI HARIAN VS TARGET 2 SESI/HARI -->
             <div class="lg:col-span-7 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
                     <div>
@@ -935,7 +923,6 @@
                 </p>
             </div>
 
-            <!-- CHART 4: TOP 5 TOKO PALING KONSISTEN (% CAPAIAN TARGET) -->
             <div class="lg:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
                     <div>
@@ -955,7 +942,44 @@
             </div>
         </section>
 
-        <!-- TABEL ANALISIS UTAMA: MATRIKS TOKO VS TARGET | MATRIKS PESERTA | LOG EVALUASI LENGKAP -->
+        <!-- ACTIONABLE WATCHLIST -->
+        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <h3 class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-bell text-teal-600 mr-2"></i> Action Plan: Daftar Prioritas Pendampingan &amp; Retraining (Skor &lt; 80)
+                    </h3>
+                    <p class="text-[10px] text-stone-500 mt-0.5">Peserta yang membutuhkan sesi ulang / pendampingan intensif oleh Store Trainer atau Area Manager</p>
+                </div>
+                <span id="watchlistBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-300">0 Kasus</span>
+            </div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-purple-200/80">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 sticky top-0 border-b border-purple-200 text-[10px] text-purple-950 uppercase">
+                        <tr>
+                            <th class="py-2.5 px-2.5">Date</th>
+                            <th class="py-2.5 px-2.5">Participants Name</th>
+                            <th class="py-2.5 px-2.5">Store</th>
+                            <th class="py-2.5 px-2.5">Area Manager</th>
+                            <th class="py-2.5 px-2.5">Topic</th>
+                            <th class="py-2.5 px-2.5">Trainer Name</th>
+                            <th class="py-2.5 px-2.5">Score</th>
+                            <th class="py-2.5 px-2.5">Any Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="watchlistTableBody" class="divide-y divide-purple-100 text-stone-700 bg-[#FFFDF8]">
+                        <tr><td colspan="8" class="py-4 text-center text-stone-400">Tidak ada peserta yang memerlukan retraining pada periode ini.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW BARU: MATRIKS & LOG EVALUASI          -->
+    <!-- ========================================== -->
+    <main id="viewMatrixLog" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3">
                 <div class="flex flex-wrap bg-[#FAF5FF] p-1 rounded-xl border border-purple-200/80 gap-1 w-full sm:w-auto">
@@ -992,7 +1016,7 @@
                 <span id="matrixRowCount" class="text-[11px] text-stone-600 font-semibold">Menampilkan 0 baris</span>
             </div>
 
-            <div class="overflow-x-auto max-h-[26rem] overflow-y-auto rounded-xl border border-purple-200/80">
+            <div class="overflow-x-auto max-h-[32rem] overflow-y-auto rounded-xl border border-purple-200/80">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead id="matrixTableHead" class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 text-[10px] text-purple-950 uppercase sticky top-0 z-10 border-b border-purple-200">
                     </thead>
@@ -1001,39 +1025,6 @@
                 </table>
             </div>
         </section>
-
-        <!-- ACTIONABLE WATCHLIST -->
-        <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-3">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <div>
-                    <h3 class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-bell text-teal-600 mr-2"></i> Action Plan: Daftar Prioritas Pendampingan &amp; Retraining (Skor &lt; 80)
-                    </h3>
-                    <p class="text-[10px] text-stone-500 mt-0.5">Peserta yang membutuhkan sesi ulang / pendampingan intensif oleh Store Trainer atau Area Manager</p>
-                </div>
-                <span id="watchlistBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-300">0 Kasus</span>
-            </div>
-            <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-purple-200/80">
-                <table class="w-full text-left border-collapse text-xs">
-                    <thead class="bg-gradient-to-r from-purple-100/90 to-teal-100/80 sticky top-0 border-b border-purple-200 text-[10px] text-purple-950 uppercase">
-                        <tr>
-                            <th class="py-2.5 px-2.5">Date</th>
-                            <th class="py-2.5 px-2.5">Participants Name</th>
-                            <th class="py-2.5 px-2.5">Store</th>
-                            <th class="py-2.5 px-2.5">Area Manager</th>
-                            <th class="py-2.5 px-2.5">Topic</th>
-                            <th class="py-2.5 px-2.5">Trainer Name</th>
-                            <th class="py-2.5 px-2.5">Score</th>
-                            <th class="py-2.5 px-2.5">Any Comment</th>
-                        </tr>
-                    </thead>
-                    <tbody id="watchlistTableBody" class="divide-y divide-purple-100 text-stone-700 bg-[#FFFDF8]">
-                        <tr><td colspan="8" class="py-4 text-center text-stone-400">Tidak ada peserta yang memerlukan retraining pada periode ini.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
     </main>
 
     <!-- ========================================== -->
@@ -1105,7 +1096,6 @@
     <!-- ======================================================== -->
     <div id="submitConfirmModal" class="hidden fixed inset-0 z-[110] bg-stone-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSubmitConfirmModal()">
         <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
-            <!-- Header Modal -->
             <div class="px-5 py-4 bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-lg">
@@ -1121,7 +1111,6 @@
                 </button>
             </div>
 
-            <!-- Body Ringkasan -->
             <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
                 <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF5FF] to-[#F0FDFA] border border-purple-200/80">
                     <div>
@@ -1221,7 +1210,6 @@
 
         const DEFAULT_TOPICS = ["Demo Mac", "Demo Apple Watch", "Demo Aksesoris", "Question Exercise"];
 
-        // Daftarkan plugin ChartDataLabels secara global namun nonaktif default kecuali diaktifkan per chart
         if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
             Chart.register(ChartDataLabels);
             Chart.defaults.plugins.datalabels.display = false;
@@ -1232,7 +1220,6 @@
         let chartDailyTrendInstance = null;
         let chartTopStoresInstance = null;
 
-        // Data tantangan roda undian interaktif
         const CHALLENGE_WHEEL_TOPICS = [
             {
                 module: "Demo Mac",
@@ -1345,9 +1332,6 @@
             fetchDataFromSheet();
         };
 
-        // ==========================================
-        // RANDOM CHALLENGE OF THE DAY WHEEL
-        // ==========================================
         function spinChallengeWheel() {
             if (isWheelSpinning) return;
             isWheelSpinning = true;
@@ -1747,18 +1731,19 @@
             const viewForm = document.getElementById('viewForm');
             const viewDiscipline = document.getElementById('viewDiscipline');
             const viewSummary = document.getElementById('viewSummary');
+            const viewMatrixLog = document.getElementById('viewMatrixLog');
             const viewGallery = document.getElementById('viewGallery');
 
-            // Desktop Buttons
             const btnForm = document.getElementById('tabBtnForm');
             const btnDiscipline = document.getElementById('tabBtnDiscipline');
             const btnSummary = document.getElementById('tabBtnSummary');
+            const btnMatrixLog = document.getElementById('tabBtnMatrixLog');
             const btnGallery = document.getElementById('tabBtnGallery');
 
-            // Mobile Bottom Bar Buttons
             const mobForm = document.getElementById('mobTabBtnForm');
             const mobDiscipline = document.getElementById('mobTabBtnDiscipline');
             const mobSummary = document.getElementById('mobTabBtnSummary');
+            const mobMatrixLog = document.getElementById('mobTabBtnMatrixLog');
             const mobGallery = document.getElementById('mobTabBtnGallery');
 
             const activeDesktop = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40 flex items-center";
@@ -1767,9 +1752,9 @@
             const activeMobile = "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer bg-gradient-to-br from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm";
             const inactiveMobile = "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50";
 
-            [viewForm, viewDiscipline, viewSummary, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
-            [btnForm, btnDiscipline, btnSummary, btnGallery].forEach(b => { if (b) b.className = inactiveDesktop; });
-            [mobForm, mobDiscipline, mobSummary, mobGallery].forEach(b => { if (b) b.className = inactiveMobile; });
+            [viewForm, viewDiscipline, viewSummary, viewMatrixLog, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
+            [btnForm, btnDiscipline, btnSummary, btnMatrixLog, btnGallery].forEach(b => { if (b) b.className = inactiveDesktop; });
+            [mobForm, mobDiscipline, mobSummary, mobMatrixLog, mobGallery].forEach(b => { if (b) b.className = inactiveMobile; });
 
             if (tabName === 'discipline') {
                 if (viewDiscipline) viewDiscipline.classList.remove('hidden');
@@ -1782,6 +1767,11 @@
                 if (btnSummary) btnSummary.className = activeDesktop;
                 if (mobSummary) mobSummary.className = activeMobile;
                 renderManagementSummary();
+            } else if (tabName === 'matrixlog') {
+                if (viewMatrixLog) viewMatrixLog.classList.remove('hidden');
+                if (btnMatrixLog) btnMatrixLog.className = activeDesktop;
+                if (mobMatrixLog) mobMatrixLog.className = activeMobile;
+                renderActiveMatrix();
             } else if (tabName === 'gallery') {
                 if (viewGallery) viewGallery.classList.remove('hidden');
                 if (btnGallery) btnGallery.className = activeDesktop;
@@ -2423,13 +2413,9 @@
             ].join('\n');
         }
 
-        // ==========================================
-        // RENDER 4 VISUAL ANALYTICS CHARTS
-        // ==========================================
         function renderDashboardCharts(baseScopedHistory, filteredHistory, topicsList) {
             if (typeof Chart === "undefined") return;
 
-            // --- CHART 1: PROPORSI TOPIC YANG DIMINATI (%) DENGAN ANGKA DI DALAM CHART ---
             const topicCounts = topicsList.map(t =>
                 baseScopedHistory.filter(h => h.topic.toLowerCase() === t.toLowerCase()).length
             );
@@ -2493,7 +2479,6 @@
                 });
             }
 
-            // --- CHART 2: RATA-RATA SKOR & PASS RATE PER TOPIC ---
             const topicAvgScores = [];
             const topicPassRates = [];
             topicsList.forEach(t => {
@@ -2566,7 +2551,6 @@
                 });
             }
 
-            // --- CHART 3: TREN SESI HARIAN VS TARGET 2 SESI/HARI ---
             const dailyMap = {};
             filteredHistory.forEach(h => {
                 if (h.fullDate && h.fullDate.length === 10) {
@@ -2640,7 +2624,6 @@
                 });
             }
 
-            // --- CHART 4: TOP 5 TOKO CAPAIAN TARGET (%) ---
             const top5Stores = [...currentStoreMatrixRows]
                 .sort((a, b) => b.targetPct - a.targetPct || b.totalSessions - a.totalSessions)
                 .slice(0, 5);
