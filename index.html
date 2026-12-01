@@ -1369,7 +1369,7 @@
             if (storeSel) {
                 const prevStore = storeSel.value || "ALL";
                 const stores = [...new Set([
-                    ...masterEmployees.map(e => e[0]).filter(Boolean),
+                    ...masterEmployees.map(e => e[1]).filter(Boolean),
                     ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
                 ])].sort();
                 storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
@@ -1536,7 +1536,7 @@
                             }
 
                             const staffName = row[3] ? String(row[3]).trim() : "";
-                            const empProfile = masterEmployees.find(e => e[1] && String(e[1]).trim().toLowerCase() === staffName.toLowerCase());
+                            const empProfile = masterEmployees.find(e => e[2] && String(e[2]).trim().toLowerCase() === staffName.toLowerCase());
 
                             const rawScore = row[8] !== undefined && row[8] !== null ? String(row[8]).trim() : "";
                             const numericScore = !isNaN(parseFloat(rawScore)) ? parseFloat(rawScore) : null;
@@ -1553,7 +1553,7 @@
                                 timestamp: row[0] ? String(row[0]).trim() : "-",
                                 dateStr: dateString,
                                 fullDate: fullDateLabel,
-                                store: row[1] ? String(row[1]).trim() : (empProfile ? String(empProfile[0]).trim() : "-"),
+                                store: row[1] ? String(row[1]).trim() : (empProfile ? String(empProfile[1]).trim() : "-"),
                                 assessor: row[2] ? String(row[2]).trim() : "-",
                                 name: staffName,
                                 salesCoach: row[4] ? String(row[4]).trim() : "-",
@@ -1564,10 +1564,10 @@
                                 coachingNote: row[9] ? String(row[9]).trim() : "-",
                                 photoUrl: row[10] ? String(row[10]).trim() : "",
                                 status: parsedStatus,
-                                subRegion: empProfile && empProfile[10] ? String(empProfile[10]).trim() : "Lainnya",
-                                region: empProfile && empProfile[11] ? String(empProfile[11]).trim() : "Lainnya",
-                                am: empProfile && empProfile[7] ? String(empProfile[7]).trim() : "Lainnya",
-                                position: empProfile && empProfile[5] ? String(empProfile[5]).trim() : "-"
+                                subRegion: empProfile && empProfile[11] ? String(empProfile[11]).trim() : "Lainnya",
+                                region: empProfile && empProfile[12] ? String(empProfile[12]).trim() : "Lainnya",
+                                am: empProfile && empProfile[8] ? String(empProfile[8]).trim() : "Lainnya",
+                                position: empProfile && empProfile[6] ? String(empProfile[6]).trim() : "-"
                             };
                         });
                     }
@@ -1593,7 +1593,7 @@
 
         function populateStaffDropdown() {
             const countBadge = document.getElementById('masterLoadedCountBadge');
-            const validCount = masterEmployees.filter(e => e && (e[1] || e[0])).length;
+            const validCount = masterEmployees.filter(e => e && (e[2] || e[1])).length;
             if (countBadge) {
                 countBadge.innerText = validCount > 0 ? `${validCount} Peserta Siap` : `0 Master (Cek Sheet)`;
             }
@@ -1608,8 +1608,13 @@
         }
 
         function onStaffSearchInput() {
-            autofillProfile();
             openStaffSuggestions();
+            const input = document.getElementById('staffInput');
+            const clearBtn = document.getElementById('clearStaffBtn');
+            if (clearBtn && input) clearBtn.classList.toggle('hidden', !input.value.trim());
+            // Profil baru diisi saat nama dipilih/tepat sama, bukan saat teks parsial diketik.
+            const exactMatch = input && masterEmployees.some(emp => getEmpName(emp).toLowerCase() === input.value.trim().toLowerCase());
+            if (exactMatch) autofillProfile();
         }
 
         function openStaffSuggestions() {
@@ -1630,8 +1635,8 @@
                     if (!empName) return false;
                     if (!query) return true;
                     const nameMatch = empName.toLowerCase().includes(query);
-                    const storeMatch = emp[0] && String(emp[0]).toLowerCase().includes(query);
-                    const nikMatch = emp[2] && String(emp[2]).toLowerCase().includes(query);
+                    const storeMatch = emp[1] && String(emp[1]).toLowerCase().includes(query);
+                    const nikMatch = emp[3] && String(emp[3]).toLowerCase().includes(query);
                     return nameMatch || storeMatch || nikMatch;
                 })
                 .slice(0, 35);
@@ -1644,9 +1649,9 @@
 
             dropdown.innerHTML = matches.map(emp => {
                 const name = getEmpName(emp);
-                const store = emp[0] ? String(emp[0]).trim() : "-";
-                const pos = emp[5] ? String(emp[5]).trim() : "Staff";
-                const reg = emp[11] ? String(emp[11]).trim() : "";
+                const store = emp[1] ? String(emp[1]).trim() : "-";
+                const pos = emp[6] ? String(emp[6]).trim() : "Staff";
+                const reg = emp[12] ? String(emp[12]).trim() : "";
                 return `
                     <button type="button" onmousedown="selectStaffSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3.5 py-2.5 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer group">
                         <div class="min-w-0">
@@ -1664,16 +1669,20 @@
         function selectStaffSuggestion(name) {
             const input = document.getElementById('staffInput');
             const dropdown = document.getElementById('staffSuggestionDropdown');
-            if (input) input.value = name;
+            if (input) {
+                input.value = name;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
             if (dropdown) dropdown.classList.add('hidden');
             autofillProfile();
         }
 
         function getEmpName(e) {
             if (!e) return "";
-            const colB = e[1] ? String(e[1]).trim() : "";
-            const colA = e[0] ? String(e[0]).trim() : "";
-            return colB || colA;
+            // Master Karyawan: No(0), Store(1), Nama(2), ...
+            const name = e[2] ? String(e[2]).trim() : "";
+            const fallback = e[1] ? String(e[1]).trim() : "";
+            return name || fallback;
         }
 
         function openAssessorSuggestions() {
@@ -1687,10 +1696,10 @@
                     const empName = getEmpName(emp);
                     if (!empName) return false;
                     if (!query) {
-                        const pos = String(emp[5] || "").toLowerCase();
+                        const pos = String(emp[6] || "").toLowerCase();
                         return pos.includes("trainer") || pos.includes("spv") || pos.includes("leader");
                     }
-                    return empName.toLowerCase().includes(query) || (emp[0] && String(emp[0]).toLowerCase().includes(query));
+                    return empName.toLowerCase().includes(query) || (emp[1] && String(emp[1]).toLowerCase().includes(query));
                 })
                 .slice(0, 25);
 
@@ -1701,8 +1710,8 @@
 
             dropdown.innerHTML = matches.map(emp => {
                 const name = getEmpName(emp);
-                const store = emp[0] ? String(emp[0]).trim() : "-";
-                const pos = emp[5] ? String(emp[5]).trim() : "Staff";
+                const store = emp[1] ? String(emp[1]).trim() : "-";
+                const pos = emp[6] ? String(emp[6]).trim() : "Staff";
                 return `
                     <button type="button" onmousedown="selectAssessorSuggestion(this.getAttribute('data-name'))" data-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3 py-2 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer">
                         <div class="min-w-0">
@@ -1753,11 +1762,11 @@
             const trainerSelect = document.getElementById('sumFilterTrainer');
             const topicSelect = document.getElementById('sumFilterTopic');
 
-            const regions = [...new Set(masterEmployees.map(e => e[11]).filter(Boolean))].sort();
-            const subRegions = [...new Set(masterEmployees.map(e => e[10]).filter(Boolean))].sort();
-            const ams = [...new Set(masterEmployees.map(e => e[7]).filter(Boolean))].sort();
+            const regions = [...new Set(masterEmployees.map(e => e[12]).filter(Boolean))].sort();
+            const subRegions = [...new Set(masterEmployees.map(e => e[11]).filter(Boolean))].sort();
+            const ams = [...new Set(masterEmployees.map(e => e[8]).filter(Boolean))].sort();
             const stores = [...new Set([
-                ...masterEmployees.map(e => e[0]).filter(Boolean),
+                ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
             ])].sort();
             const trainers = [...new Set(submitHistoryData.map(h => h.assessor).filter(t => t && t !== "-"))].sort();
@@ -1777,21 +1786,21 @@
             const selAm = document.getElementById('sumFilterAm').value;
 
             const scopedEmps = masterEmployees.filter(e => {
-                const rOk = selRegion === "ALL" || (e[11] && e[11].toLowerCase() === selRegion.toLowerCase());
-                const srOk = selSubReg === "ALL" || (e[10] && e[10].toLowerCase() === selSubReg.toLowerCase());
-                const amOk = selAm === "ALL" || (e[7] && e[7].toLowerCase() === selAm.toLowerCase());
+                const rOk = selRegion === "ALL" || (e[12] && e[12].toLowerCase() === selRegion.toLowerCase());
+                const srOk = selSubReg === "ALL" || (e[11] && e[11].toLowerCase() === selSubReg.toLowerCase());
+                const amOk = selAm === "ALL" || (e[8] && e[8].toLowerCase() === selAm.toLowerCase());
                 return rOk && srOk && amOk;
             });
 
             if (level === 'region') {
-                const subRegs = [...new Set(scopedEmps.map(e => e[10]).filter(Boolean))].sort();
+                const subRegs = [...new Set(scopedEmps.map(e => e[11]).filter(Boolean))].sort();
                 document.getElementById('sumFilterSubRegion').innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegs.map(sr => `<option value="${sr}">${sr}</option>`).join('');
             }
             if (level === 'region' || level === 'subregion') {
-                const ams = [...new Set(scopedEmps.map(e => e[7]).filter(Boolean))].sort();
+                const ams = [...new Set(scopedEmps.map(e => e[8]).filter(Boolean))].sort();
                 document.getElementById('sumFilterAm').innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(a => `<option value="${a}">${a}</option>`).join('');
             }
-            const stores = [...new Set(scopedEmps.map(e => e[0]).filter(Boolean))].sort();
+            const stores = [...new Set(scopedEmps.map(e => e[1]).filter(Boolean))].sort();
             document.getElementById('sumFilterStore').innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(s => `<option value="${s}">${s}</option>`).join('');
 
             renderManagementSummary();
@@ -1891,13 +1900,13 @@
             const scopedMasterStores = new Set(
                 masterEmployees
                     .filter(e => {
-                        const rMatch = (selRegion === "ALL") || (e[11] && e[11].toLowerCase() === selRegion.toLowerCase());
-                        const srMatch = (selSubReg === "ALL") || (e[10] && e[10].toLowerCase() === selSubReg.toLowerCase());
-                        const aMatch = (selAm === "ALL") || (e[7] && e[7].toLowerCase() === selAm.toLowerCase());
-                        const stMatch = (selStore === "ALL") || (e[0] && e[0].toLowerCase() === selStore.toLowerCase());
-                        return rMatch && srMatch && aMatch && stMatch && e[0];
+                        const rMatch = (selRegion === "ALL") || (e[12] && e[12].toLowerCase() === selRegion.toLowerCase());
+                        const srMatch = (selSubReg === "ALL") || (e[11] && e[11].toLowerCase() === selSubReg.toLowerCase());
+                        const aMatch = (selAm === "ALL") || (e[8] && e[8].toLowerCase() === selAm.toLowerCase());
+                        const stMatch = (selStore === "ALL") || (e[1] && e[1].toLowerCase() === selStore.toLowerCase());
+                        return rMatch && srMatch && aMatch && stMatch && e[1];
                     })
-                    .map(e => String(e[0]).trim().toLowerCase())
+                    .map(e => String(e[1]).trim().toLowerCase())
             );
             const assessedStores = new Set(filtered.map(i => i.store.toLowerCase()).filter(s => s && s !== "-"));
             const storeCovPct = scopedMasterStores.size > 0 ? Math.round((assessedStores.size / scopedMasterStores.size) * 100) : 0;
@@ -2483,52 +2492,55 @@
         }
 
         function autofillProfile() {
-            const nameVal = document.getElementById('staffInput').value.trim();
+            const input = document.getElementById('staffInput');
+            const nameVal = input ? input.value.trim() : "";
             const clearBtn = document.getElementById('clearStaffBtn');
             if (clearBtn) {
                 if (nameVal.length > 0) clearBtn.classList.remove('hidden');
                 else clearBtn.classList.add('hidden');
             }
 
-            const emp = masterEmployees.find(e => {
-                const n1 = e[1] ? String(e[1]).trim().toLowerCase() : "";
-                const n0 = e[0] ? String(e[0]).trim().toLowerCase() : "";
-                return (n1 && n1 === nameVal.toLowerCase()) || (n0 && n0 === nameVal.toLowerCase());
-            });
+            const normalizedName = nameVal.toLowerCase();
+            // Cocokkan hanya ke kolom Nama (index 2), dengan fallback getEmpName().
+            const emp = normalizedName
+                ? masterEmployees.find(e => getEmpName(e).toLowerCase() === normalizedName)
+                : null;
             const card = document.getElementById('profileCard');
 
             if (emp) {
                 selectedStaffProfile = {
-                    store: emp[0], name: emp[1], nik: emp[2], workExp: emp[3], email: emp[4],
-                    positions: emp[5], rh: emp[6], am: emp[7], typeStore: emp[8], trainerHo: emp[9],
-                    subRegion: emp[10], region: emp[11]
+                    store: emp[1], name: getEmpName(emp), nik: emp[3], workExp: emp[4], email: emp[5],
+                    positions: emp[6], rh: emp[7], am: emp[8], typeStore: emp[9], trainerHo: emp[10],
+                    subRegion: emp[11], region: emp[12]
                 };
 
-                document.getElementById('pStore').innerText = `${emp[0]} (${emp[11] || '-'})`;
-                document.getElementById('pNik').innerText = emp[2] || '-';
-                document.getElementById('pPos').innerText = emp[5] || '-';
-                document.getElementById('pExp').innerText = emp[3] || '-';
-                document.getElementById('pEmail').innerText = emp[4] || '-';
-                document.getElementById('pAm').innerText = emp[7] || '-';
-                document.getElementById('pTrainer').innerText = emp[9] || '-';
-                document.getElementById('pSubReg').innerText = emp[10] || '-';
-                document.getElementById('pReg').innerText = emp[11] || '-';
+                document.getElementById('pStore').innerText = `${emp[1] || '-'} (${emp[12] || '-'})`;
+                document.getElementById('pNik').innerText = emp[3] || '-';
+                document.getElementById('pPos').innerText = emp[6] || '-';
+                document.getElementById('pExp').innerText = emp[4] || '-';
+                document.getElementById('pEmail').innerText = emp[5] || '-';
+                document.getElementById('pAm').innerText = emp[8] || '-';
+                document.getElementById('pTrainer').innerText = emp[10] || '-';
+                document.getElementById('pSubReg').innerText = emp[11] || '-';
+                document.getElementById('pReg').innerText = emp[12] || '-';
 
                 const assessorInput = document.getElementById('assessorInput');
                 const autoBadge = document.getElementById('assessorAutoBadge');
                 if (assessorInput) {
                     const storeTrainer = masterEmployees.find(e =>
-                        e[0] && String(e[0]).trim().toLowerCase() === String(emp[0]).trim().toLowerCase() &&
-                        e[5] && String(e[5]).toLowerCase().includes('trainer') &&
-                        e[1] && String(e[1]).trim().toLowerCase() !== String(emp[1]).trim().toLowerCase()
+                        e[1] && String(e[1]).trim().toLowerCase() === String(emp[1] || '').trim().toLowerCase() &&
+                        e[6] && String(e[6]).toLowerCase().includes('trainer') &&
+                        getEmpName(e).toLowerCase() !== getEmpName(emp).toLowerCase()
                     );
-                    const autoAssessor = storeTrainer ? storeTrainer[1] : (emp[9] || "");
+                    const autoAssessor = storeTrainer ? getEmpName(storeTrainer) : (emp[10] || "");
                     if (autoAssessor) {
                         assessorInput.value = autoAssessor;
                         if (autoBadge) autoBadge.classList.remove('hidden');
+                    } else if (autoBadge) {
+                        autoBadge.classList.add('hidden');
                     }
                 }
-                
+
                 card.classList.remove('hidden');
                 updateStaffHistory();
             } else {
@@ -2716,7 +2728,7 @@
             if (!storeSel) return;
             const prev = storeSel.value;
             const stores = [...new Set([
-                ...masterEmployees.map(e => e[0]).filter(Boolean),
+                ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
             ])].sort();
             storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
