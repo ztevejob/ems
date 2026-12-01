@@ -965,10 +965,18 @@
         let gaugeTimer = null;
         let gaugePercent = 0;
         let isFetching = false;
+        let isSubmitting = false;
+
+        function getLocalDateISO(date = new Date()) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
 
         window.onload = function() {
             const dateEl = document.getElementById('dateInput');
-            if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
+            if (dateEl) dateEl.value = getLocalDateISO();
             document.getElementById('mainBody').classList.remove('opacity-0');
             syncMonthSelectors();
             renderMonthlyDiscipline();
@@ -1197,11 +1205,12 @@
 
             clearInterval(gaugeTimer);
             gaugeTimer = setInterval(() => {
-                if (gaugePercent < 40) {
-                    gaugePercent += Math.floor(Math.random() * 8) + 5;
+                // Persentase ini indikator estimasi, bukan ukuran transfer aktual.
+                if (gaugePercent < 35) {
+                    gaugePercent += 3;
                     bannerSub.innerText = "Membaca data Master Karyawan...";
-                } else if (gaugePercent < 75) {
-                    gaugePercent += Math.floor(Math.random() * 5) + 3;
+                } else if (gaugePercent < 70) {
+                    gaugePercent += 2;
                     bannerSub.innerText = "Memproses riwayat evaluasi Ecosystem Mastery System...";
                 } else if (gaugePercent < 92) {
                     gaugePercent += 1;
@@ -1348,11 +1357,30 @@
             }
         }
 
+        function syncSummaryMonthSelector() {
+            const select = document.getElementById('sumFilterMonth');
+            if (!select) return;
+            const previous = select.value;
+            const months = new Set([getLocalDateISO().slice(0, 7)]);
+            submitHistoryData.forEach(item => {
+                if (item.dateStr && /^\d{4}-\d{2}$/.test(item.dateStr)) months.add(item.dateStr);
+            });
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const sorted = [...months].sort();
+            select.innerHTML = sorted.map(ym => {
+                const [year, month] = ym.split('-');
+                return `<option value="${ym}">${monthNames[Number(month) - 1] || month} ${year}</option>`;
+            }).join('') + '<option value="ALL">Semua Periode (All-Time)</option>';
+            select.value = [...select.options].some(option => option.value === previous)
+                ? previous
+                : (sorted[sorted.length - 1] || getLocalDateISO().slice(0, 7));
+        }
+
         function syncMonthSelectors() {
             const discSel = document.getElementById('discMonthSelect');
             if (!discSel) return;
-            const prev = discSel.value || "2026-12";
-            const monthsSet = new Set(["2026-11", "2026-12", "2027-01"]);
+            const prev = discSel.value || getLocalDateISO().slice(0, 7);
+            const monthsSet = new Set([getLocalDateISO().slice(0, 7)]);
             submitHistoryData.forEach(h => {
                 if (h.dateStr && /^\d{4}-\d{2}$/.test(h.dateStr)) monthsSet.add(h.dateStr);
             });
@@ -1363,7 +1391,7 @@
                 const label = `${monthNames[parseInt(m, 10) - 1] || m} ${y}`;
                 return `<option value="${ym}">${label} (${ym})</option>`;
             }).join('');
-            discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths.includes("2026-12") ? "2026-12" : sortedMonths[sortedMonths.length - 1]);
+            discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths[sortedMonths.length - 1] || getLocalDateISO().slice(0, 7));
 
             const storeSel = document.getElementById('discStoreSelect');
             if (storeSel) {
@@ -1432,9 +1460,10 @@
                 }
                 const dayPart = (item.fullDate && item.fullDate.length >= 10) ? item.fullDate.slice(8, 10) : "";
                 if (dayPart && daysArr.includes(dayPart)) {
-                    if (!rowMap[key].days[dayPart]) rowMap[key].days[dayPart] = { count: 0, anyFail: false, lastScore: "" };
+                    if (!rowMap[key].days[dayPart]) rowMap[key].days[dayPart] = { count: 0, anyFail: false, anyUnscored: false, lastScore: "" };
                     rowMap[key].days[dayPart].count += 1;
-                    if (item.status !== "PASSED") rowMap[key].days[dayPart].anyFail = true;
+                    if (item.status === "RETRAINING") rowMap[key].days[dayPart].anyFail = true;
+                    if (item.status === "BELUM DINILAI") rowMap[key].days[dayPart].anyUnscored = true;
                     rowMap[key].days[dayPart].lastScore = item.score;
                 }
             });
@@ -1454,8 +1483,10 @@
                     if (!info) return `<td class="py-1.5 px-1 text-center text-stone-300 border-r border-purple-50">·</td>`;
                     const cls = info.anyFail
                         ? "bg-purple-100 text-purple-800 border-purple-300 font-extrabold"
-                        : "bg-emerald-100 text-emerald-800 border-emerald-300 font-extrabold";
-                    return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${info.lastScore})">${info.count}</span></td>`;
+                        : (info.anyUnscored
+                            ? "bg-stone-100 text-stone-600 border-stone-300 font-extrabold"
+                            : "bg-emerald-100 text-emerald-800 border-emerald-300 font-extrabold");
+                    return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${escapeHtmlAttr(info.lastScore)})">${info.count}</span></td>`;
                 }).join('');
 
                 return `
@@ -1495,7 +1526,10 @@
                 method: "GET",
                 redirect: "follow"
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
             .then(data => {
                 if(data.status === "success") {
                     const rawMaster = data.master || data.masterKaryawan || data["Master Karyawan"] || [];
@@ -1511,6 +1545,11 @@
                         coaching: row[5]
                     }));
 
+                    const employeeByName = new Map();
+                    masterEmployees.forEach(emp => {
+                        const key = String(emp && emp[2] || "").trim().toLowerCase();
+                        if (key && !employeeByName.has(key)) employeeByName.set(key, emp);
+                    });
                     if(data.submitHistory && data.submitHistory.length > 1) {
                         submitHistoryData = data.submitHistory.slice(1).map(row => {
                             let rawDate = row[7] || row[0];
@@ -1518,7 +1557,14 @@
                             let fullDateLabel = "-";
 
                             if (rawDate) {
-                                let d = new Date(rawDate);
+                                let d;
+                                const rawDateText = String(rawDate).trim();
+                                const dateOnlyMatch = rawDateText.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                                if (dateOnlyMatch) {
+                                    d = new Date(Number(dateOnlyMatch[1]), Number(dateOnlyMatch[2]) - 1, Number(dateOnlyMatch[3]));
+                                } else {
+                                    d = new Date(rawDate);
+                                }
                                 if (!isNaN(d.getTime())) {
                                     let year = d.getFullYear();
                                     let month = String(d.getMonth() + 1).padStart(2, '0');
@@ -1536,17 +1582,21 @@
                             }
 
                             const staffName = row[3] ? String(row[3]).trim() : "";
-                            const empProfile = masterEmployees.find(e => e[2] && String(e[2]).trim().toLowerCase() === staffName.toLowerCase());
+                            const empProfile = employeeByName.get(staffName.toLowerCase()) || null;
 
                             const rawScore = row[8] !== undefined && row[8] !== null ? String(row[8]).trim() : "";
-                            const numericScore = !isNaN(parseFloat(rawScore)) ? parseFloat(rawScore) : null;
-                            let parsedStatus = "PASSED";
-                            if (rawScore.toUpperCase() === "RETRAINING" || rawScore.toUpperCase() === "FAILED") {
+                            const isExplicitStatus = /^(RETRAINING|FAILED)$/i.test(rawScore);
+                            const isExplicitPassed = /^PASSED$/i.test(rawScore);
+                            const parsedNumber = /^\d+(?:\.\d+)?$/.test(rawScore) ? Number(rawScore) : null;
+                            const numericScore = parsedNumber !== null && Number.isFinite(parsedNumber) && (parsedNumber <= 1 ? parsedNumber * 100 : parsedNumber) >= 0 && (parsedNumber <= 1 ? parsedNumber * 100 : parsedNumber) <= 100
+                                ? parsedNumber : null;
+                            let parsedStatus = "BELUM DINILAI";
+                            if (isExplicitPassed) {
+                                parsedStatus = "PASSED";
+                            } else if (isExplicitStatus) {
                                 parsedStatus = "RETRAINING";
                             } else if (numericScore !== null) {
-                                if ((numericScore > 1 && numericScore < 80) || (numericScore <= 1 && numericScore < 0.8)) {
-                                    parsedStatus = "RETRAINING";
-                                }
+                                parsedStatus = (numericScore <= 1 ? numericScore * 100 : numericScore) >= 80 ? "PASSED" : "RETRAINING";
                             }
 
                             return {
@@ -1570,9 +1620,12 @@
                                 position: empProfile && empProfile[6] ? String(empProfile[6]).trim() : "-"
                             };
                         });
+                    } else {
+                        submitHistoryData = [];
                     }
 
                     populateSummaryFilters();
+                    syncSummaryMonthSelector();
                     syncMonthSelectors();
                     renderMonthlyDiscipline();
                     renderManagementSummary();
@@ -1604,8 +1657,9 @@
         }
 
         function escapeHtmlAttr(str) {
-            return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
+        const escapeHtml = escapeHtmlAttr;
 
         function onStaffSearchInput() {
             openStaffSuggestions();
@@ -1772,44 +1826,71 @@
             const trainers = [...new Set(submitHistoryData.map(h => h.assessor).filter(t => t && t !== "-"))].sort();
             const topics = getDetectedTopics();
 
-            regionSelect.innerHTML = `<option value="ALL">Semua Region</option>` + regions.map(r => `<option value="${r}">${r}</option>`).join('');
-            subRegionSelect.innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegions.map(sr => `<option value="${sr}">${sr}</option>`).join('');
-            amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(a => `<option value="${a}">${a}</option>`).join('');
-            storeSelect.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(s => `<option value="${s}">${s}</option>`).join('');
-            trainerSelect.innerHTML = `<option value="ALL">Semua Trainer / Assessor</option>` + trainers.map(t => `<option value="${t}">${t}</option>`).join('');
-            topicSelect.innerHTML = `<option value="ALL">Semua Module (${topics.length})</option>` + topics.map(t => `<option value="${t}">${t}</option>`).join('');
+            const previous = [regionSelect.value, subRegionSelect.value, amSelect.value, storeSelect.value, trainerSelect.value, topicSelect.value];
+            regionSelect.innerHTML = `<option value="ALL">Semua Region</option>` + regions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            subRegionSelect.innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            storeSelect.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            trainerSelect.innerHTML = `<option value="ALL">Semua Trainer / Assessor</option>` + trainers.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            topicSelect.innerHTML = `<option value="ALL">Semua Module (${topics.length})</option>` + topics.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            [regionSelect, subRegionSelect, amSelect, storeSelect, trainerSelect, topicSelect].forEach((el, i) => {
+                if ([...el.options].some(option => option.value === previous[i])) el.value = previous[i];
+            });
         }
 
         function onHierarchyFilterChange(level) {
-            const selRegion = document.getElementById('sumFilterRegion').value;
-            const selSubReg = document.getElementById('sumFilterSubRegion').value;
-            const selAm = document.getElementById('sumFilterAm').value;
+            const regionSelect = document.getElementById('sumFilterRegion');
+            const subRegionSelect = document.getElementById('sumFilterSubRegion');
+            const amSelect = document.getElementById('sumFilterAm');
+            const storeSelect = document.getElementById('sumFilterStore');
+            if (!regionSelect || !subRegionSelect || !amSelect || !storeSelect) return;
 
-            const scopedEmps = masterEmployees.filter(e => {
-                const rOk = selRegion === "ALL" || (e[12] && e[12].toLowerCase() === selRegion.toLowerCase());
-                const srOk = selSubReg === "ALL" || (e[11] && e[11].toLowerCase() === selSubReg.toLowerCase());
-                const amOk = selAm === "ALL" || (e[8] && e[8].toLowerCase() === selAm.toLowerCase());
-                return rOk && srOk && amOk;
-            });
-
+            // Reset child selections before deriving their available options.
             if (level === 'region') {
-                const subRegs = [...new Set(scopedEmps.map(e => e[11]).filter(Boolean))].sort();
-                document.getElementById('sumFilterSubRegion').innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegs.map(sr => `<option value="${sr}">${sr}</option>`).join('');
+                subRegionSelect.value = 'ALL';
+                amSelect.value = 'ALL';
+                storeSelect.value = 'ALL';
+            } else if (level === 'subregion') {
+                amSelect.value = 'ALL';
+                storeSelect.value = 'ALL';
+            } else if (level === 'am') {
+                storeSelect.value = 'ALL';
             }
-            if (level === 'region' || level === 'subregion') {
-                const ams = [...new Set(scopedEmps.map(e => e[8]).filter(Boolean))].sort();
-                document.getElementById('sumFilterAm').innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(a => `<option value="${a}">${a}</option>`).join('');
-            }
-            const stores = [...new Set(scopedEmps.map(e => e[1]).filter(Boolean))].sort();
-            document.getElementById('sumFilterStore').innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(s => `<option value="${s}">${s}</option>`).join('');
 
+            const selRegion = regionSelect.value;
+            const selSubReg = subRegionSelect.value;
+            const selAm = amSelect.value;
+            const regionScope = masterEmployees.filter(e => selRegion === "ALL" || String(e[12] || "").trim().toLowerCase() === selRegion.toLowerCase());
+            const subRegions = [...new Set(regionScope.map(e => String(e[11] || "").trim()).filter(Boolean))].sort();
+            if (level === 'region') {
+                subRegionSelect.innerHTML = `<option value="ALL">Semua Sub-Region</option>` + subRegions.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            }
+
+            const subRegionScope = regionScope.filter(e => selSubReg === "ALL" || String(e[11] || "").trim().toLowerCase() === selSubReg.toLowerCase());
+            const ams = [...new Set(subRegionScope.map(e => String(e[8] || "").trim()).filter(Boolean))].sort();
+            if (level === 'region' || level === 'subregion') {
+                amSelect.innerHTML = `<option value="ALL">Semua Area Manager</option>` + ams.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
+            }
+
+            const scopedEmps = subRegionScope.filter(e => selAm === "ALL" || String(e[8] || "").trim().toLowerCase() === selAm.toLowerCase());
+            const stores = [...new Set(scopedEmps.map(e => String(e[1] || "").trim()).filter(Boolean))].sort();
+            storeSelect.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` + stores.map(v => `<option value="${escapeHtmlAttr(v)}">${escapeHtml(v)}</option>`).join('');
             renderManagementSummary();
         }
 
         function resetAllDashboardFilters() {
-            document.getElementById('sumFilterMonth').value = "2026-12";
+            const monthSelect = document.getElementById('sumFilterMonth');
+            if (monthSelect) {
+                const months = [...monthSelect.options].map(o => o.value).filter(v => /^\d{4}-\d{2}$/.test(v));
+                const currentMonth = getLocalDateISO().slice(0, 7);
+                monthSelect.value = months.includes(currentMonth) ? currentMonth : (months[months.length - 1] || 'ALL');
+            }
             document.getElementById('sumFilterRegion').value = "ALL";
             populateSummaryFilters();
+            ['sumFilterRegion', 'sumFilterSubRegion', 'sumFilterAm', 'sumFilterStore', 'sumFilterTrainer', 'sumFilterTopic'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "ALL";
+            });
             document.getElementById('sumFilterStatus').value = "ALL";
             document.getElementById('matrixSearchInput').value = "";
             document.getElementById('onlyRetrainMatrixCb').checked = false;
@@ -1885,9 +1966,11 @@
             // 1. Hitung 5 Executive KPI
             const totalSessions = filtered.length;
             const passedSessions = filtered.filter(i => i.status === "PASSED").length;
-            const retrainingSessions = filtered.filter(i => i.status !== "PASSED").length;
-            const passRate = totalSessions > 0 ? Math.round((passedSessions / totalSessions) * 100) : 0;
-            const retrainingPct = totalSessions > 0 ? Math.round((retrainingSessions / totalSessions) * 100) : 0;
+            const retrainingSessions = filtered.filter(i => i.status === "RETRAINING").length;
+            const unscoredSessions = filtered.filter(i => i.status === "BELUM DINILAI").length;
+            const assessedSessions = passedSessions + retrainingSessions;
+            const passRate = assessedSessions > 0 ? Math.round((passedSessions / assessedSessions) * 100) : 0;
+            const retrainingPct = assessedSessions > 0 ? Math.round((retrainingSessions / assessedSessions) * 100) : 0;
             const uniqueStaff = new Set(filtered.map(i => i.name.toLowerCase())).size;
 
             const validScores = filtered.map(i => i.numericScore).filter(s => s !== null && !isNaN(s));
@@ -1931,8 +2014,10 @@
                 const items = baseScopedHistory.filter(h => h.topic.toLowerCase() === topic.toLowerCase());
                 const tot = items.length;
                 const pass = items.filter(h => h.status === "PASSED").length;
-                const retrain = tot - pass;
-                const rate = tot > 0 ? Math.round((pass / tot) * 100) : 0;
+                const retrain = items.filter(h => h.status === "RETRAINING").length;
+                const pending = items.filter(h => h.status === "BELUM DINILAI").length;
+                const assessed = pass + retrain;
+                const rate = assessed > 0 ? Math.round((pass / assessed) * 100) : 0;
                 const tScores = items.map(i => i.numericScore).filter(s => s !== null);
                 const tAvg = tScores.length > 0 ? (tScores.reduce((a, b) => a + b, 0) / tScores.length).toFixed(1) : "—";
                 const isSelected = selTopic.toLowerCase() === topic.toLowerCase();
@@ -1943,9 +2028,9 @@
                 const rateColor = tot === 0 ? "text-stone-400" : (rate >= 80 ? "text-emerald-600" : (rate >= 60 ? "text-amber-600" : "text-purple-600"));
 
                 return `
-                    <div onclick="quickSelectTopic('${topic}')" class="rounded-2xl p-3.5 border ${borderClass} transition-all cursor-pointer shadow-xs flex flex-col justify-between">
+                    <div onclick="quickSelectTopic(this.getAttribute('data-topic'))" data-topic="${escapeHtmlAttr(topic)}" class="rounded-2xl p-3.5 border ${borderClass} transition-all cursor-pointer shadow-xs flex flex-col justify-between">
                         <div class="flex justify-between items-start gap-1 mb-1.5">
-                            <span class="text-xs font-extrabold text-stone-800 leading-tight">${topic}</span>
+                            <span class="text-xs font-extrabold text-stone-800 leading-tight">${escapeHtml(topic)}</span>
                             <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-600 font-bold border border-purple-200">${tot} sesi</span>
                         </div>
                         <div class="flex items-baseline justify-between mt-1">
@@ -1957,7 +2042,7 @@
                         </div>
                         <div class="flex justify-between items-center text-[10px] font-semibold">
                             <span class="text-emerald-600">✓ ${pass} Lulus</span>
-                            <span class="${retrain > 0 ? 'text-purple-600 font-bold' : 'text-stone-400'}">⚠ ${retrain} Retrain</span>
+                            <span class="${retrain > 0 ? 'text-purple-600 font-bold' : 'text-stone-400'}">⚠ ${retrain} Retrain${pending ? ` • ${pending} Belum Dinilai` : ''}</span>
                         </div>
                     </div>
                 `;
@@ -1971,7 +2056,7 @@
             renderActiveMatrix();
 
             // 5. Watchlist Retraining
-            const retrainingItems = filtered.filter(i => i.status !== "PASSED");
+            const retrainingItems = filtered.filter(i => i.status === "RETRAINING" || i.status === "BELUM DINILAI");
             document.getElementById('watchlistBadge').innerText = `${retrainingItems.length} Kasus`;
             const watchlistBody = document.getElementById('watchlistTableBody');
 
@@ -1980,14 +2065,14 @@
             } else {
                 watchlistBody.innerHTML = retrainingItems.map(item => `
                     <tr class="hover:bg-purple-50/60">
-                        <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${item.fullDate}</td>
-                        <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${item.name}</td>
-                        <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${item.store}</td>
-                        <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${item.am}</td>
-                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200 font-semibold whitespace-nowrap">${item.topic}</span></td>
-                        <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${item.assessor}</td>
-                        <td class="py-2.5 px-2.5 font-extrabold text-purple-600">${item.score}</td>
-                        <td class="py-2.5 px-2.5 text-stone-600 italic">${item.coachingNote || '-'}</td>
+                        <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${escapeHtml(item.fullDate)}</td>
+                        <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(item.name)}</td>
+                        <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${escapeHtml(item.store)}</td>
+                        <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${escapeHtml(item.am)}</td>
+                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200 font-semibold whitespace-nowrap">${escapeHtml(item.topic)}</span></td>
+                        <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(item.assessor)}</td>
+                        <td class="py-2.5 px-2.5 font-extrabold text-purple-600">${item.status === "BELUM DINILAI" ? "BELUM DINILAI" : escapeHtml(item.score)}</td>
+                        <td class="py-2.5 px-2.5 text-stone-600 italic">${escapeHtml(item.coachingNote || '-')}</td>
                     </tr>
                 `).join('');
             }
@@ -1998,10 +2083,10 @@
                 `*EMS — ECOSYSTEM MASTERY SYSTEM (${monthLabel})*`,
                 `• Scope: Region=${selRegion} | AM=${selAm} | Store=${selStore} | Module=${selTopic}`,
                 `• Total Evaluasi: ${totalSessions} sesi (${uniqueStaff} peserta unik) | Rata-rata Skor: ${avgScore}`,
-                `• Tingkat Kelulusan: ${passRate}% (${passedSessions} PASSED / ${retrainingSessions} RETRAINING)`,
+                `• Tingkat Kelulusan: ${passRate}% (${passedSessions} PASSED / ${retrainingSessions} RETRAINING / ${unscoredSessions} BELUM DINILAI)`,
                 `• Cakupan Toko: ${storeCovPct}% (${assessedStores.size}/${scopedMasterStores.size} toko)`,
                 retrainingItems.length > 0 
-                    ? `\n*Prioritas Pendampingan (${retrainingItems.length}):*\n` + retrainingItems.slice(0, 10).map(r => `- ${r.name} (${r.store}) — ${r.topic} [Skor: ${r.score}]`).join('\n')
+                    ? `\n*Prioritas Pendampingan (${retrainingItems.length}):*\n` + retrainingItems.slice(0, 10).map(r => `- ${escapeHtml(r.name)} (${escapeHtml(r.store)}) — ${escapeHtml(r.topic)} [Skor: ${r.score}]`).join('\n')
                     : `\n• Tidak ada antrean retraining.`
             ].join('\n');
         }
@@ -2042,10 +2127,10 @@
                 const barColor = rate >= 80 ? "bg-emerald-500" : (rate >= 60 ? "bg-amber-500" : "bg-purple-500");
 
                 return `
-                    <div onclick="quickSelectAm(this.getAttribute('data-am'))" data-am="${row.am.replace(/"/g, '&quot;')}" class="p-2.5 rounded-xl border ${isSelected ? 'border-[#9333EA] bg-purple-50' : 'border-purple-100 bg-[#FAF5FF] hover:border-purple-300'} transition cursor-pointer">
+                    <div onclick="quickSelectAm(this.getAttribute('data-am'))" data-am="${escapeHtmlAttr(row.am)}" class="p-2.5 rounded-xl border ${isSelected ? 'border-[#9333EA] bg-purple-50' : 'border-purple-100 bg-[#FAF5FF] hover:border-purple-300'} transition cursor-pointer">
                         <div class="flex justify-between items-center text-xs mb-1">
                             <span class="font-bold text-stone-800 truncate pr-2">
-                                <span class="text-[10px] font-extrabold text-rose-500 mr-1">#${idx + 1}</span>${row.am}
+                                <span class="text-[10px] font-extrabold text-rose-500 mr-1">#${idx + 1}</span>${escapeHtml(row.am)}
                             </span>
                             <div class="flex items-center space-x-2 shrink-0 text-[10px] font-bold">
                                 <span class="text-stone-500">${row.total} sesi</span>
@@ -2085,16 +2170,18 @@
                 const st = storeMap[item.store];
                 st.totalSessions++;
                 if (item.status === "PASSED") st.totalPassed++;
-                else st.totalRetrain++;
+                else if (item.status === "RETRAINING") st.totalRetrain++;
                 if (item.numericScore !== null) {
                     st.scoreSum += item.numericScore;
                     st.scoreCnt++;
                 }
 
-                if (!st.topics[item.topic]) st.topics[item.topic] = { total: 0, passed: 0, retrain: 0 };
-                st.topics[item.topic].total++;
-                if (item.status === "PASSED") st.topics[item.topic].passed++;
-                else st.topics[item.topic].retrain++;
+                if (item.status === "PASSED" || item.status === "RETRAINING") {
+                    if (!st.topics[item.topic]) st.topics[item.topic] = { total: 0, passed: 0, retrain: 0 };
+                    st.topics[item.topic].total++;
+                    if (item.status === "PASSED") st.topics[item.topic].passed++;
+                    else st.topics[item.topic].retrain++;
+                }
             });
 
             currentStoreMatrixRows = Object.values(storeMap)
@@ -2130,11 +2217,9 @@
                     sf.scoreSum += item.numericScore;
                     sf.scoreCnt++;
                 }
-                if (!sf.topics[item.topic]) {
+                const existingStatus = sf.topics[item.topic];
+                if (!existingStatus || existingStatus === "BELUM DINILAI" || item.status === "PASSED") {
                     sf.topics[item.topic] = item.status;
-                    sf.topicScores[item.topic] = item.score;
-                } else if (item.status === "PASSED") {
-                    sf.topics[item.topic] = "PASSED";
                     sf.topicScores[item.topic] = item.score;
                 }
             });
@@ -2175,7 +2260,7 @@
                     <tr>
                         <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-20">Toko (Store)</th>
                         <th class="py-2.5 px-2.5">Area Manager</th>
-                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${t}</th>`).join('')}
+                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
                         <th class="py-2.5 px-3 text-right whitespace-nowrap">Pass Rate</th>
                     </tr>
@@ -2194,7 +2279,8 @@
                 }
 
                 tbody.innerHTML = rows.map(r => {
-                    const overallRate = r.totalSessions > 0 ? Math.round((r.totalPassed / r.totalSessions) * 100) : 0;
+                    const assessed = r.totalPassed + r.totalRetrain;
+                    const overallRate = assessed > 0 ? Math.round((r.totalPassed / assessed) * 100) : 0;
                     const avgStore = r.scoreCnt > 0 ? (r.scoreSum / r.scoreCnt).toFixed(1) : "—";
                     const rateBadge = overallRate >= 80
                         ? "text-emerald-600 font-extrabold"
@@ -2224,8 +2310,8 @@
 
                     return `
                         <tr class="hover:bg-purple-50/50">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${r.store}</td>
-                            <td class="py-2.5 px-2.5 text-stone-500 text-[11px] whitespace-nowrap">${r.am}</td>
+                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 text-stone-500 text-[11px] whitespace-nowrap">${escapeHtml(r.am)}</td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-600">${avgStore}</td>
                             <td class="py-2.5 px-3 text-right ${rateBadge}">${overallRate}%</td>
@@ -2238,7 +2324,7 @@
                     <tr>
                         <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-20">Participants Name</th>
                         <th class="py-2.5 px-2.5">Toko</th>
-                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${t}</th>`).join('')}
+                        ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
                         <th class="py-2.5 px-3 text-right whitespace-nowrap">Ketuntasan</th>
                     </tr>
@@ -2263,9 +2349,12 @@
                         const sc = r.topicScores[t] || "";
                         if (!status) return `<td class="py-2 px-2 text-center text-stone-300">—</td>`;
                         if (status === "PASSED") {
-                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">✓ ${sc}</span></td>`;
+                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">✓ ${escapeHtml(sc)}</span></td>`;
                         }
-                        return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 text-[10px] font-bold">⚠ ${sc}</span></td>`;
+                        if (status === "BELUM DINILAI") {
+                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-stone-100 text-stone-500 border border-stone-200 text-[10px] font-bold">Belum dinilai</span></td>`;
+                        }
+                        return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 text-[10px] font-bold">⚠ ${escapeHtml(sc)}</span></td>`;
                     }).join('');
 
                     const isComplete = r.passedTopicsCount === displayTopics.length && displayTopics.length > 0;
@@ -2275,8 +2364,8 @@
 
                     return `
                         <tr class="hover:bg-purple-50/50">
-                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${r.name}</td>
-                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium text-[11px] whitespace-nowrap">${r.store}</td>
+                            <td class="py-2.5 px-3 font-bold text-stone-800 sticky left-0 bg-white/95 whitespace-nowrap">${escapeHtml(r.name)}</td>
+                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-600">${avgStaff}</td>
                             <td class="py-2.5 px-3 text-right whitespace-nowrap">${progressBadge}</td>
@@ -2304,7 +2393,7 @@
                         r.store.toLowerCase().includes(searchQuery) ||
                         r.assessor.toLowerCase().includes(searchQuery) ||
                         r.topic.toLowerCase().includes(searchQuery);
-                    const retOk = !onlyRetrain || r.status !== "PASSED";
+                    const retOk = !onlyRetrain || r.status === "RETRAINING";
                     return qOk && retOk;
                 });
                 countLabel.innerText = `Menampilkan ${rows.length} catatan evaluasi`;
@@ -2316,17 +2405,19 @@
 
                 tbody.innerHTML = rows.map(r => {
                     const scoreBadge = r.status === "PASSED"
-                        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 font-extrabold">${r.score}</span>`
-                        : `<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 font-extrabold">${r.score}</span>`;
+                        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300 font-extrabold">${escapeHtml(r.score)}</span>`
+                        : (r.status === "BELUM DINILAI"
+                            ? `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200 font-extrabold">BELUM DINILAI</span>`
+                            : `<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-300 font-extrabold">${escapeHtml(r.score)}</span>`);
                     return `
                         <tr class="hover:bg-purple-50/50">
-                            <td class="py-2.5 px-3 text-stone-500 whitespace-nowrap">${r.fullDate}</td>
-                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${r.store}</td>
-                            <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${r.name}</td>
-                            <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${r.assessor}</td>
-                            <td class="py-2.5 px-2.5 font-semibold text-stone-700 whitespace-nowrap">${r.topic}</td>
+                            <td class="py-2.5 px-3 text-stone-500 whitespace-nowrap">${escapeHtml(r.fullDate)}</td>
+                            <td class="py-2.5 px-2.5 text-fuchsia-600 font-medium whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(r.name)}</td>
+                            <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(r.assessor)}</td>
+                            <td class="py-2.5 px-2.5 font-semibold text-stone-700 whitespace-nowrap">${escapeHtml(r.topic)}</td>
                             <td class="py-2.5 px-2.5 text-center">${scoreBadge}</td>
-                            <td class="py-2.5 px-3 text-stone-600 italic">${r.coachingNote || '-'}</td>
+                            <td class="py-2.5 px-3 text-stone-600 italic">${escapeHtml(r.coachingNote || '-')}</td>
                         </tr>
                     `;
                 }).join('');
@@ -2352,13 +2443,15 @@
             const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
 
             const wb = XLSX.utils.book_new();
-            const dateStamp = new Date().toISOString().slice(0, 10);
+            const dateStamp = getLocalDateISO();
 
             function appendExecutiveSheet() {
                 const total = currentFilteredHistory.length;
                 const passed = currentFilteredHistory.filter(i => i.status === "PASSED").length;
-                const retrain = total - passed;
-                const rate = total > 0 ? Math.round((passed / total) * 100) + "%" : "0%";
+                const retrain = currentFilteredHistory.filter(i => i.status === "RETRAINING").length;
+                const pending = currentFilteredHistory.filter(i => i.status === "BELUM DINILAI").length;
+                const assessed = passed + retrain;
+                const rate = assessed > 0 ? Math.round((passed / assessed) * 100) + "%" : "0%";
 
                 const rows = [
                     ["EMS — ECOSYSTEM MASTERY SYSTEM (EXECUTIVE SUMMARY)"],
@@ -2372,6 +2465,7 @@
                     ["Total Sesi Evaluasi", total],
                     ["Total PASSED", passed],
                     ["Total RETRAINING", retrain],
+                    ["Total BELUM DINILAI", pending],
                     ["Tingkat Kelulusan Keseluruhan", rate],
                     [],
                     ["PERFORMA PER MODUL", "Total Sesi", "Lulus", "Retraining", "Pass Rate"]
@@ -2380,8 +2474,9 @@
                 topicsList.forEach(t => {
                     const items = currentFilteredHistory.filter(h => h.topic.toLowerCase() === t.toLowerCase());
                     const p = items.filter(h => h.status === "PASSED").length;
-                    const r = items.length - p;
-                    const pr = items.length > 0 ? Math.round((p / items.length) * 100) + "%" : "0%";
+                    const r = items.filter(h => h.status === "RETRAINING").length;
+                    const assessed = p + r;
+                    const pr = assessed > 0 ? Math.round((p / assessed) * 100) + "%" : "0%";
                     rows.push([t, items.length, p, r, pr]);
                 });
 
@@ -2579,12 +2674,13 @@
                         ? "bg-emerald-50 text-emerald-700 border-emerald-300" 
                         : "bg-rose-100 text-rose-700 border-rose-300";
                     let icon = isPassed ? "fa-circle-check text-emerald-600" : "fa-triangle-exclamation text-rose-600";
-                    let statusLabel = isPassed ? "PASSED" : "RETRAINING";
+                    const isUnscored = statuses.every(s => s === "BELUM DINILAI");
+                    let statusLabel = isPassed ? "PASSED" : (isUnscored ? "BELUM DINILAI" : "RETRAINING");
 
                     htmlBadges += `
                         <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-lg border ${badgeStyle} text-[11px] font-semibold shadow-2xs">
                             <i class="fa-solid ${icon}"></i>
-                            <span>${topic}</span>
+                            <span>${escapeHtml(topic)}</span>
                             <span class="text-[9px] px-1.5 py-0.2 rounded bg-white/80 font-bold">${statusLabel}</span>
                         </div>
                     `;
@@ -2618,6 +2714,7 @@
         }
 
         function submitAssessment() {
+            if (isSubmitting) return;
             if (!selectedStaffProfile) {
                 alert("⚠️ PERINGATAN: Nama Peserta tidak valid atau belum dipilih dari daftar Master!");
                 document.getElementById('staffInput').focus();
@@ -2679,7 +2776,14 @@
                 photoFileName: attachedPhoto ? attachedPhoto.fileName : ""
             };
 
-            startFetchGauge("Menyimpan hasil evaluasi EMS...", `Mengirim data ${selectedStaffProfile.name} (${topic} — Skor ${scoreVal}) ke database`);
+            isSubmitting = true;
+            const submitButton = document.getElementById('submitBtn');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.dataset.originalText = submitButton.innerHTML;
+                submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim...';
+            }
+            startFetchGauge("Mengirim hasil evaluasi EMS...", `Mengirim data ${selectedStaffProfile.name} (${topic} — Skor ${scoreVal}) ke database`);
 
             fetch(WEB_APP_URL, {
                 method: "POST",
@@ -2689,15 +2793,21 @@
             })
             .then(() => {
                 setTimeout(() => {
-                    finishFetchGauge(true, "Hasil evaluasi EMS berhasil disimpan!");
-                    alert(`Berhasil! Evaluasi EMS untuk ${selectedStaffProfile.name} (${topic} — Score: ${scoreVal}) telah tersimpan.`);
+                    finishFetchGauge(true, "Permintaan pengiriman selesai");
+                    alert(`Permintaan evaluasi ${selectedStaffProfile.name} (${topic} — Skor: ${scoreVal}) telah dikirim. Karena koneksi menggunakan mode no-cors, browser tidak dapat memastikan apakah baris sudah tersimpan di Google Sheets. Silakan refresh data untuk memverifikasi hasilnya.`);
+                    isSubmitting = false;
                     location.reload();
                 }, 600);
             })
             .catch(error => {
                 console.error("Error:", error);
+                isSubmitting = false;
+                if (submitButton) {
+                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
+                    if (submitButton.dataset.originalText) submitButton.innerHTML = submitButton.dataset.originalText;
+                }
                 finishFetchGauge(false);
-                alert("Gagal mengirim data ke database. Periksa koneksi internet Anda.");
+                alert("Gagal mengirim permintaan ke database. Periksa koneksi internet Anda.");
             });
         }
 
@@ -2757,7 +2867,7 @@
             Object.keys(modulePhotos).forEach(modName => {
                 const p = modulePhotos[modName];
                 if (p && p.base64) {
-                    const today = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || new Date().toISOString().slice(0, 10);
+                    const today = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
                     items.push({
                         name: (selectedStaffProfile && selectedStaffProfile.name) || document.getElementById('staffInput').value.trim() || "Peserta Sesi Ini",
                         store: (selectedStaffProfile && selectedStaffProfile.store) || "-",
@@ -2864,8 +2974,8 @@
             if (!item) return;
 
             const modal = document.getElementById('photoLightboxModal');
-            document.getElementById('lightboxTitle').innerText = `${item.name} — ${item.topic}`;
-            document.getElementById('lightboxSubtitle').innerText = `${item.store} • Assessor: ${item.assessor} • Tanggal: ${item.fullDate} • Skor: ${item.score}`;
+            document.getElementById('lightboxTitle').innerText = `${escapeHtml(item.name)} — ${escapeHtml(item.topic)}`;
+            document.getElementById('lightboxSubtitle').innerText = `${escapeHtml(item.store)} • Assessor: ${escapeHtml(item.assessor)} • Tanggal: ${escapeHtml(item.fullDate)} • Skor: ${escapeHtml(item.score)}`;
             document.getElementById('lightboxImage').src = item.src;
             document.getElementById('lightboxNote').innerText = item.note || "-";
 
