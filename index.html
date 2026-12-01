@@ -63,16 +63,19 @@
 
             <!-- NAVIGATION TABS & REFRESH GAUGE BAR -->
             <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-2.5">
-                <!-- MENU TAB NAVIGASI -->
-                <nav class="flex bg-purple-50/90 p-1 rounded-xl border border-purple-200/80 w-full sm:w-auto">
-                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30">
-                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>Input & Profiling
+                <!-- MENU TAB NAVIGASI (MOBILE SCROLLABLE) -->
+                <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap no-scrollbar bg-purple-50/90 p-1 rounded-xl border border-purple-200/80 w-full sm:w-auto">
+                    <button type="button" onclick="switchTab('form')" id="tabBtnForm" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30">
+                        <i class="fa-solid fa-clipboard-check mr-1"></i>Input & Profiling
                     </button>
-                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
-                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Executive Dashboard
+                    <button type="button" onclick="switchTab('discipline')" id="tabBtnDiscipline" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                        <i class="fa-solid fa-calendar-check mr-1"></i>Kedisiplinan
                     </button>
-                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
-                        <i class="fa-solid fa-images mr-1.5"></i>Foto Galeri
+                    <button type="button" onclick="switchTab('summary')" id="tabBtnSummary" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                        <i class="fa-solid fa-chart-pie mr-1"></i>Dashboard
+                    </button>
+                    <button type="button" onclick="switchTab('gallery')" id="tabBtnGallery" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600">
+                        <i class="fa-solid fa-images mr-1"></i>Galeri
                     </button>
                 </nav>
 
@@ -91,10 +94,6 @@
             </div>
         </div>
 
-        <!-- GAUGE PROGRESS BAR FETCH DATA (TERINTEGRASI DI BAWAH HEADER) -->
-        <div id="fetchGaugeWrapper" class="w-full bg-purple-100/70 h-1.5 overflow-hidden relative transition-opacity duration-300 opacity-0">
-            <div id="fetchGaugeBar" class="h-full w-0 bg-gradient-to-r from-[#9333EA] via-[#A855F7] to-emerald-500 gauge-shimmer transition-all duration-300 ease-out rounded-r-full"></div>
-        </div>
     </header>
 
     <!-- FLOATING GAUGE STATUS TOAST SAAT FETCH DATA BERJALAN -->
@@ -124,7 +123,7 @@
     <main id="viewForm" class="max-w-4xl mx-auto px-4 mt-6 space-y-6 animate-fade-in">
 
         <!-- SETUP INPUT UTAMA (NAMA STAFF & FILTER BULAN) -->
-        <section class="bg-white/85 backdrop-blur-md border border-purple-200/70 rounded-2xl p-5 sm:p-6 shadow-lg shadow-purple-200/40 space-y-4">
+        <section class="relative z-30 bg-white/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/40 space-y-4">
             <h2 class="text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center">
                 <i class="fa-solid fa-id-card-clip text-[#9333EA] mr-2"></i> Identitas Peserta (Participants Name) & Riwayat EMS
             </h2>
@@ -144,7 +143,7 @@
                         </button>
                     </div>
                     <!-- DROPDOWN SARAN NAMA PESERTA -->
-                    <div id="staffSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-200 rounded-2xl shadow-2xl shadow-purple-400/25 max-h-64 overflow-y-auto z-50 divide-y divide-purple-50">
+                    <div id="staffSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-300 rounded-2xl shadow-2xl shadow-purple-500/25 max-h-64 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
 
@@ -188,7 +187,7 @@
         </section>
 
         <!-- FORMULIR INPUT EVALUASI EMS -->
-        <section class="bg-white/85 backdrop-blur-md border border-purple-200/70 rounded-2xl p-5 sm:p-6 shadow-lg shadow-purple-200/40 space-y-5">
+        <section class="relative z-10 bg-white/90 backdrop-blur-md border border-purple-200/70 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/40 space-y-5">
             <div class="flex items-center justify-between border-b border-purple-100 pb-3">
                 <h2 class="text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center">
                     <i class="fa-solid fa-pen-to-square text-[#9333EA] mr-2"></i> Penilaian Sesi & Dokumentasi
@@ -336,7 +335,7 @@
                         <span id="assessorAutoBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-600 border border-emerald-200 font-bold">Auto-fill</span>
                     </label>
                     <input type="text" id="assessorInput" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="openAssessorSuggestions()" placeholder="Otomatis terisi atau ketik nama..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 placeholder-stone-400 focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-purple-200 transition-all">
-                    <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-200 rounded-2xl shadow-2xl shadow-purple-400/25 max-h-56 overflow-y-auto z-50 divide-y divide-purple-50">
+                    <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-purple-300 rounded-2xl shadow-2xl shadow-purple-500/25 max-h-56 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
 
@@ -474,6 +473,76 @@
             </button>
         </section>
 
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW KEDISIPLINAN BULANAN (HORIZONTAL DATE)  -->
+    <!-- ========================================== -->
+    <main id="viewDiscipline" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-4 sm:space-y-6 animate-fade-in">
+        <section class="bg-white/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/40 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 text-[10px] font-extrabold uppercase tracking-wider">Rekap Harian</span>
+                        <span id="discMonthBadge" class="text-[11px] font-bold text-fuchsia-600">-</span>
+                    </div>
+                    <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
+                        <i class="fa-solid fa-calendar-check mr-2 text-[#9333EA]"></i> Kedisiplinan Bulanan (Geser Kanan untuk Tanggal)
+                    </h2>
+                    <p class="text-[11px] text-stone-500">Jumlah hari otomatis menyesuaikan bulan yang dipilih tanpa mengganggu tampilan saat pindah bulan</p>
+                </div>
+                <button type="button" onclick="fetchDataFromSheet()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-stone-700 text-xs font-bold transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrows-rotate mr-1.5 text-fuchsia-500"></i>Sync Data
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Pilih Bulan</label>
+                    <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                        <option value="2026-11">November 2026</option>
+                        <option value="2026-12" selected>Desember 2026</option>
+                        <option value="2027-01">Januari 2027</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Filter Toko</label>
+                    <select id="discStoreSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                        <option value="ALL">Semua Toko</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Mode Tampilan</label>
+                    <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                        <option value="staff">Per Peserta (Staff)</option>
+                        <option value="store">Per Toko (Store)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-500 mb-1">Cari Nama / Toko</label>
+                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-[#9333EA]">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-600 pt-1">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 mr-1"></span> Ada Sesi (Skor ≥80)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 mr-1"></span> Ada Sesi (Skor &lt;80)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-stone-50 border border-stone-200 mr-1"></span> Kosong</span>
+                </div>
+                <span id="discSummaryMeta" class="font-bold text-purple-700">0 Baris</span>
+            </div>
+
+            <!-- HORIZONTAL SCROLLING DATE GRID -->
+            <div class="overflow-x-auto max-h-[28rem] overflow-y-auto rounded-xl border border-purple-200/80">
+                <table class="w-full text-left border-collapse text-[11px]">
+                    <thead id="discTableHead" class="bg-purple-50 text-[10px] text-purple-900 uppercase sticky top-0 z-20 border-b border-purple-200">
+                    </thead>
+                    <tbody id="discTableBody" class="divide-y divide-purple-100 text-stone-700 bg-white">
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <!-- ========================================== -->
@@ -892,7 +961,7 @@
         let currentStaffMatrixRows = [];
         let latestSummarySnapshot = "";
 
-        // State Gauge Bar Progress
+        // State Gauge Bar Progress (Tunggal di Banner)
         let gaugeTimer = null;
         let gaugePercent = 0;
         let isFetching = false;
@@ -901,6 +970,8 @@
             const dateEl = document.getElementById('dateInput');
             if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
             document.getElementById('mainBody').classList.remove('opacity-0');
+            syncMonthSelectors();
+            renderMonthlyDiscipline();
             fetchDataFromSheet();
         };
 
@@ -1084,8 +1155,6 @@
             isFetching = true;
             gaugePercent = 5;
 
-            const wrapper = document.getElementById('fetchGaugeWrapper');
-            const bar = document.getElementById('fetchGaugeBar');
             const banner = document.getElementById('fetchStatusBanner');
             const bannerFill = document.getElementById('bannerGaugeFill');
             const bannerText = document.getElementById('bannerGaugeText');
@@ -1118,8 +1187,7 @@
                 connText.innerText = "Syncing...";
             }
 
-            wrapper.classList.remove('opacity-0');
-            bar.style.width = "5%";
+
             banner.classList.remove('hidden');
             bannerTitle.innerText = titleText;
             bannerSub.innerText = subText;
@@ -1141,7 +1209,6 @@
                 }
                 if (gaugePercent > 92) gaugePercent = 92;
 
-                bar.style.width = gaugePercent + "%";
                 bannerFill.style.width = gaugePercent + "%";
                 bannerText.innerText = gaugePercent + "%";
                 if (hPct) hPct.innerText = gaugePercent + "%";
@@ -1154,8 +1221,6 @@
             isFetching = false;
             gaugePercent = 100;
 
-            const wrapper = document.getElementById('fetchGaugeWrapper');
-            const bar = document.getElementById('fetchGaugeBar');
             const banner = document.getElementById('fetchStatusBanner');
             const bannerFill = document.getElementById('bannerGaugeFill');
             const bannerText = document.getElementById('bannerGaugeText');
@@ -1175,7 +1240,6 @@
             const connText = document.getElementById('connectionText');
             const connBadge = document.getElementById('connectionBadge');
 
-            bar.style.width = "100%";
             bannerFill.style.width = "100%";
             bannerText.innerText = "100%";
             if (hPct) hPct.innerText = "100%";
@@ -1217,7 +1281,6 @@
             }, 600);
 
             setTimeout(() => {
-                wrapper.classList.add('opacity-0');
                 banner.classList.add('hidden');
                 bannerFill.className = "bg-gradient-to-r from-[#9333EA] to-[#A855F7] h-full w-0 transition-all duration-300 rounded-full";
                 bannerText.className = "text-[11px] font-extrabold text-fuchsia-600 w-9 text-right";
@@ -1250,40 +1313,162 @@
 
         function switchTab(tabName) {
             const viewForm = document.getElementById('viewForm');
+            const viewDiscipline = document.getElementById('viewDiscipline');
             const viewSummary = document.getElementById('viewSummary');
-            const btnForm = document.getElementById('tabBtnForm');
-            const btnSummary = document.getElementById('tabBtnSummary');
-
-            const activeClass = "flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30";
-            const inactiveClass = "flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600";
-
             const viewGallery = document.getElementById('viewGallery');
-            const btnGallery = document.getElementById('tabBtnGallery');
-            if (btnGallery) btnGallery.className = inactiveClass;
 
-            if (tabName === 'summary') {
-                viewForm.classList.add('hidden');
-                if (viewGallery) viewGallery.classList.add('hidden');
-                viewSummary.classList.remove('hidden');
-                btnSummary.className = activeClass;
-                btnForm.className = inactiveClass;
+            const btnForm = document.getElementById('tabBtnForm');
+            const btnDiscipline = document.getElementById('tabBtnDiscipline');
+            const btnSummary = document.getElementById('tabBtnSummary');
+            const btnGallery = document.getElementById('tabBtnGallery');
+
+            const activeClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#9333EA] to-[#A855F7] text-white shadow-sm shadow-purple-400/30";
+            const inactiveClass = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-stone-500 hover:text-purple-600";
+
+            [viewForm, viewDiscipline, viewSummary, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
+            [btnForm, btnDiscipline, btnSummary, btnGallery].forEach(b => { if (b) b.className = inactiveClass; });
+
+            if (tabName === 'discipline') {
+                if (viewDiscipline) viewDiscipline.classList.remove('hidden');
+                if (btnDiscipline) btnDiscipline.className = activeClass;
+                syncMonthSelectors();
+                renderMonthlyDiscipline();
+            } else if (tabName === 'summary') {
+                if (viewSummary) viewSummary.classList.remove('hidden');
+                if (btnSummary) btnSummary.className = activeClass;
                 renderManagementSummary();
             } else if (tabName === 'gallery') {
-                viewForm.classList.add('hidden');
-                viewSummary.classList.add('hidden');
                 if (viewGallery) viewGallery.classList.remove('hidden');
                 if (btnGallery) btnGallery.className = activeClass;
-                btnForm.className = inactiveClass;
-                btnSummary.className = inactiveClass;
                 populateGalleryFilters();
                 renderPhotoGallery();
             } else {
-                viewSummary.classList.add('hidden');
-                if (viewGallery) viewGallery.classList.add('hidden');
-                viewForm.classList.remove('hidden');
-                btnForm.className = activeClass;
-                btnSummary.className = inactiveClass;
+                if (viewForm) viewForm.classList.remove('hidden');
+                if (btnForm) btnForm.className = activeClass;
             }
+        }
+
+        function syncMonthSelectors() {
+            const discSel = document.getElementById('discMonthSelect');
+            if (!discSel) return;
+            const prev = discSel.value || "2026-12";
+            const monthsSet = new Set(["2026-11", "2026-12", "2027-01"]);
+            submitHistoryData.forEach(h => {
+                if (h.dateStr && /^\d{4}-\d{2}$/.test(h.dateStr)) monthsSet.add(h.dateStr);
+            });
+            const sortedMonths = [...monthsSet].sort();
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            discSel.innerHTML = sortedMonths.map(ym => {
+                const [y, m] = ym.split("-");
+                const label = `${monthNames[parseInt(m, 10) - 1] || m} ${y}`;
+                return `<option value="${ym}">${label} (${ym})</option>`;
+            }).join('');
+            discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths.includes("2026-12") ? "2026-12" : sortedMonths[sortedMonths.length - 1]);
+
+            const storeSel = document.getElementById('discStoreSelect');
+            if (storeSel) {
+                const prevStore = storeSel.value || "ALL";
+                const stores = [...new Set([
+                    ...masterEmployees.map(e => e[0]).filter(Boolean),
+                    ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
+                ])].sort();
+                storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+                    stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtmlAttr(s)}</option>`).join('');
+                if ([...storeSel.options].some(o => o.value === prevStore)) storeSel.value = prevStore;
+            }
+        }
+
+        function renderMonthlyDiscipline() {
+            const discSel = document.getElementById('discMonthSelect');
+            const thead = document.getElementById('discTableHead');
+            const tbody = document.getElementById('discTableBody');
+            const badge = document.getElementById('discMonthBadge');
+            const meta = document.getElementById('discSummaryMeta');
+            if (!discSel || !thead || !tbody) return;
+
+            const ym = discSel.value || "2026-12";
+            const parts = ym.split("-");
+            const year = parseInt(parts[0], 10) || 2026;
+            const monthIdx = (parseInt(parts[1], 10) || 12) - 1;
+            const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+            const daysArr = Array.from({ length: daysInMonth }, (_, i) => String(i + 1).padStart(2, "0"));
+
+            if (badge) badge.innerText = `${ym} • ${daysInMonth} Hari`;
+
+            const storeFilter = (document.getElementById('discStoreSelect') && document.getElementById('discStoreSelect').value) || "ALL";
+            const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "staff";
+            const query = ((document.getElementById('discSearchInput') && document.getElementById('discSearchInput').value) || "").trim().toLowerCase();
+
+            const monthItems = submitHistoryData.filter(h => {
+                if (h.dateStr !== ym) return false;
+                if (storeFilter !== "ALL" && String(h.store || "").toLowerCase() !== storeFilter.toLowerCase()) return false;
+                if (query) {
+                    const nMatch = String(h.name || "").toLowerCase().includes(query);
+                    const sMatch = String(h.store || "").toLowerCase().includes(query);
+                    if (!nMatch && !sMatch) return false;
+                }
+                return true;
+            });
+
+            thead.innerHTML = `
+                <tr>
+                    <th class="py-2.5 px-3 sticky left-0 bg-purple-50 z-30 min-w-[160px] sm:min-w-[200px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
+                    ${daysArr.map(d => `<th class="py-2 px-1.5 text-center min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
+                    <th class="py-2.5 px-2.5 text-center bg-purple-100/70 min-w-[64px]">Hari Aktif</th>
+                </tr>
+            `;
+
+            const rowMap = {};
+            monthItems.forEach(item => {
+                const key = mode === "store"
+                    ? (item.store || "-").toLowerCase()
+                    : `${(item.name || "-").toLowerCase()}__${(item.store || "-").toLowerCase()}`;
+                if (!rowMap[key]) {
+                    rowMap[key] = {
+                        title: mode === "store" ? (item.store || "-") : (item.name || "-"),
+                        subtitle: mode === "store" ? (item.am || "-") : (item.store || "-"),
+                        days: {}
+                    };
+                }
+                const dayPart = (item.fullDate && item.fullDate.length >= 10) ? item.fullDate.slice(8, 10) : "";
+                if (dayPart && daysArr.includes(dayPart)) {
+                    if (!rowMap[key].days[dayPart]) rowMap[key].days[dayPart] = { count: 0, anyFail: false, lastScore: "" };
+                    rowMap[key].days[dayPart].count += 1;
+                    if (item.status !== "PASSED") rowMap[key].days[dayPart].anyFail = true;
+                    rowMap[key].days[dayPart].lastScore = item.score;
+                }
+            });
+
+            const rows = Object.values(rowMap).sort((a, b) => Object.keys(b.days).length - Object.keys(a.days).length);
+            if (meta) meta.innerText = `${rows.length} ${mode === "store" ? "Toko" : "Peserta"} • ${monthItems.length} Sesi`;
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 2}" class="py-6 text-center text-stone-400">Belum ada data kedisiplinan pada bulan ${ym}.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => {
+                const activeDaysCount = Object.keys(r.days).length;
+                const cellsHtml = daysArr.map(d => {
+                    const info = r.days[d];
+                    if (!info) return `<td class="py-1.5 px-1 text-center text-stone-300 border-r border-purple-50">·</td>`;
+                    const cls = info.anyFail
+                        ? "bg-purple-100 text-purple-800 border-purple-300 font-extrabold"
+                        : "bg-emerald-100 text-emerald-800 border-emerald-300 font-extrabold";
+                    return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${info.lastScore})">${info.count}</span></td>`;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-purple-50/40">
+                        <td class="py-2 px-3 sticky left-0 bg-white z-10 border-r border-purple-100">
+                            <div class="font-bold text-stone-800 truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.title)}</div>
+                            <div class="text-[9px] text-fuchsia-600 truncate max-w-[145px] sm:max-w-[185px]">${escapeHtmlAttr(r.subtitle)}</div>
+                        </td>
+                        ${cellsHtml}
+                        <td class="py-2 px-2 text-center font-extrabold text-purple-700 bg-purple-50/40">${activeDaysCount}/${daysInMonth}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function switchMatrixMode(mode) {
@@ -1388,6 +1573,8 @@
                     }
 
                     populateSummaryFilters();
+                    syncMonthSelectors();
+                    renderMonthlyDiscipline();
                     renderManagementSummary();
                     if (selectedStaffProfile) updateStaffHistory();
 
