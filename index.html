@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>EMS — Ecosystem Mastery System | Retail Capability &amp; Coaching</title>
-    <meta name="description" content="Retail Capability & Coaching — Ecosystem Mastery System">
+    <title>EMS — Ecosystem Mastery Sessions | Retail Capability &amp; Coaching</title>
+    <meta name="description" content="Retail Capability & Coaching — Ecosystem Mastery Sessions">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ztevejob.github.io/ems/">
-<meta property="og:title" content="EMS — Ecosystem Mastery System">
+<meta property="og:title" content="EMS — Ecosystem Mastery System Sessions">
 <meta property="og:description" content="Retail Capability & Coaching — Daily Briefing & Evaluation Portal">
 <meta property="og:site_name" content="EMS Digimap">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -68,7 +68,7 @@
                         <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-[#7E22CE] to-[#0F766E] bg-clip-text text-transparent">EMS</h1>
                         <span class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-800 border border-amber-200">Capability &amp; Coaching</span>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-stone-600 font-medium">Ecosystem Mastery System</p>
+                    <p class="text-[11px] sm:text-xs text-stone-600 font-medium">Ecosystem Mastery Sessions</p>
                 </div>
             </div>
 
@@ -715,7 +715,7 @@
                         <span id="activeFilterCountBadge" class="text-[10px] font-semibold text-stone-500">Semua Data Aktif</span>
                     </div>
                     <h2 class="text-sm font-extrabold text-stone-800 mt-1 flex items-center">
-                        <i class="fa-solid fa-chart-line mr-2 text-purple-700"></i> EMS (Ecosystem Mastery System) — Executive Control Tower
+                        <i class="fa-solid fa-chart-line mr-2 text-purple-700"></i> EMS (Ecosystem Mastery Sessions) — Executive Control Tower
                     </h2>
                     <p class="text-[11px] text-stone-500">Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), rata-rata skor, dan prioritas retraining</p>
                 </div>
@@ -1625,7 +1625,7 @@
                     bannerSub.innerText = "Membaca data Master Karyawan...";
                 } else if (gaugePercent < 70) {
                     gaugePercent += 2;
-                    bannerSub.innerText = "Memproses riwayat evaluasi Ecosystem Mastery System...";
+                    bannerSub.innerText = "Memproses riwayat evaluasi Ecosystem Mastery Sessions...";
                 } else if (gaugePercent < 92) {
                     gaugePercent += 1;
                     bannerSub.innerText = "Menyusun analitik Executive Control Tower...";
@@ -1974,7 +1974,7 @@
 
         function fetchDataFromSheet() {
             if (isFetching) return;
-            startFetchGauge("Memuat data Ecosystem Mastery System...", "Menghubungkan ke server Google Sheets");
+            startFetchGauge("Memuat data Ecosystem Mastery Sessions...", "Menghubungkan ke server Google Sheets");
 
             fetch(WEB_APP_URL, {
                 method: "GET",
@@ -2407,7 +2407,7 @@
 
             const monthLabel = document.getElementById('sumFilterMonth').selectedOptions[0].text;
             latestSummarySnapshot = [
-                `*EMS — ECOSYSTEM MASTERY SYSTEM (${monthLabel})*`,
+                `*EMS — ECOSYSTEM MASTERY SESSIONS (${monthLabel})*`,
                 `• Scope: Store=${selStore} | Trainer=${selTrainer} | Module=${selTopic}`,
                 `• Capaian Target: ${totalSessions}/${totalAllStoresQuota} sesi (${targetAchievementPct}% • Target ${perStoreQuota} sesi/toko)`,
                 `• Total Evaluasi: ${totalSessions} sesi (${uniqueStaff} peserta unik) | Rata-rata Skor: ${avgScore}`,
@@ -3019,7 +3019,8 @@
                 const rate = assessed > 0 ? Math.round((passed / assessed) * 100) + "%" : "0%";
 
                 const rows = [
-                    ["EMS — ECOSYSTEM MASTERY SYSTEM (EXECUTIVE SUMMARY)"],
+                    ["EMS — ECOSYSTEM MASTERY SESSIONS
+                     (SUMMARY)"],
                     ["Tanggal Unduh", dateStamp],
                     ["Filter Periode", selMonth],
                     ["Target Bulanan per Toko (Hari × 2 Sesi)", periodTargetInfo.targetSessions],
@@ -3172,7 +3173,7 @@
         function copyExecutiveSummary() {
             if (!latestSummarySnapshot) return;
             navigator.clipboard.writeText(latestSummarySnapshot).then(() => {
-                alert("Ringkasan Ecosystem Mastery System berhasil disalin! Siap ditempel ke WhatsApp atau Email.");
+                alert("Ringkasan Ecosystem Mastery Sessions berhasil disalin! Siap ditempel ke WhatsApp atau Email.");
             }).catch(() => {
                 alert("Gagal menyalin teks otomatis.");
             });
