@@ -648,18 +648,43 @@
                     </h2>
                     <p class="text-[11px] text-stone-500">Target bulanan otomatis dihitung: <strong>Jumlah Hari Kalender × 2 Sesi</strong> (fleksibel dijalankan pagi/siang)</p>
                 </div>
-                <button type="button" onclick="fetchDataFromSheet()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 active:scale-95 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer shrink-0">
-                    <i class="fa-solid fa-arrows-rotate mr-1.5 text-teal-600"></i>Sync Data
-                </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="copyUnactiveStoresWA()" id="btnCopyUnactiveStores" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-95 border border-rose-200 text-rose-800 text-xs font-bold transition cursor-pointer flex items-center">
+                        <i class="fa-brands fa-whatsapp mr-1.5 text-rose-600 text-sm"></i>Salin Belum Jalan (<span id="btnUnactiveStoreCount">0</span>)
+                    </button>
+                    <button type="button" onclick="fetchDataFromSheet()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 active:scale-95 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer flex items-center">
+                        <i class="fa-solid fa-arrows-rotate mr-1.5 text-teal-600"></i>Sync Data
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Pilih Bulan</label>
                     <select id="discMonthSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="2026-11">November 2026</option>
                         <option value="2026-12" selected>Desember 2026</option>
                         <option value="2027-01">Januari 2027</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Status Keaktifan</label>
+                    <select id="discActiveStatusSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-extrabold text-purple-900 focus:outline-none focus:border-teal-500">
+                        <option value="ALL" selected>Semua Toko (106)</option>
+                        <option value="UNACTIVE">Belum Jalan (0 Sesi)</option>
+                        <option value="ACTIVE">Sudah Jalan (≥ 1 Sesi)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Area Manager (AM)</label>
+                    <select id="discAmSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                        <option value="ALL">Semua AM</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Trainer HO</label>
+                    <select id="discTrainerHoSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
+                        <option value="ALL">Semua Trainer HO</option>
                     </select>
                 </div>
                 <div>
@@ -671,21 +696,37 @@
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Mode Tampilan</label>
                     <select id="discModeSelect" onchange="renderMonthlyDiscipline()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
-                        <option value="store" selected>Per Toko (Store — Rekomendasi Target)</option>
+                        <option value="store" selected>Per Toko (106 Master)</option>
                         <option value="staff">Per Peserta (Staff)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Nama / Toko</label>
-                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik nama atau toko..." class="turquoise-cream-input min-h-[44px] w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Cari Nama / Kode Toko</label>
+                    <input type="text" id="discSearchInput" oninput="renderMonthlyDiscipline()" placeholder="Ketik kode/nama toko..." class="turquoise-cream-input min-h-[44px] w-full border border-teal-300/90 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500">
                 </div>
+            </div>
+
+            <!-- RINGKASAN STATUS TOKO (JALAN VS BELUM JALAN) -->
+            <div id="discStoreStatusBar" class="grid grid-cols-3 gap-2.5 pt-1">
+                <button type="button" onclick="setDiscQuickStatus('ALL')" id="pillDiscAll" class="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-left transition cursor-pointer">
+                    <span class="text-[10px] font-bold text-purple-700 block">Total Master Toko</span>
+                    <span id="discCountTotalStores" class="text-sm sm:text-base font-extrabold text-purple-950">106 Toko</span>
+                </button>
+                <button type="button" onclick="setDiscQuickStatus('ACTIVE')" id="pillDiscActive" class="p-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-left transition cursor-pointer">
+                    <span class="text-[10px] font-bold text-teal-700 block"><i class="fa-solid fa-circle-check mr-1"></i>Sudah Jalan</span>
+                    <span id="discCountActiveStores" class="text-sm sm:text-base font-extrabold text-teal-900">0 Toko (0%)</span>
+                </button>
+                <button type="button" onclick="setDiscQuickStatus('UNACTIVE')" id="pillDiscUnactive" class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-left transition cursor-pointer">
+                    <span class="text-[10px] font-bold text-rose-700 block"><i class="fa-solid fa-circle-xmark mr-1"></i>Belum Jalan (0 Sesi)</span>
+                    <span id="discCountUnactiveStores" class="text-sm sm:text-base font-extrabold text-rose-800">106 Toko (100%)</span>
+                </button>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-stone-600 pt-1">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-teal-100 border border-teal-400 mr-1"></span> Ada Sesi (Skor 80 ke atas)</span>
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 mr-1"></span> Ada Sesi (Skor di bawah 80)</span>
-                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-[#FFFDF7] border border-amber-200 mr-1"></span> Kosong</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-teal-100 border border-teal-400 mr-1"></span> Ada Sesi (Skor 80+)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-400 mr-1"></span> Ada Sesi (&lt; 80)</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300 mr-1"></span> Toko Belum Jalan (0 Sesi)</span>
                 </div>
                 <span id="discSummaryMeta" class="font-bold text-purple-800">0 Baris</span>
             </div>
@@ -1215,6 +1256,116 @@
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzv3FjH3kfKuvvVxglgmi1gb7PZNMSTgyca3hMkC0ni0U6nGhl7hP8pBRiQ4rOq5c0SQg/exec";
 
         const DEFAULT_TOPICS = ["Demo Mac", "Demo Apple Watch", "Demo Aksesoris", "Question Exercise"];
+
+        const MASTER_STORES = [
+            "M118 Digimap Pondok Indah Mall 3",
+            "M119 Digimap Centrepoint Mall Medan",
+            "M120 Digimap Sun Plaza Medan",
+            "M121 Digimap Tunjungan Plaza 3 Surabaya",
+            "M122 Digimap Galaxy Mall Surabaya",
+            "M123 Digimap Mall Bali Galeria",
+            "M124 Digimap Pacific Place",
+            "M125 Digimap Supermall Karawaci",
+            "M126 Digimap Ciputra World Surabaya",
+            "M127 Digimap Lotte Shopping Avenue",
+            "M128 Digimap Emporium Mall Pluit",
+            "M129 Digimap Mall Puri Indah",
+            "M130 Digimap Sunset Road Bali",
+            "M131 Digimap Grand Indonesia",
+            "M132 Digimap Plaza Senayan",
+            "M133 Digimap Trans Studio Mall Bandung",
+            "M134 Digimap Beachwalk Bali",
+            "M201 Digimap Trans Studio Mall Cibubur",
+            "M203 Digimap AEON Mall BSD",
+            "M205 Digimap Paskal 23 Bandung",
+            "M206 Digimap Pakuwon Mall Surabaya",
+            "M212 Digimap Sunter Mall",
+            "M214 Digimap AEON Mall Sentul",
+            "M215 Digimap Mall Taman Anggrek",
+            "M216 Digimap Tentrem Mall Semarang",
+            "M217 Digimap Blok M Plaza",
+            "M218 Digimap Plaza Balikpapan",
+            "M219 Digimap Basko Padang",
+            "M21B Digimap Ruko Pemuda Blora",
+            "M21D Digimap Jig Laksana Mall",
+            "M21F Digimap Ujung Berung Town Square",
+            "M220 Digimap Malioboro Mall",
+            "M221 Digimap A Yani Pontianak",
+            "M222 Digimap Palembang Indah Mall",
+            "M223 Digimap Roxy Square Jember",
+            "M224 Digimap WTC Jambi",
+            "M225 Digimap Citimall Dumai",
+            "M226 Digimap Ambon City Center",
+            "M227 Digimap AEON Tanjung Barat",
+            "M228 Digimap Citimall Cianjur 2",
+            "M229 Digimap Trans Icon Surabaya",
+            "M230 Digimap The Park Kendari",
+            "M231 Digimap Gress Mall Gresik",
+            "M232 Digimap Pakuwon Mall Solo",
+            "M233 Digimap Unimas District Sidoarjo",
+            "M234 Digimap Citra Grand Cibubur",
+            "M235 Digimap Lippo Plaza Kramat Jati",
+            "M236 Digimap Palu Grand Mall",
+            "M237 Digimap Solo Square",
+            "M238 Digimap Pondok Indah Mall 2",
+            "M239 Digimap Icon Mall Bali",
+            "M240 Digimap Pacific Mall Tegal",
+            "M241 Digimap Revo Mall",
+            "M243 Digimap Aeon Mall Delta Mas",
+            "M244 Digimap Java Mall Semarang",
+            "M245 Digimap Living World Kota Wisata",
+            "M246 Digimap Malang Town Square",
+            "M247 Digimap Lippo Plaza Jambi",
+            "M248 Digimap Suncity Mall Sidoarjo",
+            "M249 Digimap Lippo Plaza Palangkaraya",
+            "M250 Digimap Lippo Plaza Batu",
+            "M251 Digimap The Kings Shopping Centre",
+            "M252 Digimap Binjai Mall",
+            "M253 Digimap Plaza Surabaya",
+            "M254 Digimap Basko city Mall",
+            "M255 Digimap Antasari Place",
+            "M256 Digimap Lippo Plaza Lubuklinggau",
+            "M257 Digimap City Plaza Jatinegara",
+            "M258 Digimap Lippo Plaza Manado",
+            "M259 Digimap Jatinangor Town Square",
+            "M260 Digimap Kudus Extention Mall",
+            "M261 Digimap PIK Elang Laut",
+            "M262 Digimap Suzuya Merdeka Square Siantar",
+            "M263 Digimap Citimall Sampit",
+            "M264 Digimap Plaza Semanggi",
+            "M265 Digimap Merr Street",
+            "M266 Digimap HIVE Harapan Indah",
+            "M267 Digimap Mall Cijantung",
+            "M268 Digimap Diana Mall Timika",
+            "M269 Digimap Tenth Avenue",
+            "M270 Digimap Citimall Lahat",
+            "M271 Digimap Mall Indramayu",
+            "M272 Digimap Kota Baru Parahyangan",
+            "M273 Digimap Metro Lampung",
+            "M274 Digimap Street Ciputat Raya",
+            "M275 Digimap Citimall Baturaja",
+            "M276 Digimap Shila At Sawangan",
+            "M277 Digimap Citimall Tuban",
+            "M278 Digimap A.S.S Brebes",
+            "M279 Digimap Ciumbuleuit",
+            "M281 Digimap Ngaliyan Street",
+            "M282 Digimap Citimall Pangkalan bun",
+            "M283 Digimap Basuki Rahmat Tulungagung",
+            "M284 Digimap BSD Loka",
+            "M285 Digimap Blitar Square",
+            "M286 Digimap Citimall Prabumulih",
+            "M287 Digimap Grand Tarakan",
+            "M288 Digimap Mojopahit Street Mojokerto",
+            "M289 Digimap Maleo Town Square",
+            "M290 Digimap Mandau City Mall",
+            "M292 Digimap Graha Raya",
+            "M293 Digimap Jend Sudirman Salatiga",
+            "M294 Digimap Bojonegoro Street",
+            "M295 Digimap Juanda Tasikmalaya",
+            "M296 Digimap Grand Mall Lampung",
+            "M297 Digimap Ponorogo City Center"
+];
+        let latestUnactiveStoresList = [];
 
         if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
             Chart.register(ChartDataLabels);
@@ -1831,17 +1982,83 @@
             }).join('');
             discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths[sortedMonths.length - 1] || getLocalDateISO().slice(0, 7));
 
+            const amSel = document.getElementById('discAmSelect');
+            if (amSel) {
+                const prevAm = amSel.value || "ALL";
+                const ams = [...new Set([
+                    ...masterEmployees.map(e => e[8] ? String(e[8]).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya"),
+                    ...submitHistoryData.map(h => h.am ? String(h.am).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya")
+                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+                amSel.innerHTML = `<option value="ALL">Semua AM (${ams.length})</option>` +
+                    ams.map(a => `<option value="${escapeHtmlAttr(a)}">${escapeHtmlAttr(a)}</option>`).join('');
+                if ([...amSel.options].some(o => o.value === prevAm)) amSel.value = prevAm;
+            }
+
+            const trainerHoSel = document.getElementById('discTrainerHoSelect');
+            if (trainerHoSel) {
+                const prevTho = trainerHoSel.value || "ALL";
+                const trainerHos = [...new Set([
+                    ...masterEmployees.map(e => e[10] ? String(e[10]).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya"),
+                    ...submitHistoryData.map(h => h.trainerHo ? String(h.trainerHo).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya")
+                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+                trainerHoSel.innerHTML = `<option value="ALL">Semua Trainer HO (${trainerHos.length})</option>` +
+                    trainerHos.map(t => `<option value="${escapeHtmlAttr(t)}">${escapeHtmlAttr(t)}</option>`).join('');
+                if ([...trainerHoSel.options].some(o => o.value === prevTho)) trainerHoSel.value = prevTho;
+            }
+
             const storeSel = document.getElementById('discStoreSelect');
             if (storeSel) {
                 const prevStore = storeSel.value || "ALL";
                 const stores = [...new Set([
-                    ...masterEmployees.map(e => e[1]).filter(Boolean),
-                    ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
-                ])].sort();
+                    ...MASTER_STORES,
+                    ...masterEmployees.map(e => e[1] ? String(e[1]).trim() : "").filter(Boolean),
+                    ...submitHistoryData.map(h => h.store ? String(h.store).trim() : "").filter(s => s && s !== "-")
+                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
                 storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
                     stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtmlAttr(s)}</option>`).join('');
                 if ([...storeSel.options].some(o => o.value === prevStore)) storeSel.value = prevStore;
             }
+        }
+
+        function setDiscQuickStatus(statusVal) {
+            const sel = document.getElementById('discActiveStatusSelect');
+            if (sel) {
+                sel.value = statusVal;
+                renderMonthlyDiscipline();
+            }
+        }
+
+        function copyUnactiveStoresWA() {
+            const discSel = document.getElementById('discMonthSelect');
+            const ym = (discSel && discSel.value) || getLocalDateISO().slice(0, 7);
+            const amFilter = (document.getElementById('discAmSelect') && document.getElementById('discAmSelect').value) || "ALL";
+            const trainerHoFilter = (document.getElementById('discTrainerHoSelect') && document.getElementById('discTrainerHoSelect').value) || "ALL";
+
+            if (!latestUnactiveStoresList || latestUnactiveStoresList.length === 0) {
+                alert("Mantap! Tidak ada toko yang belum jalan pada filter/bulan ini.");
+                return;
+            }
+
+            const lines = [
+                `*MONITORING EMS — TOKO BELUM JALAN (0 SESI)*`,
+                `• Periode: ${ym}`,
+                amFilter !== "ALL" ? `• Area Manager: ${amFilter}` : null,
+                trainerHoFilter !== "ALL" ? `• Trainer HO: ${trainerHoFilter}` : null,
+                `• Total Belum Jalan: ${latestUnactiveStoresList.length} Toko`,
+                ``,
+                ...latestUnactiveStoresList.map((r, i) => `${i + 1}. ${r.title} (${r.subtitle})`)
+            ].filter(Boolean);
+
+            navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                alert(`Daftar ${latestUnactiveStoresList.length} toko yang belum jalan berhasil disalin! Siap ditempel ke WhatsApp.`);
+            }).catch(() => {
+                alert("Gagal menyalin teks otomatis.");
+            });
+        }
+
+        function extractStoreCode(storeStr) {
+            const m = String(storeStr || "").trim().match(/^(M[0-9A-Z]+)/i);
+            return m ? m[1].toUpperCase() : "";
         }
 
         function renderMonthlyDiscipline() {
@@ -1864,39 +2081,104 @@
                 targetBadge.innerHTML = `<i class="fa-solid fa-bullseye mr-1 text-amber-700"></i>Target Bulanan: ${monthlyTarget} Sesi (${daysInMonth} × 2)`;
             }
 
+            const activeStatusFilter = (document.getElementById('discActiveStatusSelect') && document.getElementById('discActiveStatusSelect').value) || "ALL";
+            const amFilter = (document.getElementById('discAmSelect') && document.getElementById('discAmSelect').value) || "ALL";
+            const trainerHoFilter = (document.getElementById('discTrainerHoSelect') && document.getElementById('discTrainerHoSelect').value) || "ALL";
             const storeFilter = (document.getElementById('discStoreSelect') && document.getElementById('discStoreSelect').value) || "ALL";
             const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "store";
             const query = ((document.getElementById('discSearchInput') && document.getElementById('discSearchInput').value) || "").trim().toLowerCase();
 
-            const monthItems = submitHistoryData.filter(h => {
-                if (h.dateStr !== ym) return false;
-                if (storeFilter !== "ALL" && String(h.store || "").toLowerCase() !== storeFilter.toLowerCase()) return false;
-                if (query) {
-                    const nMatch = String(h.name || "").toLowerCase().includes(query);
-                    const sMatch = String(h.store || "").toLowerCase().includes(query);
-                    if (!nMatch && !sMatch) return false;
-                }
-                return true;
+            // Lookup AM & Trainer HO per Store (baik berdasarkan nama penuh maupun kode toko Mxxx)
+            const storeMetaMap = {};
+            const storeCodeToMasterName = {};
+
+            MASTER_STORES.forEach(ms => {
+                const code = extractStoreCode(ms);
+                if (code) storeCodeToMasterName[code] = ms;
+                storeMetaMap[ms.toLowerCase()] = {
+                    store: ms,
+                    am: "-",
+                    trainerHo: "-"
+                };
             });
+
+            masterEmployees.forEach(emp => {
+                const rawSt = emp && emp[1] ? String(emp[1]).trim() : "";
+                if (!rawSt) return;
+                const code = extractStoreCode(rawSt);
+                const canonicalName = (code && storeCodeToMasterName[code]) ? storeCodeToMasterName[code] : rawSt;
+                const stKey = canonicalName.toLowerCase();
+                const empAm = emp[8] ? String(emp[8]).trim() : "";
+                const empTho = emp[10] ? String(emp[10]).trim() : "";
+
+                if (!storeMetaMap[stKey]) {
+                    storeMetaMap[stKey] = {
+                        store: canonicalName,
+                        am: empAm || "-",
+                        trainerHo: empTho || "-"
+                    };
+                } else {
+                    if ((!storeMetaMap[stKey].am || storeMetaMap[stKey].am === "-" || storeMetaMap[stKey].am === "Lainnya") && empAm) {
+                        storeMetaMap[stKey].am = empAm;
+                    }
+                    if ((!storeMetaMap[stKey].trainerHo || storeMetaMap[stKey].trainerHo === "-" || storeMetaMap[stKey].trainerHo === "Lainnya") && empTho) {
+                        storeMetaMap[stKey].trainerHo = empTho;
+                    }
+                }
+            });
+
+            const monthItems = submitHistoryData.filter(h => h.dateStr === ym);
 
             thead.innerHTML = `
                 <tr>
-                    <th class="py-2.5 px-2.5 sm:px-3 sticky left-0 bg-[#FAF5FF] z-30 min-w-[130px] sm:min-w-[195px] border-r border-purple-200">${mode === "store" ? "Toko (Store)" : "Peserta / Toko"}</th>
+                    <th class="py-2.5 px-2 text-center sticky left-0 bg-[#FAF5FF] z-30 w-[44px] min-w-[44px] border-r border-purple-200">No</th>
+                    <th class="py-2.5 px-2.5 sm:px-3 sticky left-[44px] bg-[#FAF5FF] z-30 min-w-[155px] sm:min-w-[235px] border-r border-purple-200">${mode === "store" ? "Kode / Nama Toko" : "Peserta / Kode Toko"}</th>
                     ${daysArr.map(d => `<th class="py-2 px-1 text-center min-w-[34px] sm:min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
                     <th class="py-2.5 px-2 text-center bg-purple-100/70 min-w-[66px] border-r border-purple-200">Hari Aktif</th>
-                    <th class="py-2.5 px-2.5 text-center bg-teal-100/80 min-w-[92px]">Sesi / Target</th>
+                    <th class="py-2.5 px-2.5 text-center bg-teal-100/80 min-w-[100px]">Sesi / Target</th>
                 </tr>
             `;
 
             const rowMap = {};
+
+            // Jika mode per toko, inisialisasi semua 106 MASTER_STORES terlebih dahulu agar yang 0 sesi tetap tampil
+            if (mode === "store") {
+                MASTER_STORES.forEach(ms => {
+                    const stKey = ms.toLowerCase();
+                    const stMeta = storeMetaMap[stKey] || { am: "-", trainerHo: "-" };
+                    rowMap[stKey] = {
+                        storeCode: ms,
+                        title: ms,
+                        am: stMeta.am || "-",
+                        trainerHo: stMeta.trainerHo || "-",
+                        subtitle: `AM: ${stMeta.am || "-"} • HO: ${stMeta.trainerHo || "-"}`,
+                        days: {},
+                        totalSessions: 0
+                    };
+                });
+            }
+
             monthItems.forEach(item => {
+                const rawStore = String(item.store || "-").trim();
+                const code = extractStoreCode(rawStore);
+                const storeClean = (code && storeCodeToMasterName[code]) ? storeCodeToMasterName[code] : rawStore;
+                const stMeta = storeMetaMap[storeClean.toLowerCase()] || {};
+                const itemAm = (item.am && item.am !== "Lainnya" && item.am !== "-") ? item.am : (stMeta.am || "-");
+                const itemTrainerHo = (item.trainerHo && item.trainerHo !== "Lainnya" && item.trainerHo !== "-") ? item.trainerHo : (stMeta.trainerHo || "-");
+
                 const key = mode === "store"
-                    ? (item.store || "-").toLowerCase()
-                    : `${(item.name || "-").toLowerCase()}__${(item.store || "-").toLowerCase()}`;
+                    ? storeClean.toLowerCase()
+                    : `${(item.name || "-").toLowerCase()}__${storeClean.toLowerCase()}`;
+
                 if (!rowMap[key]) {
                     rowMap[key] = {
-                        title: mode === "store" ? (item.store || "-") : (item.name || "-"),
-                        subtitle: mode === "store" ? (item.am || "-") : (item.store || "-"),
+                        storeCode: storeClean,
+                        title: mode === "store" ? storeClean : (item.name || "-"),
+                        am: itemAm,
+                        trainerHo: itemTrainerHo,
+                        subtitle: mode === "store"
+                            ? `AM: ${itemAm} • HO: ${itemTrainerHo}`
+                            : `${storeClean} • AM: ${itemAm}`,
                         days: {},
                         totalSessions: 0
                     };
@@ -1912,20 +2194,82 @@
                 }
             });
 
-            const rows = Object.values(rowMap).sort((a, b) => b.totalSessions - a.totalSessions || Object.keys(b.days).length - Object.keys(a.days).length);
-            if (meta) meta.innerText = `${rows.length} ${mode === "store" ? "Toko" : "Peserta"} • ${monthItems.length} Sesi`;
+            // Filter berdasarkan AM, Trainer HO, Toko, dan Kata Kunci sebelum hitung ringkasan status
+            const scopedRows = Object.values(rowMap).filter(r => {
+                if (amFilter !== "ALL" && String(r.am || "").toLowerCase() !== amFilter.toLowerCase()) return false;
+                if (trainerHoFilter !== "ALL" && String(r.trainerHo || "").toLowerCase() !== trainerHoFilter.toLowerCase()) return false;
+                if (storeFilter !== "ALL" && String(r.storeCode || "").toLowerCase() !== storeFilter.toLowerCase()) return false;
+                if (query) {
+                    const tMatch = String(r.title || "").toLowerCase().includes(query);
+                    const sMatch = String(r.storeCode || "").toLowerCase().includes(query);
+                    const amMatch = String(r.am || "").toLowerCase().includes(query);
+                    const thoMatch = String(r.trainerHo || "").toLowerCase().includes(query);
+                    if (!tMatch && !sMatch && !amMatch && !thoMatch) return false;
+                }
+                return true;
+            });
+
+            // Hitung ringkasan Jalan vs Belum Jalan pada scope filter saat ini
+            const statusBar = document.getElementById('discStoreStatusBar');
+            if (statusBar) {
+                statusBar.classList.toggle('hidden', mode !== 'store');
+            }
+
+            const totalScoped = scopedRows.length;
+            const activeRows = scopedRows.filter(r => r.totalSessions > 0);
+            const unactiveRows = scopedRows.filter(r => r.totalSessions === 0);
+            latestUnactiveStoresList = [...unactiveRows].sort((a, b) =>
+                String(a.storeCode || "").localeCompare(String(b.storeCode || ""), 'id', { numeric: true, sensitivity: 'base' })
+            );
+
+            const activePct = totalScoped > 0 ? Math.round((activeRows.length / totalScoped) * 100) : 0;
+            const unactivePct = totalScoped > 0 ? Math.round((unactiveRows.length / totalScoped) * 100) : 0;
+
+            const elTotal = document.getElementById('discCountTotalStores');
+            const elActive = document.getElementById('discCountActiveStores');
+            const elUnactive = document.getElementById('discCountUnactiveStores');
+            const btnUnactiveCnt = document.getElementById('btnUnactiveStoreCount');
+            if (elTotal) elTotal.innerText = `${totalScoped} Toko`;
+            if (elActive) elActive.innerText = `${activeRows.length} Toko (${activePct}%)`;
+            if (elUnactive) elUnactive.innerText = `${unactiveRows.length} Toko (${unactivePct}%)`;
+            if (btnUnactiveCnt) btnUnactiveCnt.innerText = unactiveRows.length;
+
+            // Terapkan filter Status Keaktifan (ALL / ACTIVE / UNACTIVE)
+            let finalRows = scopedRows;
+            if (mode === "store") {
+                if (activeStatusFilter === "UNACTIVE") finalRows = unactiveRows;
+                else if (activeStatusFilter === "ACTIVE") finalRows = activeRows;
+            }
+
+            // Urutkan berdasarkan Kode Toko secara menaik (A-Z / 0-9)
+            const rows = finalRows.sort((a, b) => {
+                const storeCmp = String(a.storeCode || "").localeCompare(String(b.storeCode || ""), 'id', { numeric: true, sensitivity: 'base' });
+                if (storeCmp !== 0) return storeCmp;
+                return String(a.title || "").localeCompare(String(b.title || ""), 'id', { numeric: true, sensitivity: 'base' });
+            });
+
+            const displayedSessions = rows.reduce((acc, r) => acc + r.totalSessions, 0);
+            if (meta) meta.innerText = `Menampilkan ${rows.length} ${mode === "store" ? "Toko" : "Peserta"} • ${displayedSessions} Sesi`;
 
             if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 3}" class="py-6 text-center text-stone-400">Belum ada data kedisiplinan pada bulan ${ym}.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 4}" class="py-6 text-center text-stone-400">Tidak ada data pada filter/bulan ${ym}.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = rows.map(r => {
+            tbody.innerHTML = rows.map((r, idx) => {
+                const noUrut = idx + 1;
+                const isUnactive = r.totalSessions === 0;
                 const activeDaysCount = Object.keys(r.days).length;
                 const pctTarget = monthlyTarget > 0 ? Math.round((r.totalSessions / monthlyTarget) * 100) : 0;
-                const targetPillCls = pctTarget >= 100
-                    ? "bg-teal-100 text-teal-900 border-teal-400"
-                    : (pctTarget >= 50 ? "bg-amber-50 text-amber-900 border-amber-300" : "bg-purple-50 text-purple-800 border-purple-200");
+
+                const targetPillCls = isUnactive
+                    ? "bg-rose-100 text-rose-800 border-rose-300"
+                    : (pctTarget >= 100
+                        ? "bg-teal-100 text-teal-900 border-teal-400"
+                        : (pctTarget >= 50 ? "bg-amber-50 text-amber-900 border-amber-300" : "bg-purple-50 text-purple-800 border-purple-200"));
+
+                const rowBgClass = isUnactive ? "bg-rose-50/45 hover:bg-rose-50/80" : "hover:bg-teal-50/35";
+                const stickyBgClass = isUnactive ? "bg-[#FFF5F7]" : "bg-[#FFFDF8]";
 
                 const cellsHtml = daysArr.map(d => {
                     const info = r.days[d];
@@ -1938,17 +2282,24 @@
                     return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${escapeHtmlAttr(info.lastScore)})">${info.count}</span></td>`;
                 }).join('');
 
+                const unactiveBadgeHtml = isUnactive
+                    ? `<span class="inline-block ml-1 px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 border border-rose-300 text-[8.5px] font-extrabold uppercase">Belum Jalan</span>`
+                    : ``;
+
                 return `
-                    <tr class="hover:bg-teal-50/35">
-                        <td class="py-2 px-2.5 sm:px-3 sticky left-0 bg-[#FFFDF8] z-10 border-r border-purple-100">
-                            <div class="font-bold text-stone-800 truncate max-w-[118px] sm:max-w-[180px]">${escapeHtmlAttr(r.title)}</div>
-                            <div class="text-[9px] text-teal-700 font-medium truncate max-w-[118px] sm:max-w-[180px]">${escapeHtmlAttr(r.subtitle)}</div>
+                    <tr class="${rowBgClass}">
+                        <td class="py-2 px-2 text-center font-extrabold ${isUnactive ? 'text-rose-700' : 'text-purple-800'} sticky left-0 ${stickyBgClass} z-10 border-r border-purple-100">${noUrut}</td>
+                        <td class="py-2 px-2.5 sm:px-3 sticky left-[44px] ${stickyBgClass} z-10 border-r border-purple-100">
+                            <div class="font-bold ${isUnactive ? 'text-rose-950' : 'text-stone-800'} truncate max-w-[145px] sm:max-w-[225px]" title="${escapeHtmlAttr(r.title)}">${escapeHtmlAttr(r.title)}</div>
+                            <div class="text-[9px] ${isUnactive ? 'text-rose-700' : 'text-teal-700'} font-medium truncate max-w-[145px] sm:max-w-[225px]" title="${escapeHtmlAttr(r.subtitle)}">
+                                ${escapeHtmlAttr(r.subtitle)}${unactiveBadgeHtml}
+                            </div>
                         </td>
                         ${cellsHtml}
-                        <td class="py-2 px-2 text-center font-bold text-purple-900 bg-purple-50/40 border-r border-purple-100 whitespace-nowrap">${activeDaysCount}/${daysInMonth} hr</td>
-                        <td class="py-2 px-2 text-center bg-teal-50/50 whitespace-nowrap">
+                        <td class="py-2 px-2 text-center font-bold ${isUnactive ? 'text-rose-700 bg-rose-50/50' : 'text-purple-900 bg-purple-50/40'} border-r border-purple-100 whitespace-nowrap">${activeDaysCount}/${daysInMonth} hr</td>
+                        <td class="py-2 px-2 text-center ${isUnactive ? 'bg-rose-50/50' : 'bg-teal-50/50'} whitespace-nowrap">
                             <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${targetPillCls}">
-                                ${r.totalSessions}/${monthlyTarget} (${pctTarget}%)
+                                ${isUnactive ? '0 Sesi (Belum)' : `${r.totalSessions}/${monthlyTarget} (${pctTarget}%)`}
                             </span>
                         </td>
                     </tr>
@@ -2072,6 +2423,7 @@
                                 subRegion: empProfile && empProfile[11] ? String(empProfile[11]).trim() : "Lainnya",
                                 region: empProfile && empProfile[12] ? String(empProfile[12]).trim() : "Lainnya",
                                 am: empProfile && empProfile[8] ? String(empProfile[8]).trim() : "Lainnya",
+                                trainerHo: empProfile && empProfile[10] ? String(empProfile[10]).trim() : "Lainnya",
                                 position: empProfile && empProfile[6] ? String(empProfile[6]).trim() : "-"
                             };
                         });
@@ -2264,9 +2616,10 @@
             if (!storeSelect || !trainerSelect || !topicSelect) return;
 
             const stores = [...new Set([
+                ...MASTER_STORES,
                 ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
-            ])].sort();
+            ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
             const trainers = [...new Set(submitHistoryData.map(h => h.assessor).filter(t => t && t !== "-"))].sort();
             const topics = getDetectedTopics();
 
@@ -2343,13 +2696,14 @@
             const minScore = validScores.length > 0 ? Math.min(...validScores) : 0;
             const maxScore = validScores.length > 0 ? Math.max(...validScores) : 0;
 
+            const allKnownStores = [...new Set([
+                ...MASTER_STORES,
+                ...masterEmployees.map(e => e[1] ? String(e[1]).trim() : "").filter(Boolean)
+            ])];
             const scopedMasterStores = new Set(
-                masterEmployees
-                    .filter(e => {
-                        const stMatch = (selStore === "ALL") || (e[1] && e[1].toLowerCase() === selStore.toLowerCase());
-                        return stMatch && e[1];
-                    })
-                    .map(e => String(e[1]).trim().toLowerCase())
+                allKnownStores
+                    .filter(st => (selStore === "ALL") || (st.toLowerCase() === selStore.toLowerCase()))
+                    .map(st => st.toLowerCase())
             );
             const assessedStores = new Set(filtered.map(i => i.store.toLowerCase()).filter(s => s && s !== "-"));
             const storeCovPct = scopedMasterStores.size > 0 ? Math.round((assessedStores.size / scopedMasterStores.size) * 100) : 0;
@@ -3551,9 +3905,10 @@
             if (!storeSel) return;
             const prev = storeSel.value;
             const stores = [...new Set([
+                ...MASTER_STORES,
                 ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
-            ])].sort();
+            ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
             storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
                 stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtmlAttr(s)}</option>`).join('');
             if ([...storeSel.options].some(o => o.value === prev)) {
