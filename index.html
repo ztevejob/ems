@@ -391,9 +391,10 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Mac" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Mac', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Mac')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <input type="file" id="fileInput_Demo_Mac" accept="image/*" onchange="handleModulePhotoUpload('Demo Mac', this)" class="hidden">
+                            <button type="button" onclick="openPhotoSourceSheet('Demo Mac')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Foto Sesi (Auto JPEG 720p)</span>
+                                <span>Upload / Ambil Foto (720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Mac" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Mac" src="" alt="Preview" class="w-full h-24 object-cover">
@@ -419,9 +420,10 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Apple_Watch" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Apple Watch', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Apple Watch')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <input type="file" id="fileInput_Demo_Apple_Watch" accept="image/*" onchange="handleModulePhotoUpload('Demo Apple Watch', this)" class="hidden">
+                            <button type="button" onclick="openPhotoSourceSheet('Demo Apple Watch')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Foto Sesi (Auto JPEG 720p)</span>
+                                <span>Upload / Ambil Foto (720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Apple_Watch" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Apple_Watch" src="" alt="Preview" class="w-full h-24 object-cover">
@@ -447,9 +449,10 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Demo_Aksesoris" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Demo Aksesoris', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Demo Aksesoris')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <input type="file" id="fileInput_Demo_Aksesoris" accept="image/*" onchange="handleModulePhotoUpload('Demo Aksesoris', this)" class="hidden">
+                            <button type="button" onclick="openPhotoSourceSheet('Demo Aksesoris')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Foto Sesi (Auto JPEG 720p)</span>
+                                <span>Upload / Ambil Foto (720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Aksesoris" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Aksesoris" src="" alt="Preview" class="w-full h-24 object-cover">
@@ -475,9 +478,10 @@
                         </div>
                         <div class="pt-2 border-t border-purple-200/70" onclick="event.stopPropagation()">
                             <input type="file" id="camInput_Question_Exercise" accept="image/*" capture="environment" onchange="handleModulePhotoUpload('Question Exercise', this)" class="hidden">
-                            <button type="button" onclick="triggerModuleCamera('Question Exercise')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
+                            <input type="file" id="fileInput_Question_Exercise" accept="image/*" onchange="handleModulePhotoUpload('Question Exercise', this)" class="hidden">
+                            <button type="button" onclick="openPhotoSourceSheet('Question Exercise')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Foto Sesi (Auto JPEG 720p)</span>
+                                <span>Upload / Ambil Foto (720p)</span>
                             </button>
                             <div id="photoPreviewWrap_Question_Exercise" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Question_Exercise" src="" alt="Preview" class="w-full h-24 object-cover">
@@ -1101,7 +1105,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Periode Bulan</label>
                     <select id="galFilterMonth" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
@@ -1125,6 +1129,13 @@
                     <label class="block text-[10px] font-bold text-stone-600 mb-1">Toko (Store)</label>
                     <select id="galFilterStore" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
                         <option value="ALL">Semua Toko</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Urutan Foto</label>
+                    <select id="galSortOrder" onchange="renderPhotoGallery()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-bold text-purple-900 focus:outline-none focus:border-teal-500">
+                        <option value="NEWEST" selected>Terbaru ke Terlama</option>
+                        <option value="OLDEST">Terlama ke Terbaru</option>
                     </select>
                 </div>
                 <div>
@@ -1225,6 +1236,48 @@
                     <span>Input Peserta Lain</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- ACTION SHEET PILIH SUMBER FOTO (KAMERA VS GALERI/FILE) -->
+    <div id="photoSourceActionSheet" class="hidden fixed inset-0 z-[115] bg-stone-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closePhotoSourceSheet()">
+        <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 p-5 space-y-4" onclick="event.stopPropagation()">
+            <div class="w-10 h-1 rounded-full bg-purple-200 mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between border-b border-purple-100 pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700 block">Dokumentasi Foto Sesi</span>
+                    <h3 id="photoSourceSheetTitle" class="text-sm font-extrabold text-purple-950 mt-0.5">Pilih Sumber Foto</h3>
+                </div>
+                <button type="button" onclick="closePhotoSourceSheet()" aria-label="Tutup pilihan" class="min-w-[40px] min-h-[40px] rounded-xl bg-purple-50 hover:bg-purple-100 text-stone-600 flex items-center justify-center cursor-pointer border border-purple-200">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <button type="button" onclick="choosePhotoSource('camera')" class="min-h-[56px] w-full p-3.5 rounded-2xl bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] hover:from-[#6B21A8] hover:to-[#0F766E] active:scale-[0.99] text-white flex items-center gap-3.5 text-left transition cursor-pointer shadow-md shadow-purple-300/35">
+                    <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-camera"></i>
+                    </span>
+                    <div>
+                        <div class="text-xs sm:text-sm font-extrabold">Ambil Foto Langsung (Kamera)</div>
+                        <div class="text-[10px] text-teal-100">Buka kamera perangkat untuk memotret sesi secara langsung</div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="choosePhotoSource('file')" class="min-h-[56px] w-full p-3.5 rounded-2xl bg-[#FAF5FF] hover:bg-teal-50/80 active:scale-[0.99] border-2 border-purple-200 hover:border-teal-500 text-stone-800 flex items-center gap-3.5 text-left transition cursor-pointer">
+                    <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </span>
+                    <div>
+                        <div class="text-xs sm:text-sm font-extrabold text-purple-950">Pilih dari Galeri / File</div>
+                        <div class="text-[10px] text-stone-500">Unggah gambar yang sudah tersimpan di HP atau komputer</div>
+                    </div>
+                </button>
+            </div>
+
+            <p class="text-[10px] text-center text-stone-500 pt-1">
+                <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Semua sumber otomatis dikonversi ke JPEG &amp; di-resize maksimal 720p.
+            </p>
         </div>
     </div>
 
@@ -1619,11 +1672,34 @@
             if (resetBtn) resetBtn.classList.add('hidden');
         }
 
-        function triggerModuleCamera(moduleName) {
+        let pendingPhotoSourceModule = "";
+
+        function openPhotoSourceSheet(moduleName) {
             selectEmsModule(moduleName);
-            const key = getModuleDomKey(moduleName);
-            const inputEl = document.getElementById(`camInput_${key}`);
+            pendingPhotoSourceModule = moduleName;
+            const titleEl = document.getElementById('photoSourceSheetTitle');
+            const sheetEl = document.getElementById('photoSourceActionSheet');
+            if (titleEl) titleEl.innerText = `Sumber Foto — ${moduleName}`;
+            if (sheetEl) sheetEl.classList.remove('hidden');
+        }
+
+        function closePhotoSourceSheet() {
+            const sheetEl = document.getElementById('photoSourceActionSheet');
+            if (sheetEl) sheetEl.classList.add('hidden');
+        }
+
+        function choosePhotoSource(sourceType) {
+            const targetModule = pendingPhotoSourceModule || selectedEmsModule;
+            closePhotoSourceSheet();
+            if (!targetModule) return;
+            const key = getModuleDomKey(targetModule);
+            const inputId = sourceType === 'camera' ? `camInput_${key}` : `fileInput_${key}`;
+            const inputEl = document.getElementById(inputId);
             if (inputEl) inputEl.click();
+        }
+
+        function triggerModuleCamera(moduleName) {
+            openPhotoSourceSheet(moduleName);
         }
 
         function handleModulePhotoUpload(moduleName, inputEl) {
@@ -1668,10 +1744,12 @@
         function removeModulePhoto(moduleName) {
             delete modulePhotos[moduleName];
             const key = getModuleDomKey(moduleName);
-            const inputEl = document.getElementById(`camInput_${key}`);
+            const camInputEl = document.getElementById(`camInput_${key}`);
+            const fileInputEl = document.getElementById(`fileInput_${key}`);
             const wrapEl = document.getElementById(`photoPreviewWrap_${key}`);
             const imgEl = document.getElementById(`photoPreviewImg_${key}`);
-            if (inputEl) inputEl.value = "";
+            if (camInputEl) camInputEl.value = "";
+            if (fileInputEl) fileInputEl.value = "";
             if (imgEl) imgEl.src = "";
             if (wrapEl) wrapEl.classList.add('hidden');
         }
@@ -3924,18 +4002,32 @@
             const m = document.getElementById('galFilterMonth');
             const t = document.getElementById('galFilterTopic');
             const s = document.getElementById('galFilterStore');
+            const o = document.getElementById('galSortOrder');
             const q = document.getElementById('galSearchInput');
             if (m) m.value = "ALL";
             if (t) t.value = "ALL";
             if (s) s.value = "ALL";
+            if (o) o.value = "NEWEST";
             if (q) q.value = "";
             renderPhotoGallery();
+        }
+
+        function parseGallerySortTime(item) {
+            if (item.timestamp && item.timestamp !== "-") {
+                const ts = Date.parse(item.timestamp);
+                if (!isNaN(ts)) return ts;
+            }
+            if (item.fullDate && /^\d{4}-\d{2}-\d{2}$/.test(item.fullDate)) {
+                const [y, m, d] = item.fullDate.split("-").map(Number);
+                return new Date(y, m - 1, d).getTime();
+            }
+            return 0;
         }
 
         function buildGalleryItems() {
             const items = [];
 
-            Object.keys(modulePhotos).forEach(modName => {
+            Object.keys(modulePhotos).forEach((modName, idx) => {
                 const p = modulePhotos[modName];
                 if (p && p.base64) {
                     const today = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
@@ -3946,6 +4038,7 @@
                         topic: modName,
                         dateStr: today.slice(0, 7),
                         fullDate: today,
+                        timestamp: new Date(Date.now() + idx).toISOString(),
                         score: (document.getElementById('scoreSelect') && document.getElementById('scoreSelect').value) || "-",
                         note: (document.getElementById('coachingNoteInput') && document.getElementById('coachingNoteInput').value.trim()) || "Foto lokal belum di-submit",
                         src: p.base64,
@@ -3955,7 +4048,7 @@
                 }
             });
 
-            submitHistoryData.forEach(h => {
+            submitHistoryData.forEach((h, rowIdx) => {
                 if (h.photoUrl && h.photoUrl !== "-" && !h.photoUrl.toLowerCase().startsWith("gagal")) {
                     items.push({
                         name: h.name || "-",
@@ -3964,6 +4057,8 @@
                         topic: h.topic || "-",
                         dateStr: h.dateStr || "",
                         fullDate: h.fullDate || "-",
+                        timestamp: h.timestamp || "-",
+                        _sheetRowIdx: rowIdx,
                         score: h.score || "-",
                         note: h.coachingNote || "-",
                         src: getPhotoDisplaySrc(h.photoUrl),
@@ -3976,6 +4071,25 @@
             return items;
         }
 
+        function sortGalleryItems(items, sortOrder = "NEWEST") {
+            const isOldest = sortOrder === "OLDEST";
+            return [...items].sort((a, b) => {
+                if (a.isLocalDraft !== b.isLocalDraft) {
+                    if (!isOldest) return a.isLocalDraft ? -1 : 1;
+                    return a.isLocalDraft ? 1 : -1;
+                }
+
+                const dateCmp = String(a.fullDate || "").localeCompare(String(b.fullDate || ""));
+                if (dateCmp !== 0) return isOldest ? dateCmp : -dateCmp;
+
+                const timeDiff = parseGallerySortTime(a) - parseGallerySortTime(b);
+                if (timeDiff !== 0) return isOldest ? timeDiff : -timeDiff;
+
+                const rowDiff = (a._sheetRowIdx ?? 0) - (b._sheetRowIdx ?? 0);
+                return isOldest ? rowDiff : -rowDiff;
+            });
+        }
+
         function renderPhotoGallery() {
             const grid = document.getElementById('galleryCardsGrid');
             const badge = document.getElementById('galleryCountBadge');
@@ -3984,18 +4098,22 @@
             const selMonth = (document.getElementById('galFilterMonth') && document.getElementById('galFilterMonth').value) || "ALL";
             const selTopic = (document.getElementById('galFilterTopic') && document.getElementById('galFilterTopic').value) || "ALL";
             const selStore = (document.getElementById('galFilterStore') && document.getElementById('galFilterStore').value) || "ALL";
+            const sortOrder = (document.getElementById('galSortOrder') && document.getElementById('galSortOrder').value) || "NEWEST";
             const query = ((document.getElementById('galSearchInput') && document.getElementById('galSearchInput').value) || "").trim().toLowerCase();
 
-            const filtered = buildGalleryItems().filter(item => {
-                const mOk = selMonth === "ALL" || item.dateStr === selMonth || item.isLocalDraft;
-                const tOk = selTopic === "ALL" || item.topic.toLowerCase() === selTopic.toLowerCase();
-                const sOk = selStore === "ALL" || item.store.toLowerCase() === selStore.toLowerCase() || item.isLocalDraft;
-                const qOk = !query ||
-                    item.name.toLowerCase().includes(query) ||
-                    item.assessor.toLowerCase().includes(query) ||
-                    item.store.toLowerCase().includes(query);
-                return mOk && tOk && sOk && qOk;
-            });
+            const filtered = sortGalleryItems(
+                buildGalleryItems().filter(item => {
+                    const mOk = selMonth === "ALL" || item.dateStr === selMonth || item.isLocalDraft;
+                    const tOk = selTopic === "ALL" || item.topic.toLowerCase() === selTopic.toLowerCase();
+                    const sOk = selStore === "ALL" || item.store.toLowerCase() === selStore.toLowerCase() || item.isLocalDraft;
+                    const qOk = !query ||
+                        item.name.toLowerCase().includes(query) ||
+                        item.assessor.toLowerCase().includes(query) ||
+                        item.store.toLowerCase().includes(query);
+                    return mOk && tOk && sOk && qOk;
+                }),
+                sortOrder
+            );
 
             if (badge) badge.innerText = `${filtered.length} Foto`;
 
