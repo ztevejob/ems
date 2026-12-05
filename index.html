@@ -92,11 +92,12 @@
                     </button>
                 </nav>
 
-                <!-- TOMBOL REFRESH DESKTOP -->
-                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="inline-flex min-h-[38px] items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF7] hover:bg-teal-50 text-stone-700 border border-teal-200 shadow-2xs transition-all cursor-pointer group">
-                    <i id="headerRefreshIcon" class="fa-solid fa-arrows-rotate text-teal-600 group-hover:rotate-180 transition-transform duration-500"></i>
-                    <span id="headerRefreshLabel">Refresh</span>
-                    <span id="headerGaugePct" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-800">0%</span>
+                <!-- TOMBOL SYNC DESKTOP (TERINTEGRASI PROGRESS BAR) -->
+                <button type="button" onclick="fetchDataFromSheet()" id="headerRefreshBtn" title="Sinkronkan ulang data terbaru dari database" class="relative overflow-hidden inline-flex min-h-[38px] items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF7] hover:bg-teal-50 text-stone-700 border border-teal-200 shadow-2xs transition-all cursor-pointer group">
+                    <span id="headerBtnGaugeFill" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-purple-200/75 to-teal-200/85 transition-all duration-300 pointer-events-none"></span>
+                    <i id="headerRefreshIcon" class="relative z-10 fa-solid fa-arrows-rotate text-teal-600 group-hover:rotate-180 transition-transform duration-500"></i>
+                    <span id="headerRefreshLabel" class="relative z-10">Sync</span>
+                    <span id="headerGaugePct" class="relative z-10 hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-600 text-white">0%</span>
                 </button>
 
                 <!-- STATUS KONEKSI -->
@@ -109,9 +110,10 @@
             <!-- AKSI CEPAT HEADER KHUSUS MOBILE (md:hidden) -->
             <div class="flex md:hidden items-center space-x-2">
                 <span id="mobileConnDot" title="Status Koneksi" class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
-                <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="min-h-[42px] inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 border border-teal-200 transition cursor-pointer shadow-2xs">
-                    <i id="mobileRefreshIcon" class="fa-solid fa-arrows-rotate mr-1.5 text-xs text-teal-600"></i>
-                    <span id="mobileRefreshText">Sync</span>
+                <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="relative overflow-hidden min-h-[42px] inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 border border-teal-200 transition cursor-pointer shadow-2xs">
+                    <span id="mobileBtnGaugeFill" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-purple-200/80 to-teal-200/90 transition-all duration-300 pointer-events-none"></span>
+                    <i id="mobileRefreshIcon" class="relative z-10 fa-solid fa-arrows-rotate mr-1.5 text-xs text-teal-600"></i>
+                    <span id="mobileRefreshText" class="relative z-10">Sync</span>
                 </button>
             </div>
         </div>
@@ -143,26 +145,7 @@
         </div>
     </nav>
 
-    <!-- FLOATING GAUGE STATUS TOAST SAAT FETCH DATA BERJALAN -->
-    <div id="fetchStatusBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-3 animate-fade-in">
-        <div class="bg-[#FFFDF7]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl px-4 py-2.5 shadow-md shadow-purple-200/35 flex items-center justify-between gap-4">
-            <div class="flex items-center space-x-2.5 text-xs">
-                <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                    <i id="bannerStatusIcon" class="fa-solid fa-cloud-arrow-down fa-bounce text-[11px]"></i>
-                </span>
-                <div>
-                    <span id="bannerStatusTitle" class="font-bold text-stone-800 block leading-tight">Mengambil data terbaru...</span>
-                    <span id="bannerStatusSub" class="text-[10px] text-stone-500">Menghubungkan ke server Google Sheets</span>
-                </div>
-            </div>
-            <div class="flex items-center space-x-3 w-28 sm:w-52 shrink-0">
-                <div class="w-full bg-purple-100 rounded-full h-2 overflow-hidden border border-purple-200/70">
-                    <div id="bannerGaugeFill" class="bg-gradient-to-r from-[#9333EA] to-[#14B8A6] h-full w-0 transition-all duration-300 rounded-full"></div>
-                </div>
-                <span id="bannerGaugeText" class="text-[11px] font-extrabold text-teal-700 w-9 text-right">0%</span>
-            </div>
-        </div>
-    </div>
+
 
     <!-- ========================================== -->
     <!-- VIEW 1: FORMULIR EVALUASI (DEFAULT)        -->
@@ -376,6 +359,13 @@
                     </div>
                 </div>
 
+                <div id="moduleLockBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-amber-600"></i>
+                        <span id="moduleLockBannerText">Peserta ini sudah memiliki catatan evaluasi pada tanggal yang sama.</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-extrabold text-[10px] shrink-0">Terkunci</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="moduleCardsContainer">
                     <!-- MODULE 1: DEMO MAC -->
                     <div data-module-card="Demo Mac" onclick="selectEmsModule('Demo Mac')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
@@ -511,7 +501,7 @@
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
                         <i class="fa-solid fa-calendar-days text-teal-600 mr-1.5"></i> Tanggal Kegiatan <span class="text-rose-500 ml-1">*</span>
                     </label>
-                    <input type="date" id="dateInput" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-purple-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
+                    <input type="date" id="dateInput" onchange="updateStaffHistory()" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-purple-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
                 </div>
 
                 <div>
@@ -1275,6 +1265,79 @@
         </div>
     </div>
 
+    <!-- ======================================================== -->
+    <!-- MODAL WARNING DUPLIKASI HARIAN & KONFIRMASI TRAINER HO    -->
+    <!-- ======================================================== -->
+    <div id="hoDuplicateConfirmModal" class="hidden fixed inset-0 z-[120] bg-stone-950/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeHoDuplicateConfirmModal()">
+        <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
+            <div class="px-5 py-4 bg-gradient-to-r from-amber-600 via-rose-600 to-purple-800 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-100 block">Peringatan Riwayat Hari Sama</span>
+                        <h3 class="text-sm sm:text-base font-extrabold leading-tight">Perlu Konfirmasi Trainer HO</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHoDuplicateConfirmModal()" aria-label="Tutup modal peringatan" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs">
+                <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1">
+                    <div class="font-extrabold text-xs flex items-center gap-1.5 text-rose-800">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Submit Ulang Diblokir Otomatis</span>
+                    </div>
+                    <p class="text-[11px] leading-relaxed text-rose-900">
+                        Peserta dengan email <strong id="hoDupEmailLabel" class="underline">-</strong> sudah memiliki catatan riwayat EMS pada tanggal <strong id="hoDupDateLabel">-</strong>. Pengiriman ulang otomatis ditahan sampai mendapat persetujuan &amp; konfirmasi <strong>Trainer HO</strong>.
+                    </p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <span class="text-[11px] font-bold text-stone-700 block">Riwayat Sesi pada Tanggal &amp; Email yang Sama:</span>
+                    <div id="hoDupHistoryList" class="max-h-36 overflow-y-auto rounded-xl border border-purple-200 bg-[#FAF5FF] divide-y divide-purple-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FFFDF7] border border-purple-200/80 rounded-2xl p-3.5">
+                    <div>
+                        <label class="block text-[10px] font-bold text-stone-700 mb-1">
+                            Nama Trainer HO yang Mengonfirmasi <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="hoTrainerConfirmName" placeholder="Contoh: Novi Riyanto / Pak Arry" class="turquoise-cream-input min-h-[42px] w-full border border-teal-300 rounded-xl px-3 py-2 text-xs font-semibold text-stone-900 focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-stone-700 mb-1">
+                            Alasan / Catatan Persetujuan HO <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="hoTrainerConfirmReason" placeholder="Contoh: Sesi kedua / remedial / arahan HO" class="turquoise-cream-input min-h-[42px] w-full border border-teal-300 rounded-xl px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+
+                <label for="hoTrainerAckCheckbox" class="min-h-[48px] flex items-start gap-3 p-3 rounded-xl bg-amber-50/90 border border-amber-300 cursor-pointer select-none">
+                    <input type="checkbox" id="hoTrainerAckCheckbox" class="w-5 h-5 mt-0.5 shrink-0 rounded accent-teal-600 cursor-pointer">
+                    <span class="text-[11px] font-bold text-stone-800 leading-snug">
+                        Saya menyatakan sudah mendapat konfirmasi langsung dari <strong>Trainer HO</strong> untuk melakukan submit ulang pada tanggal dan email yang sama ini.
+                    </span>
+                </label>
+            </div>
+
+            <div class="p-4 bg-[#FAF5FF] border-t border-purple-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
+                <button type="button" onclick="closeHoDuplicateConfirmModal()" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFFDF7] hover:bg-stone-100 border border-stone-300 text-stone-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-ban"></i>
+                    <span>Batalkan Submit</span>
+                </button>
+                <button type="button" onclick="proceedConfirmedHoDuplicateSubmit()" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7E22CE] to-[#0D9488] hover:from-[#6B21A8] hover:to-[#0F766E] active:scale-95 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Konfirmasi HO &amp; Kirim</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL LIGHTBOX FOTO GALERI -->
     <div id="photoLightboxModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="closePhotoLightbox()">
         <div class="bg-[#FFFDF8] rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-200" onclick="event.stopPropagation()">
@@ -1461,6 +1524,7 @@
         let selectedStaffProfile = null;
         let selectedEmsModule = "";
         let modulePhotos = {};
+        let lockedModulesForStaff = new Set();
 
         let matrixMode = "store";
         let currentFilteredHistory = [];
@@ -1605,11 +1669,27 @@
             return moduleName.replace(/\s+/g, '_');
         }
 
-        function selectEmsModule(moduleName) {
-            selectedEmsModule = moduleName;
+        const MODULE_SUB_DEFAULTS = {
+            "Demo Mac": "Opsi A — Demo Produk",
+            "Demo Apple Watch": "Opsi A — Demo Produk",
+            "Demo Aksesoris": "Opsi A — Demo Produk",
+            "Question Exercise": "Opsi B — Probing"
+        };
+
+        function isModuleLockedForCurrentStaff(moduleName) {
+            if (!selectedStaffProfile) return false;
+            return lockedModulesForStaff.has(String(moduleName || "").toLowerCase());
+        }
+
+        function refreshModuleCardsState() {
             const cards = document.querySelectorAll('.module-card');
             const badge = document.getElementById('selectedModuleIndicator');
             const resetBtn = document.getElementById('resetModuleChoiceBtn');
+            const hasAnyLock = selectedStaffProfile && lockedModulesForStaff.size > 0;
+
+            if (selectedEmsModule && isModuleLockedForCurrentStaff(selectedEmsModule)) {
+                selectedEmsModule = "";
+            }
 
             cards.forEach(card => {
                 const cardMod = card.getAttribute('data-module-card');
@@ -1617,59 +1697,96 @@
                 const iconBox = card.querySelector('.module-icon');
                 const titleEl = card.querySelector('.module-title');
                 const subEl = card.querySelector('.module-sub');
+                const camBtn = card.querySelector('.cam-btn');
+                const isRecorded = selectedStaffProfile && lockedModulesForStaff.has(cardMod.toLowerCase());
 
-                if (cardMod === moduleName) {
-                    if (radio) radio.checked = true;
-                    card.className = "module-card group cursor-pointer rounded-2xl border-2 border-teal-600 bg-gradient-to-br from-[#7E22CE] via-[#9333EA] to-[#0D9488] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-lg shadow-purple-300/40 scale-[1.01] opacity-100";
-                    if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-[#FFFDF7] text-purple-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs";
-                    if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-white leading-tight";
-                    if (subEl) subEl.className = "module-sub text-[10px] text-teal-100";
+                if (isRecorded) {
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = true;
+                    }
+                    card.className = "module-card group cursor-not-allowed rounded-2xl border border-stone-300 bg-stone-100/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-45 select-none";
+                    if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-stone-200 text-stone-500 flex items-center justify-center text-xs font-bold shrink-0";
+                    if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-500 leading-tight";
+                    if (subEl) {
+                        subEl.className = "module-sub text-[10px] font-bold text-amber-800";
+                        subEl.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Terkunci (modul sama di hari ini)';
+                    }
+                    if (camBtn) {
+                        camBtn.disabled = true;
+                        camBtn.className = "cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-stone-200/70 text-stone-400 border border-stone-300 text-[11px] font-bold flex items-center justify-center space-x-1.5 cursor-not-allowed";
+                    }
                 } else {
-                    if (radio) radio.checked = false;
-                    card.className = "module-card group cursor-pointer rounded-2xl border border-amber-200/80 bg-[#FFFDF7]/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-55 hover:opacity-85";
-                    if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-amber-100 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0";
-                    if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-600 leading-tight";
-                    if (subEl) subEl.className = "module-sub text-[10px] text-stone-400";
+                    if (radio) radio.disabled = false;
+                    if (camBtn) {
+                        camBtn.disabled = false;
+                        camBtn.className = "cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs";
+                    }
+                    if (subEl) {
+                        subEl.innerText = MODULE_SUB_DEFAULTS[cardMod] || "";
+                    }
+
+                    if (selectedEmsModule && cardMod === selectedEmsModule) {
+                        if (radio) radio.checked = true;
+                        card.className = "module-card group cursor-pointer rounded-2xl border-2 border-teal-600 bg-gradient-to-br from-[#7E22CE] via-[#9333EA] to-[#0D9488] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-lg shadow-purple-300/40 scale-[1.01] opacity-100";
+                        if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-[#FFFDF7] text-purple-800 flex items-center justify-center text-xs font-bold shrink-0 shadow-2xs";
+                        if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-white leading-tight";
+                        if (subEl) subEl.className = "module-sub text-[10px] text-teal-100";
+                    } else if (selectedEmsModule) {
+                        if (radio) radio.checked = false;
+                        card.className = "module-card group cursor-pointer rounded-2xl border border-amber-200/80 bg-[#FFFDF7]/80 p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 opacity-55 hover:opacity-85";
+                        if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-amber-100 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0";
+                        if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-600 leading-tight";
+                        if (subEl) subEl.className = "module-sub text-[10px] text-stone-400";
+                    } else {
+                        if (radio) radio.checked = false;
+                        card.className = "module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500 opacity-100";
+                        if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
+                        if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-stone-800 leading-tight";
+                        if (subEl) subEl.className = "module-sub text-[10px] text-stone-500";
+                    }
                 }
             });
 
             if (badge) {
-                badge.innerText = `Terpilih: ${moduleName}`;
-                badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200";
+                if (selectedEmsModule) {
+                    badge.innerText = `Terpilih: ${selectedEmsModule}`;
+                    badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200";
+                } else {
+                    badge.innerText = "Belum ada module dipilih";
+                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200";
+                }
             }
-            if (resetBtn) resetBtn.classList.remove('hidden');
+            if (resetBtn) {
+                if (selectedEmsModule) resetBtn.classList.remove('hidden');
+                else resetBtn.classList.add('hidden');
+            }
+        }
+
+        function selectEmsModule(moduleName) {
+            if (isModuleLockedForCurrentStaff(moduleName)) {
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama sehingga modul ini dikunci.`);
+                refreshModuleCardsState();
+                return false;
+            }
+            selectedEmsModule = moduleName;
+            refreshModuleCardsState();
+            return true;
         }
 
         function resetModuleSelection() {
             selectedEmsModule = "";
-            const cards = document.querySelectorAll('.module-card');
-            const badge = document.getElementById('selectedModuleIndicator');
-            const resetBtn = document.getElementById('resetModuleChoiceBtn');
-
-            cards.forEach(card => {
-                const radio = card.querySelector('input[type="radio"]');
-                const iconBox = card.querySelector('.module-icon');
-                const titleEl = card.querySelector('.module-title');
-                const subEl = card.querySelector('.module-sub');
-
-                if (radio) radio.checked = false;
-                card.className = "module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500 opacity-100";
-                if (iconBox) iconBox.className = "module-icon w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0 transition-colors";
-                if (titleEl) titleEl.className = "module-title text-xs font-extrabold text-stone-800 leading-tight";
-                if (subEl) subEl.className = "module-sub text-[10px] text-stone-500";
-            });
-
-            if (badge) {
-                badge.innerText = "Belum ada module dipilih";
-                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200";
-            }
-            if (resetBtn) resetBtn.classList.add('hidden');
+            refreshModuleCardsState();
         }
 
         let pendingPhotoSourceModule = "";
 
         function openPhotoSourceSheet(moduleName) {
-            selectEmsModule(moduleName);
+            if (isModuleLockedForCurrentStaff(moduleName)) {
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama. Upload foto dikunci.`);
+                return;
+            }
+            if (!selectEmsModule(moduleName)) return;
             pendingPhotoSourceModule = moduleName;
             const titleEl = document.getElementById('photoSourceSheetTitle');
             const sheetEl = document.getElementById('photoSourceActionSheet');
@@ -1697,7 +1814,15 @@
         }
 
         function handleModulePhotoUpload(moduleName, inputEl) {
-            selectEmsModule(moduleName);
+            if (isModuleLockedForCurrentStaff(moduleName)) {
+                if (inputEl) inputEl.value = "";
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama. Upload foto dibatalkan.`);
+                return;
+            }
+            if (!selectEmsModule(moduleName)) {
+                if (inputEl) inputEl.value = "";
+                return;
+            }
             const file = inputEl.files && inputEl.files[0];
             if (!file) return;
 
@@ -1804,22 +1929,24 @@
             isFetching = true;
             gaugePercent = 5;
 
-            const banner = document.getElementById('fetchStatusBanner');
-            const bannerFill = document.getElementById('bannerGaugeFill');
-            const bannerText = document.getElementById('bannerGaugeText');
-            const bannerTitle = document.getElementById('bannerStatusTitle');
-            const bannerSub = document.getElementById('bannerStatusSub');
-            const bannerIcon = document.getElementById('bannerStatusIcon');
-
+            const hBtn = document.getElementById('headerRefreshBtn');
+            const hFill = document.getElementById('headerBtnGaugeFill');
             const hIcon = document.getElementById('headerRefreshIcon');
             const hLabel = document.getElementById('headerRefreshLabel');
             const hPct = document.getElementById('headerGaugePct');
+            const mFill = document.getElementById('mobileBtnGaugeFill');
             const mIcon = document.getElementById('mobileRefreshIcon');
             const mText = document.getElementById('mobileRefreshText');
 
+            if (hBtn) hBtn.title = `${titleText} — ${subText}`;
+            if (hFill) hFill.style.width = "5%";
             if (hIcon) hIcon.classList.add('fa-spin');
             if (hLabel) hLabel.innerText = "Syncing";
-            if (hPct) { hPct.classList.remove('hidden'); hPct.innerText = "5%"; }
+            if (hPct) {
+                hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-600 text-white";
+                hPct.innerText = "5%";
+            }
+            if (mFill) mFill.style.width = "5%";
             if (mIcon) mIcon.classList.add('fa-spin');
             if (mText) mText.innerText = "5%";
 
@@ -1834,29 +1961,19 @@
             }
             if (mobConnDot) mobConnDot.className = "w-2.5 h-2.5 rounded-full bg-purple-500 animate-ping";
 
-            banner.classList.remove('hidden');
-            bannerTitle.innerText = titleText;
-            bannerSub.innerText = subText;
-            bannerIcon.className = "fa-solid fa-cloud-arrow-down fa-bounce text-[11px]";
-            bannerFill.style.width = "5%";
-            bannerText.innerText = "5%";
-
             clearInterval(gaugeTimer);
             gaugeTimer = setInterval(() => {
                 if (gaugePercent < 35) {
                     gaugePercent += 3;
-                    bannerSub.innerText = "Membaca data Master Karyawan...";
                 } else if (gaugePercent < 70) {
                     gaugePercent += 2;
-                    bannerSub.innerText = "Memproses riwayat evaluasi ECOSYSTEM MASTERY SESSIONS...";
                 } else if (gaugePercent < 92) {
                     gaugePercent += 1;
-                    bannerSub.innerText = "Menyusun analitik Executive Control Tower...";
                 }
                 if (gaugePercent > 92) gaugePercent = 92;
 
-                bannerFill.style.width = gaugePercent + "%";
-                bannerText.innerText = gaugePercent + "%";
+                if (hFill) hFill.style.width = gaugePercent + "%";
+                if (mFill) mFill.style.width = gaugePercent + "%";
                 if (hPct) hPct.innerText = gaugePercent + "%";
                 if (mText) mText.innerText = gaugePercent + "%";
             }, 220);
@@ -1867,16 +1984,12 @@
             isFetching = false;
             gaugePercent = 100;
 
-            const banner = document.getElementById('fetchStatusBanner');
-            const bannerFill = document.getElementById('bannerGaugeFill');
-            const bannerText = document.getElementById('bannerGaugeText');
-            const bannerTitle = document.getElementById('bannerStatusTitle');
-            const bannerSub = document.getElementById('bannerStatusSub');
-            const bannerIcon = document.getElementById('bannerStatusIcon');
-
+            const hBtn = document.getElementById('headerRefreshBtn');
+            const hFill = document.getElementById('headerBtnGaugeFill');
             const hIcon = document.getElementById('headerRefreshIcon');
             const hLabel = document.getElementById('headerRefreshLabel');
             const hPct = document.getElementById('headerGaugePct');
+            const mFill = document.getElementById('mobileBtnGaugeFill');
             const mIcon = document.getElementById('mobileRefreshIcon');
             const mText = document.getElementById('mobileRefreshText');
 
@@ -1885,16 +1998,17 @@
             const connBadge = document.getElementById('connectionBadge');
             const mobConnDot = document.getElementById('mobileConnDot');
 
-            bannerFill.style.width = "100%";
-            bannerText.innerText = "100%";
-            if (hPct) hPct.innerText = "100%";
+            if (hFill) hFill.style.width = "100%";
+            if (mFill) mFill.style.width = "100%";
 
             if (isSuccess) {
-                bannerTitle.innerText = customMessage || "Sinkronisasi data selesai (100%)";
-                bannerSub.innerText = `Terakhir diperbarui pukul ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
-                bannerIcon.className = "fa-solid fa-circle-check text-teal-700 text-xs";
-                bannerFill.className = "bg-teal-600 h-full w-full transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-teal-700 w-9 text-right";
+                const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                if (hBtn) hBtn.title = `${customMessage || "Sinkronisasi selesai"} (${timeStr})`;
+                if (hPct) {
+                    hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-600 text-white";
+                    hPct.innerText = "100%";
+                }
+                if (mText) mText.innerText = "100%";
 
                 if (connDot && connText && connBadge) {
                     connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200";
@@ -1903,11 +2017,12 @@
                 }
                 if (mobConnDot) mobConnDot.className = "w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse";
             } else {
-                bannerTitle.innerText = "Gagal menyinkronkan data";
-                bannerSub.innerText = "Periksa koneksi internet Anda lalu klik Sync";
-                bannerIcon.className = "fa-solid fa-triangle-exclamation text-purple-700 text-xs";
-                bannerFill.className = "bg-purple-600 h-full w-full transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-purple-700 w-9 text-right";
+                if (hBtn) hBtn.title = "Gagal menyinkronkan data. Klik untuk mencoba lagi.";
+                if (hPct) {
+                    hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-600 text-white";
+                    hPct.innerText = "Gagal";
+                }
+                if (mText) mText.innerText = "Gagal";
 
                 if (connDot && connText && connBadge) {
                     connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200";
@@ -1919,17 +2034,13 @@
 
             setTimeout(() => {
                 if (hIcon) hIcon.classList.remove('fa-spin');
-                if (hLabel) hLabel.innerText = "Refresh";
+                if (hLabel) hLabel.innerText = "Sync";
                 if (hPct) hPct.classList.add('hidden');
+                if (hFill) hFill.style.width = "0%";
                 if (mIcon) mIcon.classList.remove('fa-spin');
                 if (mText) mText.innerText = "Sync";
-            }, 600);
-
-            setTimeout(() => {
-                banner.classList.add('hidden');
-                bannerFill.className = "bg-gradient-to-r from-[#9333EA] to-[#14B8A6] h-full w-0 transition-all duration-300 rounded-full";
-                bannerText.className = "text-[11px] font-extrabold text-teal-700 w-9 text-right";
-            }, 2200);
+                if (mFill) mFill.style.width = "0%";
+            }, 900);
         }
 
         document.addEventListener('click', function(e) {
@@ -3670,6 +3781,10 @@
             } else {
                 card.classList.add('hidden');
                 selectedStaffProfile = null;
+                lockedModulesForStaff.clear();
+                const lockBanner = document.getElementById('moduleLockBanner');
+                if (lockBanner) lockBanner.classList.add('hidden');
+                refreshModuleCardsState();
                 const autoBadge = document.getElementById('assessorAutoBadge');
                 if (autoBadge) autoBadge.classList.add('hidden');
             }
@@ -3679,12 +3794,42 @@
             if (!selectedStaffProfile) return;
             const histContainer = document.getElementById('historyTopics');
             const selectedMonth = document.getElementById('filterBulan').value;
+            const dateInputEl = document.getElementById('dateInput');
+            const targetDate = (dateInputEl && dateInputEl.value) ? dateInputEl.value : getLocalDateISO();
+            const lockBanner = document.getElementById('moduleLockBanner');
+            const lockBannerText = document.getElementById('moduleLockBannerText');
 
             const staffHistory = submitHistoryData.filter(h => {
                 const matchName = h.name.toLowerCase() === selectedStaffProfile.name.toLowerCase();
                 if (selectedMonth === "ALL") return matchName;
                 return matchName && h.dateStr === selectedMonth;
             });
+
+            const sameDayNameHistory = submitHistoryData.filter(h => {
+                const matchName = h.name && h.name.trim().toLowerCase() === String(selectedStaffProfile.name || "").trim().toLowerCase();
+                return matchName && h.fullDate === targetDate;
+            });
+
+            lockedModulesForStaff.clear();
+
+            if (sameDayNameHistory.length > 0) {
+                const sameDayTopics = new Set();
+                sameDayNameHistory.forEach(h => {
+                    if (h.topic && h.topic !== "-") {
+                        lockedModulesForStaff.add(h.topic.toLowerCase());
+                        sameDayTopics.add(h.topic);
+                    }
+                });
+                if (lockedModulesForStaff.size > 0 && lockBanner && lockBannerText) {
+                    const sameDayList = [...sameDayTopics].join(", ");
+                    lockBannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki modul (<strong>${escapeHtml(sameDayList)}</strong>) pada tanggal <strong>${escapeHtml(targetDate)}</strong> — modul tersebut dikunci untuk nama ini di hari yang sama.`;
+                    lockBanner.classList.remove('hidden');
+                } else if (lockBanner) {
+                    lockBanner.classList.add('hidden');
+                }
+            } else if (lockBanner) {
+                lockBanner.classList.add('hidden');
+            }
 
             if (staffHistory.length > 0) {
                 const uniqueTopicsMap = {};
@@ -3716,8 +3861,10 @@
                 }
                 histContainer.innerHTML = `<div class="flex flex-wrap gap-2 w-full pt-1">${htmlBadges}</div>`;
             } else {
+                if (lockBanner) lockBanner.classList.add('hidden');
                 histContainer.innerHTML = `<span class="italic text-stone-400">Belum ada riwayat evaluasi pada periode ini.</span>`;
             }
+            refreshModuleCardsState();
         }
 
         function toggleSubmitButtonState() {
@@ -3784,6 +3931,9 @@
             if (clearBtn) clearBtn.classList.add('hidden');
             if (profileCard) profileCard.classList.add('hidden');
             selectedStaffProfile = null;
+            lockedModulesForStaff.clear();
+            const lockBanner = document.getElementById('moduleLockBanner');
+            if (lockBanner) lockBanner.classList.add('hidden');
 
             Object.keys(modulePhotos).forEach(mod => removeModulePhoto(mod));
             resetModuleSelection();
@@ -3821,16 +3971,183 @@
             resetFormForNextParticipant();
         }
 
+        let pendingHoDuplicatePayload = null;
+        let pendingHoDuplicateSnapshot = null;
+
+        function findSameDaySameEmailHistory(email, submitDate) {
+            const normEmail = String(email || "").trim().toLowerCase();
+            const normDate = String(submitDate || "").trim();
+            if (!normEmail || !normDate) return [];
+            return submitHistoryData.filter(item => {
+                const itemEmail = String(item.salesCoach || "").trim().toLowerCase();
+                const itemDate = String(item.fullDate || "").trim();
+                return itemEmail === normEmail && itemDate === normDate;
+            });
+        }
+
+        function openHoDuplicateConfirmModal(email, submitDate, matches, payload, modalSnapshot) {
+            pendingHoDuplicatePayload = payload;
+            pendingHoDuplicateSnapshot = modalSnapshot;
+
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            const emailEl = document.getElementById('hoDupEmailLabel');
+            const dateEl = document.getElementById('hoDupDateLabel');
+            const listEl = document.getElementById('hoDupHistoryList');
+            const nameInp = document.getElementById('hoTrainerConfirmName');
+            const reasonInp = document.getElementById('hoTrainerConfirmReason');
+            const ackCb = document.getElementById('hoTrainerAckCheckbox');
+
+            if (emailEl) emailEl.innerText = email;
+            if (dateEl) dateEl.innerText = submitDate;
+            if (nameInp) nameInp.value = "";
+            if (reasonInp) reasonInp.value = "";
+            if (ackCb) ackCb.checked = false;
+
+            if (listEl) {
+                listEl.innerHTML = matches.map(m => `
+                    <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0">
+                            <span class="font-bold text-purple-950 block truncate">${escapeHtml(m.topic)} • Skor: ${escapeHtml(m.score)}</span>
+                            <span class="text-[10px] text-stone-500 block truncate">Store: ${escapeHtml(m.store)} • Assessor: ${escapeHtml(m.assessor)}</span>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">${escapeHtml(m.status)}</span>
+                    </div>
+                `).join('');
+            }
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeHoDuplicateConfirmModal() {
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            if (modal) modal.classList.add('hidden');
+            pendingHoDuplicatePayload = null;
+            pendingHoDuplicateSnapshot = null;
+        }
+
+        function proceedConfirmedHoDuplicateSubmit() {
+            if (!pendingHoDuplicatePayload || !pendingHoDuplicateSnapshot) return;
+
+            const hoNameEl = document.getElementById('hoTrainerConfirmName');
+            const hoReasonEl = document.getElementById('hoTrainerConfirmReason');
+            const hoAckEl = document.getElementById('hoTrainerAckCheckbox');
+
+            const hoName = hoNameEl ? hoNameEl.value.trim() : "";
+            const hoReason = hoReasonEl ? hoReasonEl.value.trim() : "";
+            const hoAck = hoAckEl ? hoAckEl.checked : false;
+
+            if (!hoName) {
+                alert("⚠️ Wajib mengisi Nama Trainer HO yang mengonfirmasi!");
+                if (hoNameEl) hoNameEl.focus();
+                return;
+            }
+            if (!hoReason) {
+                alert("⚠️ Wajib mengisi alasan/catatan persetujuan dari Trainer HO!");
+                if (hoReasonEl) hoReasonEl.focus();
+                return;
+            }
+            if (!hoAck) {
+                alert("⚠️ Wajib mencentang pernyataan konfirmasi Trainer HO sebelum mengirim!");
+                if (hoAckEl) hoAckEl.focus();
+                return;
+            }
+
+            const payloadToSend = {
+                ...pendingHoDuplicatePayload,
+                hoConfirmedBy: hoName,
+                hoConfirmationNote: hoReason,
+                anyComment: `${pendingHoDuplicatePayload.anyComment} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`
+            };
+            const snapshotToShow = {
+                ...pendingHoDuplicateSnapshot,
+                comment: payloadToSend.anyComment
+            };
+
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            if (modal) modal.classList.add('hidden');
+            pendingHoDuplicatePayload = null;
+            pendingHoDuplicateSnapshot = null;
+
+            executeAssessmentPost(payloadToSend, snapshotToShow);
+        }
+
+        function executeAssessmentPost(payload, modalSnapshot) {
+            if (isSubmitting) return;
+            isSubmitting = true;
+
+            const submitButton = document.getElementById('submitBtn');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.classList.add('pointer-events-none');
+                submitButton.dataset.originalText = submitButton.dataset.originalText || submitButton.innerHTML;
+                submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim...';
+            }
+            startFetchGauge("Mengirim hasil evaluasi EMS...", `Mengirim data ${modalSnapshot.name} (${modalSnapshot.topic} — Skor ${modalSnapshot.score}) ke database`);
+
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                setTimeout(() => {
+                    isSubmitting = false;
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.classList.remove('pointer-events-none');
+                        if (submitButton.dataset.originalText) {
+                            submitButton.innerHTML = submitButton.dataset.originalText;
+                        }
+                    }
+                    finishFetchGauge(true, "Evaluasi terkirim ke Google Sheets");
+                    openSubmitConfirmModal(modalSnapshot);
+                }, 600);
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                isSubmitting = false;
+                if (submitButton) {
+                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
+                    submitButton.classList.remove('pointer-events-none');
+                    if (submitButton.dataset.originalText) submitButton.innerHTML = submitButton.dataset.originalText;
+                }
+                finishFetchGauge(false);
+                alert("Gagal mengirim permintaan ke database. Periksa koneksi internet Anda.");
+            });
+        }
+
         function submitAssessment() {
             if (isSubmitting) return;
+            const submitButton = document.getElementById('submitBtn');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.classList.add('pointer-events-none');
+            }
+
+            const releaseEarlyLock = () => {
+                if (submitButton) {
+                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
+                    submitButton.classList.remove('pointer-events-none');
+                }
+            };
+
             if (!selectedStaffProfile) {
                 alert("⚠️ PERINGATAN: Nama Peserta tidak valid atau belum dipilih dari daftar Master!");
+                releaseEarlyLock();
                 document.getElementById('staffInput').focus();
+                return;
+            }
+
+            if (isModuleLockedForCurrentStaff(selectedEmsModule)) {
+                alert(`⚠️ PERINGATAN: Modul "${selectedEmsModule}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama dan terkunci.`);
+                releaseEarlyLock();
                 return;
             }
 
             if (!selectedEmsModule) {
                 alert("⚠️ PERINGATAN: Silakan pilih salah satu Module / Topic terlebih dahulu!");
+                releaseEarlyLock();
                 return;
             }
             const topic = selectedEmsModule;
@@ -3838,6 +4155,7 @@
             const assessorVal = document.getElementById('assessorInput').value.trim();
             if (!assessorVal) {
                 alert("⚠️ PERINGATAN: Nama Assessor / Trainer wajib diisi!");
+                releaseEarlyLock();
                 document.getElementById('assessorInput').focus();
                 return;
             }
@@ -3845,6 +4163,7 @@
             const submitDate = document.getElementById('dateInput').value;
             if (!submitDate) {
                 alert("⚠️ PERINGATAN: Silakan pilih Tanggal Kegiatan terlebih dahulu!");
+                releaseEarlyLock();
                 document.getElementById('dateInput').focus();
                 return;
             }
@@ -3852,6 +4171,7 @@
             const scoreRaw = document.getElementById('scoreSelect').value;
             if (!scoreRaw) {
                 alert("⚠️ PERINGATAN: Silakan pilih Score (10 - 100) terlebih dahulu!");
+                releaseEarlyLock();
                 document.getElementById('scoreSelect').focus();
                 return;
             }
@@ -3860,6 +4180,7 @@
             const attachedPhoto = modulePhotos[topic] || null;
             if (!attachedPhoto || !attachedPhoto.base64) {
                 alert(`⚠️ PERINGATAN: Foto dokumentasi untuk module ${topic} wajib diunggah sebelum submit!`);
+                releaseEarlyLock();
                 const photoInput = document.getElementById(`camInput_${getModuleDomKey(topic)}`);
                 if (photoInput) photoInput.focus();
                 return;
@@ -3869,6 +4190,7 @@
             const coachingNote = coachingNoteInput ? coachingNoteInput.value.trim() : "";
             if (!coachingNote) {
                 alert("⚠️ PERINGATAN: Any Comment wajib diisi sebelum submit!");
+                releaseEarlyLock();
                 if (coachingNoteInput) coachingNoteInput.focus();
                 return;
             }
@@ -3876,6 +4198,7 @@
             const participantEmail = String(selectedStaffProfile.email || "").trim();
             if (!participantEmail) {
                 alert("⚠️ PERINGATAN: Email SEED peserta tidak ditemukan di Master Karyawan. Periksa data Master Karyawan sebelum submit.");
+                releaseEarlyLock();
                 document.getElementById('staffInput').focus();
                 return;
             }
@@ -3883,13 +4206,18 @@
             const tncChecked = document.getElementById('tncCheckbox').checked;
             if (!tncChecked) {
                 alert("⚠️ PERINGATAN: Anda wajib mencentang persetujuan 'Saya memahami TnC ini' sebelum menyimpan data!");
+                releaseEarlyLock();
                 document.getElementById('tncCheckbox').focus();
                 return;
             }
 
             const monthStr = submitDate.slice(0, 7);
+            const submissionId = (typeof crypto !== "undefined" && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
             const payload = {
+                submissionId: submissionId,
                 timestamp: new Date().toISOString(),
                 store: selectedStaffProfile.store,
                 trainerName: assessorVal,
@@ -3917,44 +4245,14 @@
                 photoMeta: `JPEG ${attachedPhoto.width}×${attachedPhoto.height}px (${attachedPhoto.sizeKB} KB)`
             };
 
-            isSubmitting = true;
-            const submitButton = document.getElementById('submitBtn');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.dataset.originalText = submitButton.innerHTML;
-                submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim...';
+            const sameDaySameEmailMatches = findSameDaySameEmailHistory(participantEmail, submitDate);
+            if (sameDaySameEmailMatches.length > 0) {
+                releaseEarlyLock();
+                openHoDuplicateConfirmModal(participantEmail, submitDate, sameDaySameEmailMatches, payload, modalSnapshot);
+                return;
             }
-            startFetchGauge("Mengirim hasil evaluasi EMS...", `Mengirim data ${selectedStaffProfile.name} (${topic} — Skor ${scoreVal}) ke database`);
 
-            fetch(WEB_APP_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            })
-            .then(() => {
-                setTimeout(() => {
-                    isSubmitting = false;
-                    if (submitButton) {
-                        submitButton.disabled = false;
-                        if (submitButton.dataset.originalText) {
-                            submitButton.innerHTML = submitButton.dataset.originalText;
-                        }
-                    }
-                    finishFetchGauge(true, "Evaluasi terkirim ke Google Sheets");
-                    openSubmitConfirmModal(modalSnapshot);
-                }, 600);
-            })
-            .catch(error => {
-                console.error("Error:", error);
-                isSubmitting = false;
-                if (submitButton) {
-                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
-                    if (submitButton.dataset.originalText) submitButton.innerHTML = submitButton.dataset.originalText;
-                }
-                finishFetchGauge(false);
-                alert("Gagal mengirim permintaan ke database. Periksa koneksi internet Anda.");
-            });
+            executeAssessmentPost(payload, modalSnapshot);
         }
 
         function extractDriveFileId(url) {
