@@ -145,21 +145,14 @@
         </div>
     </nav>
 
-
-
-    <!-- ========================================== -->
-    <!-- VIEW 1: FORMULIR EVALUASI (DEFAULT)        -->
-    <!-- ========================================== -->
+    <!-- VIEW 1: FORMULIR EVALUASI (DEFAULT) -->
     <main id="viewForm" class="max-w-4xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
-
-        <!-- SETUP INPUT UTAMA (NAMA STAFF & FILTER BULAN) -->
         <section class="relative z-30 bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-4">
             <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
                 <i class="fa-solid fa-id-card-clip text-teal-600 mr-2"></i> Identitas Peserta (Participants Name) &amp; Riwayat EMS
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- PILIH / KETIK NAMA STAFF -->
                 <div class="relative" id="staffAutocompleteWrapper">
                     <label class="block text-[11px] font-semibold text-stone-700 mb-1.5 flex items-center justify-between">
                         <span>Participants Name (Nama Peserta) <span class="text-rose-500">*</span></span>
@@ -176,7 +169,6 @@
                     </div>
                 </div>
 
-                <!-- FILTER BULAN UNTUK RIWAYAT -->
                 <div>
                     <label class="block text-[11px] font-semibold text-stone-700 mb-1.5"><i class="fa-solid fa-filter text-teal-600 mr-1"></i> Periode Riwayat Evaluasi</label>
                     <select id="filterBulan" onchange="updateStaffHistory()" class="min-h-[46px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
@@ -188,7 +180,6 @@
                 </div>
             </div>
 
-            <!-- DETAIL PROFIL & RIWAYAT KEGIATAN -->
             <div id="profileCard" class="hidden mt-4 p-4 rounded-xl bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] border border-purple-200/80 text-xs space-y-3 animate-fade-in">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-purple-200/70 pb-2 gap-2">
                     <span class="font-bold text-purple-800 text-xs flex items-center"><i class="fa-solid fa-user-check text-teal-600 mr-1.5"></i> Data Karyawan Terverifikasi</span>
@@ -214,7 +205,6 @@
             </div>
         </section>
 
-        <!-- RANDOM CHALLENGE OF THE DAY WHEEL -->
         <section class="relative z-20 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF8] to-[#F0FDFA] border border-purple-200/90 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-200/70 pb-3 mb-4">
                 <div>
@@ -234,7 +224,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                <!-- RODA UNDIAN INTERAKTIF -->
                 <div class="md:col-span-5 flex flex-col items-center justify-center py-2">
                     <div class="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
                         <div class="wheel-pointer absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
@@ -277,7 +266,6 @@
                     </div>
                 </div>
 
-                <!-- HASIL UNDIAN & PANDUAN MISI + TIPS PENILAIAN -->
                 <div class="md:col-span-7 bg-[#FFFDF8] border border-purple-200/80 rounded-2xl p-4 space-y-3 shadow-2xs">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-2.5">
                         <div>
@@ -329,7 +317,6 @@
             </div>
         </section>
 
-        <!-- FORMULIR INPUT EVALUASI EMS -->
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-5">
             <div class="flex items-center justify-between border-b border-purple-100 pb-3">
                 <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
@@ -338,7 +325,6 @@
                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">EMS 2026</span>
             </div>
 
-            <!-- 4 PILIHAN MODULE (TOPIC) + KAMERA AUTO-RESIZE 720p -->
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
                     <div>
@@ -367,7 +353,6 @@
                     <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-extrabold text-[10px] shrink-0">Terkunci</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="moduleCardsContainer">
-                    <!-- MODULE 1: DEMO MAC -->
                     <div data-module-card="Demo Mac" onclick="selectEmsModule('Demo Mac')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Mac" class="sr-only">
                         <div class="flex items-center space-x-2.5">
@@ -396,7 +381,6 @@
                         </div>
                     </div>
 
-                    <!-- MODULE 2: DEMO APPLE WATCH -->
                     <div data-module-card="Demo Apple Watch" onclick="selectEmsModule('Demo Apple Watch')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Apple Watch" class="sr-only">
                         <div class="flex items-center space-x-2.5">
@@ -425,7 +409,6 @@
                         </div>
                     </div>
 
-                    <!-- MODULE 3: DEMO AKSESORIS -->
                     <div data-module-card="Demo Aksesoris" onclick="selectEmsModule('Demo Aksesoris')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Demo Aksesoris" class="sr-only">
                         <div class="flex items-center space-x-2.5">
@@ -454,7 +437,6 @@
                         </div>
                     </div>
 
-                    <!-- MODULE 4: QUESTION EXERCISE -->
                     <div data-module-card="Question Exercise" onclick="selectEmsModule('Question Exercise')" class="module-card group cursor-pointer rounded-2xl border-2 border-purple-200 bg-[#FAF5FF] p-3.5 transition-all duration-300 flex flex-col justify-between space-y-3 hover:border-teal-500">
                         <input type="radio" name="emsModule" value="Question Exercise" class="sr-only">
                         <div class="flex items-center space-x-2.5">
@@ -485,7 +467,6 @@
                 </div>
             </div>
 
-            <!-- GRID INPUT: TRAINER / ASSESSOR | TANGGAL KEGIATAN | SCORE (10-100) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="relative" id="assessorAutocompleteWrapper">
                     <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center justify-between">
@@ -525,7 +506,6 @@
                 </div>
             </div>
 
-            <!-- ANY COMMENT -->
             <div>
                 <label class="block text-xs font-semibold text-stone-700 mb-1.5 flex items-center">
                     <i class="fa-solid fa-comment-dots text-purple-700 mr-1.5"></i> Any Comment <span class="text-rose-500 ml-1">*</span>
@@ -533,7 +513,6 @@
                 <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="turquoise-cream-input min-h-[46px] w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
             </div>
 
-            <!-- TERMS & CONDITIONS (TnC) BOX -->
             <div class="rounded-2xl border border-purple-200/90 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-purple-800 uppercase tracking-wide flex items-center">
@@ -614,18 +593,14 @@
                 </label>
             </div>
 
-            <!-- TOMBOL SUBMIT -->
             <button type="button" id="submitBtn" onclick="submitAssessment()" disabled class="min-h-[48px] w-full bg-gradient-to-r from-[#8B5CF6] via-[#7E22CE] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-purple-300/40 flex items-center justify-center space-x-2 cursor-pointer text-xs sm:text-sm">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Simpan Hasil Evaluasi EMS ke Database</span>
             </button>
         </section>
-
     </main>
 
-    <!-- ========================================== -->
-    <!-- VIEW KEDISIPLINAN BULANAN (HORIZONTAL DATE)  -->
-    <!-- ========================================== -->
+    <!-- VIEW KEDISIPLINAN BULANAN (HORIZONTAL DATE) -->
     <main id="viewDiscipline" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-4 sm:space-y-6 animate-fade-in">
         <section class="bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3">
@@ -697,7 +672,6 @@
                 </div>
             </div>
 
-            <!-- RINGKASAN STATUS TOKO (JALAN VS BELUM JALAN) -->
             <div id="discStoreStatusBar" class="grid grid-cols-3 gap-2.5 pt-1">
                 <button type="button" onclick="setDiscQuickStatus('ALL')" id="pillDiscAll" class="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-left transition cursor-pointer">
                     <span class="text-[10px] font-bold text-purple-700 block">Total Master Toko</span>
@@ -733,12 +707,8 @@
         </section>
     </main>
 
-    <!-- ========================================== -->
-    <!-- VIEW 2: EXECUTIVE DASHBOARD (MANAJEMEN)    -->
-    <!-- ========================================== -->
+    <!-- VIEW 2: EXECUTIVE DASHBOARD (MANAJEMEN) -->
     <main id="viewSummary" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
-
-        <!-- CONTROL TOWER FILTER BAR & EXPORT TOOLBAR -->
         <section class="relative z-30 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3.5">
                 <div>
@@ -761,7 +731,6 @@
                         <i class="fa-solid fa-copy mr-1.5 text-purple-700"></i> Salin Laporan WA
                     </button>
 
-                    <!-- DROPDOWN MENU EXPORT EXCEL -->
                     <div class="relative z-50" id="exportDropdownWrapper">
                         <button type="button" onclick="toggleExportMenu()" class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0D9488] hover:from-[#7E22CE] hover:to-[#0F766E] active:scale-95 text-white text-xs font-bold transition cursor-pointer flex items-center shadow-md shadow-purple-300/40">
                             <i class="fa-solid fa-file-excel mr-1.5"></i> Export Excel
@@ -804,7 +773,6 @@
                 </div>
             </div>
 
-            <!-- FILTER DASHBOARD -->
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 <div>
                     <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-regular fa-calendar text-purple-700 mr-1"></i>Periode Bulan</label>
@@ -848,7 +816,6 @@
             </div>
         </section>
 
-        <!-- 6 EXECUTIVE KPI CARDS (TERMASUK CAPAIAN TARGET BULANAN) -->
         <section class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-200/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-purple-200/20">
                 <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
@@ -905,7 +872,6 @@
             </div>
         </section>
 
-        <!-- VISUAL ANALYTICS CHARTS -->
         <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div class="lg:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
@@ -980,7 +946,6 @@
             </div>
         </section>
 
-        <!-- ACTIONABLE WATCHLIST -->
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
@@ -1011,12 +976,9 @@
                 </table>
             </div>
         </section>
-
     </main>
 
-    <!-- ========================================== -->
-    <!-- VIEW BARU: MATRIKS & LOG EVALUASI          -->
-    <!-- ========================================== -->
+    <!-- VIEW BARU: MATRIKS & LOG EVALUASI -->
     <main id="viewMatrixLog" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3">
@@ -1065,9 +1027,7 @@
         </section>
     </main>
 
-    <!-- ========================================== -->
-    <!-- VIEW 3: FOTO GALERI DOKUMENTASI EMS        -->
-    <!-- ========================================== -->
+    <!-- VIEW 3: FOTO GALERI DOKUMENTASI EMS -->
     <main id="viewGallery" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3.5">
@@ -1133,9 +1093,7 @@
         </section>
     </main>
 
-    <!-- ======================================================== -->
-    <!-- MODAL KONFIRMASI SUBMIT MODERN (PENGGANTI alert() BROWSER)-->
-    <!-- ======================================================== -->
+    <!-- MODAL KONFIRMASI SUBMIT MODERN -->
     <div id="submitConfirmModal" class="hidden fixed inset-0 z-[110] bg-stone-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSubmitConfirmModal()">
         <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
             <div class="px-5 py-4 bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] text-white flex items-center justify-between shrink-0">
@@ -1223,7 +1181,7 @@
         </div>
     </div>
 
-    <!-- ACTION SHEET PILIH SUMBER FOTO (KAMERA VS GALERI/FILE) -->
+    <!-- ACTION SHEET PILIH SUMBER FOTO -->
     <div id="photoSourceActionSheet" class="hidden fixed inset-0 z-[115] bg-stone-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closePhotoSourceSheet()">
         <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 p-5 space-y-4" onclick="event.stopPropagation()">
             <div class="w-10 h-1 rounded-full bg-purple-200 mx-auto sm:hidden"></div>
@@ -1265,9 +1223,7 @@
         </div>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL WARNING DUPLIKASI HARIAN & KONFIRMASI TRAINER HO    -->
-    <!-- ======================================================== -->
+    <!-- MODAL WARNING DUPLIKASI HARIAN & KONFIRMASI TRAINER HO -->
     <div id="hoDuplicateConfirmModal" class="hidden fixed inset-0 z-[120] bg-stone-950/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeHoDuplicateConfirmModal()">
         <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
             <div class="px-5 py-4 bg-gradient-to-r from-amber-600 via-rose-600 to-purple-800 text-white flex items-center justify-between shrink-0">
@@ -1474,7 +1430,7 @@
             "M295 Digimap Juanda Tasikmalaya",
             "M296 Digimap Grand Mall Lampung",
             "M297 Digimap Ponorogo City Center"
-];
+        ];
         let latestUnactiveStoresList = [];
 
         if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
@@ -1685,7 +1641,6 @@
             const cards = document.querySelectorAll('.module-card');
             const badge = document.getElementById('selectedModuleIndicator');
             const resetBtn = document.getElementById('resetModuleChoiceBtn');
-            const hasAnyLock = selectedStaffProfile && lockedModulesForStaff.size > 0;
 
             if (selectedEmsModule && isModuleLockedForCurrentStaff(selectedEmsModule)) {
                 selectedEmsModule = "";
@@ -1710,7 +1665,7 @@
                     if (titleEl) titleEl.className = "module-title text-xs font-bold text-stone-500 leading-tight";
                     if (subEl) {
                         subEl.className = "module-sub text-[10px] font-bold text-amber-800";
-                        subEl.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Terkunci (modul sama di hari ini)';
+                        subEl.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Terkunci — contact Trainer HO';
                     }
                     if (camBtn) {
                         camBtn.disabled = true;
@@ -1765,7 +1720,8 @@
 
         function selectEmsModule(moduleName) {
             if (isModuleLockedForCurrentStaff(moduleName)) {
-                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama sehingga modul ini dikunci.`);
+                const hoLabel = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "Trainer HO";
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama sehingga modul ini dikunci. Silakan contact Trainer HO (${hoLabel}) jika perlu tindak lanjut/pengecualian.`);
                 refreshModuleCardsState();
                 return false;
             }
@@ -1783,7 +1739,8 @@
 
         function openPhotoSourceSheet(moduleName) {
             if (isModuleLockedForCurrentStaff(moduleName)) {
-                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama. Upload foto dikunci.`);
+                const hoLabel = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "Trainer HO";
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama (upload foto dikunci). Silakan contact Trainer HO (${hoLabel}) jika perlu pengecualian.`);
                 return;
             }
             if (!selectEmsModule(moduleName)) return;
@@ -1816,7 +1773,8 @@
         function handleModulePhotoUpload(moduleName, inputEl) {
             if (isModuleLockedForCurrentStaff(moduleName)) {
                 if (inputEl) inputEl.value = "";
-                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama. Upload foto dibatalkan.`);
+                const hoLabel = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "Trainer HO";
+                alert(`⚠️ Modul "${moduleName}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama (upload foto dibatalkan). Silakan contact Trainer HO (${hoLabel}) jika perlu pengecualian.`);
                 return;
             }
             if (!selectEmsModule(moduleName)) {
@@ -2271,7 +2229,6 @@
             const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "store";
             const query = ((document.getElementById('discSearchInput') && document.getElementById('discSearchInput').value) || "").trim().toLowerCase();
 
-            // Lookup AM & Trainer HO per Store (baik berdasarkan nama penuh maupun kode toko Mxxx)
             const storeMetaMap = {};
             const storeCodeToMasterName = {};
 
@@ -2324,7 +2281,6 @@
 
             const rowMap = {};
 
-            // Jika mode per toko, inisialisasi semua 106 MASTER_STORES terlebih dahulu agar yang 0 sesi tetap tampil
             if (mode === "store") {
                 MASTER_STORES.forEach(ms => {
                     const stKey = ms.toLowerCase();
@@ -2377,7 +2333,6 @@
                 }
             });
 
-            // Filter berdasarkan AM, Trainer HO, Toko, dan Kata Kunci sebelum hitung ringkasan status
             const scopedRows = Object.values(rowMap).filter(r => {
                 if (amFilter !== "ALL" && String(r.am || "").toLowerCase() !== amFilter.toLowerCase()) return false;
                 if (trainerHoFilter !== "ALL" && String(r.trainerHo || "").toLowerCase() !== trainerHoFilter.toLowerCase()) return false;
@@ -2392,7 +2347,6 @@
                 return true;
             });
 
-            // Hitung ringkasan Jalan vs Belum Jalan pada scope filter saat ini
             const statusBar = document.getElementById('discStoreStatusBar');
             if (statusBar) {
                 statusBar.classList.toggle('hidden', mode !== 'store');
@@ -2417,14 +2371,12 @@
             if (elUnactive) elUnactive.innerText = `${unactiveRows.length} Toko (${unactivePct}%)`;
             if (btnUnactiveCnt) btnUnactiveCnt.innerText = unactiveRows.length;
 
-            // Terapkan filter Status Keaktifan (ALL / ACTIVE / UNACTIVE)
             let finalRows = scopedRows;
             if (mode === "store") {
                 if (activeStatusFilter === "UNACTIVE") finalRows = unactiveRows;
                 else if (activeStatusFilter === "ACTIVE") finalRows = activeRows;
             }
 
-            // Urutkan berdasarkan Kode Toko secara menaik (A-Z / 0-9)
             const rows = finalRows.sort((a, b) => {
                 const storeCmp = String(a.storeCode || "").localeCompare(String(b.storeCode || ""), 'id', { numeric: true, sensitivity: 'base' });
                 if (storeCmp !== 0) return storeCmp;
@@ -3684,11 +3636,11 @@
                 });
 
                 const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 22 }, { wch: 24 }, { wch: 22 }, { wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 40 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Data Mentah Evaluasi");
+                ws["!cols"] = [{ wch: 22 }, { wch: 24 }, { wch: 22 }, { wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 10 }, { wch: 40 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Log Detail Evaluasi");
             }
 
-            let fileName = `EMS_Summary_${selMonth}_${dateStamp}.xlsx`;
+            let fileName = `EMS_Executive_Report_${selMonth}_${dateStamp}.xlsx`;
             if (mode === "full") {
                 appendExecutiveSheet();
                 appendStoreMatrixSheet();
@@ -3704,216 +3656,309 @@
                 fileName = `EMS_Matriks_Peserta_${selMonth}_${dateStamp}.xlsx`;
             } else if (mode === "watchlist") {
                 appendWatchlistSheet();
-                fileName = `EMS_Retraining_${selMonth}_${dateStamp}.xlsx`;
+                fileName = `EMS_Action_Plan_Retraining_${selMonth}_${dateStamp}.xlsx`;
             }
 
             XLSX.writeFile(wb, fileName);
         }
 
         function copyExecutiveSummary() {
-            if (!latestSummarySnapshot) return;
-            navigator.clipboard.writeText(latestSummarySnapshot).then(() => {
-                alert("Ringkasan ECOSYSTEM MASTERY SESSIONS berhasil disalin! Siap ditempel ke WhatsApp atau Email.");
+            if (!latestSummarySnapshot) {
+                renderManagementSummary();
+            }
+            const plainText = latestSummarySnapshot.replace(/<[^>]+>/g, "");
+            navigator.clipboard.writeText(plainText).then(() => {
+                alert("Ringkasan eksekutif berhasil disalin ke clipboard! Siap ditempel ke WhatsApp / Teams.");
             }).catch(() => {
-                alert("Gagal menyalin teks otomatis.");
+                alert("Gagal menyalin teks secara otomatis.");
             });
         }
 
         function clearStaffSearch() {
             const input = document.getElementById('staffInput');
-            input.value = "";
+            const clearBtn = document.getElementById('clearStaffBtn');
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
             autofillProfile();
             openStaffSuggestions();
-            input.focus();
         }
 
         function autofillProfile() {
-            const input = document.getElementById('staffInput');
-            const nameVal = input ? input.value.trim() : "";
+            const staffName = document.getElementById('staffInput').value.trim();
+            const profileCard = document.getElementById('profileCard');
             const clearBtn = document.getElementById('clearStaffBtn');
-            if (clearBtn) {
-                if (nameVal.length > 0) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !staffName);
+
+            if (!staffName) {
+                profileCard.classList.add('hidden');
+                selectedStaffProfile = null;
+                lockedModulesForStaff.clear();
+                updateModuleLockBanner();
+                refreshModuleCardsState();
+                return;
             }
 
-            const normalizedName = nameVal.toLowerCase();
-            const emp = normalizedName
-                ? masterEmployees.find(e => getEmpName(e).toLowerCase() === normalizedName)
-                : null;
-            const card = document.getElementById('profileCard');
+            const emp = masterEmployees.find(e => getEmpName(e).toLowerCase() === staffName.toLowerCase());
 
             if (emp) {
                 selectedStaffProfile = {
-                    store: emp[1], name: getEmpName(emp), nik: emp[3], workExp: emp[4], email: emp[5],
-                    positions: emp[6], rh: emp[7], am: emp[8], typeStore: emp[9], trainerHo: emp[10],
-                    subRegion: emp[11], region: emp[12]
+                    name: getEmpName(emp),
+                    store: emp[1] ? String(emp[1]).trim() : "-",
+                    nik: emp[3] ? String(emp[3]).trim() : "-",
+                    email: emp[4] ? String(emp[4]).trim() : "-",
+                    joinDate: emp[5] ? String(emp[5]).trim() : "-",
+                    position: emp[6] ? String(emp[6]).trim() : "-",
+                    exp: emp[7] ? String(emp[7]).trim() : "-",
+                    am: emp[8] ? String(emp[8]).trim() : "-",
+                    trainerHo: emp[10] ? String(emp[10]).trim() : "-",
+                    subRegion: emp[11] ? String(emp[11]).trim() : "-",
+                    region: emp[12] ? String(emp[12]).trim() : "-"
                 };
 
-                document.getElementById('pStore').innerText = `${emp[1] || '-'} (${emp[12] || '-'})`;
-                document.getElementById('pNik').innerText = emp[3] || '-';
-                document.getElementById('pPos').innerText = emp[6] || '-';
-                document.getElementById('pExp').innerText = emp[4] || '-';
-                document.getElementById('pEmail').innerText = emp[5] || '-';
-                document.getElementById('pAm').innerText = emp[8] || '-';
-                document.getElementById('pTrainer').innerText = emp[10] || '-';
-                document.getElementById('pSubReg').innerText = emp[11] || '-';
-                document.getElementById('pReg').innerText = emp[12] || '-';
+                document.getElementById('pStore').innerText = selectedStaffProfile.store;
+                document.getElementById('pNik').innerText = selectedStaffProfile.nik;
+                document.getElementById('pPos').innerText = selectedStaffProfile.position;
+                document.getElementById('pExp').innerText = selectedStaffProfile.exp;
+                document.getElementById('pEmail').innerText = selectedStaffProfile.email;
+                document.getElementById('pAm').innerText = selectedStaffProfile.am;
+                document.getElementById('pTrainer').innerText = selectedStaffProfile.trainerHo;
+                document.getElementById('pSubReg').innerText = selectedStaffProfile.subRegion;
+                document.getElementById('pReg').innerText = selectedStaffProfile.region;
 
                 const assessorInput = document.getElementById('assessorInput');
                 const autoBadge = document.getElementById('assessorAutoBadge');
-                if (assessorInput) {
-                    const storeTrainer = masterEmployees.find(e =>
-                        e[1] && String(e[1]).trim().toLowerCase() === String(emp[1] || '').trim().toLowerCase() &&
-                        e[6] && String(e[6]).toLowerCase().includes('trainer') &&
-                        getEmpName(e).toLowerCase() !== getEmpName(emp).toLowerCase()
-                    );
-                    const autoAssessor = storeTrainer ? getEmpName(storeTrainer) : (emp[10] || "");
-                    if (autoAssessor) {
-                        assessorInput.value = autoAssessor;
-                        if (autoBadge) autoBadge.classList.remove('hidden');
-                    } else if (autoBadge) {
-                        autoBadge.classList.add('hidden');
-                    }
+                if (assessorInput && selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-") {
+                    assessorInput.value = selectedStaffProfile.trainerHo;
+                    if (autoBadge) autoBadge.classList.remove('hidden');
                 }
 
-                card.classList.remove('hidden');
+                profileCard.classList.remove('hidden');
                 updateStaffHistory();
             } else {
-                card.classList.add('hidden');
+                profileCard.classList.add('hidden');
                 selectedStaffProfile = null;
                 lockedModulesForStaff.clear();
-                const lockBanner = document.getElementById('moduleLockBanner');
-                if (lockBanner) lockBanner.classList.add('hidden');
+                updateModuleLockBanner();
                 refreshModuleCardsState();
-                const autoBadge = document.getElementById('assessorAutoBadge');
-                if (autoBadge) autoBadge.classList.add('hidden');
             }
+        }
+
+        function updateModuleLockBanner() {
+            const banner = document.getElementById('moduleLockBanner');
+            const bannerText = document.getElementById('moduleLockBannerText');
+            if (!banner || !bannerText) return;
+
+            const targetDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
+            if (!selectedStaffProfile || lockedModulesForStaff.size === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const sameDayTopics = [...lockedModulesForStaff].join(', ');
+            const hoName = selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-"
+                ? selectedStaffProfile.trainerHo
+                : "Trainer HO";
+            bannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki modul (<strong>${escapeHtml(sameDayTopics)}</strong>) pada tanggal <strong>${escapeHtml(targetDate)}</strong> — modul tersebut dikunci untuk hari ini. Silakan <strong>contact Trainer HO</strong> (<strong>${escapeHtml(hoName)}</strong>) jika perlu tindak lanjut/pengecualian.`;
+            banner.classList.remove('hidden');
         }
 
         function updateStaffHistory() {
             if (!selectedStaffProfile) return;
-            const histContainer = document.getElementById('historyTopics');
-            const selectedMonth = document.getElementById('filterBulan').value;
-            const dateInputEl = document.getElementById('dateInput');
-            const targetDate = (dateInputEl && dateInputEl.value) ? dateInputEl.value : getLocalDateISO();
-            const lockBanner = document.getElementById('moduleLockBanner');
-            const lockBannerText = document.getElementById('moduleLockBannerText');
 
-            const staffHistory = submitHistoryData.filter(h => {
-                const matchName = h.name.toLowerCase() === selectedStaffProfile.name.toLowerCase();
-                if (selectedMonth === "ALL") return matchName;
-                return matchName && h.dateStr === selectedMonth;
+            const filterBulan = document.getElementById('filterBulan').value;
+            const targetDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
+            const historyDiv = document.getElementById('historyTopics');
+
+            const staffEmailLower = String(selectedStaffProfile.email || "").trim().toLowerCase();
+            const staffNameLower = String(selectedStaffProfile.name || "").trim().toLowerCase();
+
+            const sameDayRecords = submitHistoryData.filter(item => {
+                const matchDate = item.fullDate === targetDate;
+                const matchEmail = staffEmailLower && String(item.salesCoach || "").trim().toLowerCase() === staffEmailLower;
+                const matchName = String(item.name || "").trim().toLowerCase() === staffNameLower;
+                return matchDate && (matchEmail || matchName);
             });
 
-            const sameDayNameHistory = submitHistoryData.filter(h => {
-                const matchName = h.name && h.name.trim().toLowerCase() === String(selectedStaffProfile.name || "").trim().toLowerCase();
-                return matchName && h.fullDate === targetDate;
-            });
-
-            lockedModulesForStaff.clear();
-
-            if (sameDayNameHistory.length > 0) {
-                const sameDayTopics = new Set();
-                sameDayNameHistory.forEach(h => {
-                    if (h.topic && h.topic !== "-") {
-                        lockedModulesForStaff.add(h.topic.toLowerCase());
-                        sameDayTopics.add(h.topic);
-                    }
-                });
-                if (lockedModulesForStaff.size > 0 && lockBanner && lockBannerText) {
-                    const sameDayList = [...sameDayTopics].join(", ");
-                    lockBannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki modul (<strong>${escapeHtml(sameDayList)}</strong>) pada tanggal <strong>${escapeHtml(targetDate)}</strong> — modul tersebut dikunci untuk nama ini di hari yang sama.`;
-                    lockBanner.classList.remove('hidden');
-                } else if (lockBanner) {
-                    lockBanner.classList.add('hidden');
-                }
-            } else if (lockBanner) {
-                lockBanner.classList.add('hidden');
-            }
-
-            if (staffHistory.length > 0) {
-                const uniqueTopicsMap = {};
-                staffHistory.forEach(h => {
-                    if (!uniqueTopicsMap[h.topic]) {
-                        uniqueTopicsMap[h.topic] = [];
-                    }
-                    uniqueTopicsMap[h.topic].push(h.status);
-                });
-
-                let htmlBadges = '';
-                for (let topic in uniqueTopicsMap) {
-                    let statuses = uniqueTopicsMap[topic];
-                    let isPassed = statuses.every(s => s === "PASSED");
-                    let badgeStyle = isPassed
-                        ? "bg-teal-50 text-teal-800 border-teal-300"
-                        : "bg-purple-100 text-purple-800 border-purple-300";
-                    let icon = isPassed ? "fa-circle-check text-teal-700" : "fa-triangle-exclamation text-purple-700";
-                    const isUnscored = statuses.every(s => s === "BELUM DINILAI");
-                    let statusLabel = isPassed ? "PASSED" : (isUnscored ? "BELUM DINILAI" : "RETRAINING");
-
-                    htmlBadges += `
-                        <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-lg border ${badgeStyle} text-[11px] font-semibold shadow-2xs">
-                            <i class="fa-solid ${icon}"></i>
-                            <span>${escapeHtml(topic)}</span>
-                            <span class="text-[9px] px-1.5 py-0.2 rounded bg-[#FFFDF7] font-bold">${statusLabel}</span>
-                        </div>
-                    `;
-                }
-                histContainer.innerHTML = `<div class="flex flex-wrap gap-2 w-full pt-1">${htmlBadges}</div>`;
-            } else {
-                if (lockBanner) lockBanner.classList.add('hidden');
-                histContainer.innerHTML = `<span class="italic text-stone-400">Belum ada riwayat evaluasi pada periode ini.</span>`;
-            }
+            lockedModulesForStaff = new Set(
+                sameDayRecords
+                    .map(r => normalizeTopicName(r.topic))
+                    .filter(t => t && t !== "-")
+                    .map(t => t.toLowerCase())
+            );
+            updateModuleLockBanner();
             refreshModuleCardsState();
+
+            const matchingHistory = submitHistoryData.filter(item => {
+                const matchName = item.name.toLowerCase() === staffNameLower;
+                const matchMonth = (filterBulan === "ALL") || (item.dateStr === filterBulan);
+                return matchName && matchMonth;
+            });
+
+            if (matchingHistory.length === 0) {
+                const bulanLabel = filterBulan === "ALL" ? "semua periode" : `bulan ${filterBulan}`;
+                historyDiv.innerHTML = `<span class="italic text-stone-400">Belum ada riwayat evaluasi pada ${bulanLabel}.</span>`;
+                return;
+            }
+
+            historyDiv.innerHTML = matchingHistory.map(h => {
+                const isPass = h.status === "PASSED";
+                const isUnscored = h.status === "BELUM DINILAI";
+                const badgeStyle = isPass
+                    ? "bg-teal-50 text-teal-800 border-teal-300"
+                    : (isUnscored ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-purple-50 text-purple-800 border-purple-300");
+                const icon = isPass ? "✓" : (isUnscored ? "•" : "⚠");
+                return `<span class="px-2.5 py-1 rounded-lg border text-[10px] font-bold ${badgeStyle}" title="${escapeHtmlAttr(h.coachingNote || '')}">${icon} ${escapeHtml(h.topic)} (${escapeHtml(h.score)}) • ${escapeHtml(h.fullDate)}</span>`;
+            }).join('');
+        }
+
+        function updateScoreBadge() {
+            const val = document.getElementById('scoreSelect').value;
+            const badge = document.getElementById('scoreStatusBadge');
+            if (!badge) return;
+            const num = parseInt(val, 10);
+            if (!num) {
+                badge.innerText = "Pilih Skor";
+                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200";
+                return;
+            }
+            if (num >= 80) {
+                badge.innerText = `PASSED (${num})`;
+                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-teal-100 text-teal-900 border border-teal-300";
+            } else {
+                badge.innerText = `RETRAINING (${num})`;
+                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
+            }
         }
 
         function toggleSubmitButtonState() {
             const cb = document.getElementById('tncCheckbox');
             const btn = document.getElementById('submitBtn');
-            if (cb && btn) {
-                btn.disabled = !cb.checked;
+            if (btn && cb) {
+                btn.disabled = !cb.checked || isSubmitting;
             }
         }
 
-        function updateScoreBadge() {
-            const val = parseInt(document.getElementById('scoreSelect').value, 10);
-            const badge = document.getElementById('scoreStatusBadge');
-            if (!badge || isNaN(val)) return;
+        let lastSubmittedSummary = null;
+        let pendingHoDuplicatePayload = null;
 
-            if (val >= 80) {
-                badge.innerText = "PASSED (80+)";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-teal-50 text-teal-800 border border-teal-200";
-            } else {
-                badge.innerText = "RETRAINING (<80)";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-purple-100 text-purple-800 border border-purple-200";
+        function closeHoDuplicateConfirmModal() {
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            if (modal) modal.classList.add('hidden');
+            pendingHoDuplicatePayload = null;
+        }
+
+        function openHoDuplicateConfirmModal(payload, duplicateRecords) {
+            pendingHoDuplicatePayload = payload;
+            const emailEl = document.getElementById('hoDupEmailLabel');
+            const dateEl = document.getElementById('hoDupDateLabel');
+            const listEl = document.getElementById('hoDupHistoryList');
+            const hoNameInput = document.getElementById('hoTrainerConfirmName');
+            const hoReasonInput = document.getElementById('hoTrainerConfirmReason');
+            const ackCb = document.getElementById('hoTrainerAckCheckbox');
+
+            if (emailEl) emailEl.innerText = payload.salesCoach || payload.staffName || "-";
+            if (dateEl) dateEl.innerText = payload.date || "-";
+
+            if (hoNameInput) {
+                hoNameInput.value = (selectedStaffProfile && selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-")
+                    ? selectedStaffProfile.trainerHo
+                    : "";
             }
+            if (hoReasonInput) hoReasonInput.value = "";
+            if (ackCb) ackCb.checked = false;
+
+            if (listEl) {
+                listEl.innerHTML = duplicateRecords.map(r => `
+                    <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0">
+                            <div class="font-bold text-stone-800 truncate">${escapeHtml(r.name || "-")} • <span class="text-purple-800">${escapeHtml(r.topic || "-")}</span></div>
+                            <div class="text-[10px] text-stone-500 truncate">Toko: ${escapeHtml(r.store || "-")} • Assessor: ${escapeHtml(r.assessor || "-")}</div>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 font-extrabold text-[10px]">Skor ${escapeHtml(r.score || "-")}</span>
+                    </div>
+                `).join('');
+            }
+
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function proceedConfirmedHoDuplicateSubmit() {
+            if (!pendingHoDuplicatePayload) return;
+            const hoNameInput = document.getElementById('hoTrainerConfirmName');
+            const hoReasonInput = document.getElementById('hoTrainerConfirmReason');
+            const ackCb = document.getElementById('hoTrainerAckCheckbox');
+
+            const hoName = hoNameInput ? hoNameInput.value.trim() : "";
+            const hoReason = hoReasonInput ? hoReasonInput.value.trim() : "";
+            const ackChecked = ackCb ? ackCb.checked : false;
+
+            if (!hoName) {
+                alert("Silakan isi Nama Trainer HO yang mengonfirmasi.");
+                if (hoNameInput) hoNameInput.focus();
+                return;
+            }
+            if (!hoReason) {
+                alert("Silakan isi alasan/catatan persetujuan dari Trainer HO.");
+                if (hoReasonInput) hoReasonInput.focus();
+                return;
+            }
+            if (!ackChecked) {
+                alert("Centang pernyataan konfirmasi dari Trainer HO terlebih dahulu.");
+                if (ackCb) ackCb.focus();
+                return;
+            }
+
+            const confirmedPayload = {
+                ...pendingHoDuplicatePayload,
+                hoConfirmedBy: hoName,
+                hoConfirmationReason: hoReason,
+                coachingNote: `${pendingHoDuplicatePayload.coachingNote} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`
+            };
+
+            closeHoDuplicateConfirmModal();
+            executeAssessmentSubmission(confirmedPayload);
         }
 
         function openSubmitConfirmModal(summaryData) {
+            lastSubmittedSummary = summaryData;
             const modal = document.getElementById('submitConfirmModal');
             if (!modal) return;
 
-            const isPassed = summaryData.score >= 80;
+            const isPassed = Number(summaryData.score) >= 80;
             const statusBadge = document.getElementById('confirmModalStatusBadge');
-            if (statusBadge) {
-                if (isPassed) {
-                    statusBadge.innerHTML = `<i class="fa-solid fa-award"></i> PASSED (80+)`;
-                    statusBadge.className = "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300";
-                } else {
-                    statusBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> RETRAINING (&lt;80)`;
-                    statusBadge.className = "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
-                }
-            }
+            const scoreEl = document.getElementById('confirmModalScore');
+            const nameEl = document.getElementById('confirmModalName');
+            const storeEl = document.getElementById('confirmModalStore');
+            const moduleEl = document.getElementById('confirmModalModule');
+            const dateEl = document.getElementById('confirmModalDate');
+            const assessorEl = document.getElementById('confirmModalAssessor');
+            const commentEl = document.getElementById('confirmModalComment');
+            const photoImgEl = document.getElementById('confirmModalPhotoPreview');
+            const photoMetaEl = document.getElementById('confirmModalPhotoMeta');
 
-            document.getElementById('confirmModalScore').innerText = summaryData.score;
-            document.getElementById('confirmModalName').innerText = summaryData.name;
-            document.getElementById('confirmModalStore').innerText = summaryData.store;
-            document.getElementById('confirmModalModule').innerText = summaryData.topic;
-            document.getElementById('confirmModalDate').innerText = summaryData.date;
-            document.getElementById('confirmModalAssessor').innerText = summaryData.assessor;
-            document.getElementById('confirmModalComment').innerText = summaryData.comment;
-            document.getElementById('confirmModalPhotoPreview').src = summaryData.photoBase64;
-            document.getElementById('confirmModalPhotoMeta').innerText = summaryData.photoMeta;
+            if (statusBadge) {
+                statusBadge.innerHTML = isPassed
+                    ? '<i class="fa-solid fa-award"></i> PASSED (Skor 80+)'
+                    : '<i class="fa-solid fa-triangle-exclamation"></i> RETRAINING (&lt; 80)';
+                statusBadge.className = isPassed
+                    ? "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300"
+                    : "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
+            }
+            if (scoreEl) scoreEl.innerText = summaryData.score;
+            if (nameEl) nameEl.innerText = summaryData.staffName;
+            if (storeEl) storeEl.innerText = summaryData.store;
+            if (moduleEl) moduleEl.innerText = summaryData.module;
+            if (dateEl) dateEl.innerText = summaryData.date;
+            if (assessorEl) assessorEl.innerText = summaryData.assessor;
+            if (commentEl) commentEl.innerText = summaryData.coachingNote;
+            if (photoImgEl) photoImgEl.src = summaryData.photoBase64;
+            if (photoMetaEl) {
+                photoMetaEl.innerText = `${summaryData.photoWidth}×${summaryData.photoHeight}px • ${summaryData.photoSizeKB} KB`;
+            }
 
             modal.classList.remove('hidden');
         }
@@ -3923,166 +3968,150 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        function resetFormForNextParticipant() {
-            const staffInput = document.getElementById('staffInput');
-            const clearBtn = document.getElementById('clearStaffBtn');
-            const profileCard = document.getElementById('profileCard');
-            if (staffInput) staffInput.value = "";
-            if (clearBtn) clearBtn.classList.add('hidden');
-            if (profileCard) profileCard.classList.add('hidden');
-            selectedStaffProfile = null;
-            lockedModulesForStaff.clear();
-            const lockBanner = document.getElementById('moduleLockBanner');
-            if (lockBanner) lockBanner.classList.add('hidden');
-
-            Object.keys(modulePhotos).forEach(mod => removeModulePhoto(mod));
-            resetModuleSelection();
-
-            const scoreSelect = document.getElementById('scoreSelect');
-            const scoreBadge = document.getElementById('scoreStatusBadge');
-            const commentInput = document.getElementById('coachingNoteInput');
-            const tncCb = document.getElementById('tncCheckbox');
-            const submitBtn = document.getElementById('submitBtn');
-
-            if (scoreSelect) scoreSelect.value = "";
-            if (scoreBadge) {
-                scoreBadge.innerText = "Pilih Skor";
-                scoreBadge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200";
-            }
-            if (commentInput) commentInput.value = "";
-            if (tncCb) tncCb.checked = false;
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Simpan Hasil Evaluasi EMS ke Database</span>';
-            }
-
-            if (staffInput) staffInput.focus();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         function confirmModalRefreshAndVerify() {
             closeSubmitConfirmModal();
-            resetFormForNextParticipant();
+            if (lastSubmittedSummary && lastSubmittedSummary.date && /^\d{4}-\d{2}/.test(lastSubmittedSummary.date)) {
+                const ym = lastSubmittedSummary.date.slice(0, 7);
+                const filterBulanEl = document.getElementById('filterBulan');
+                if (filterBulanEl && [...filterBulanEl.options].some(o => o.value === ym)) {
+                    filterBulanEl.value = ym;
+                }
+            }
             fetchDataFromSheet();
         }
 
         function confirmModalResetForNextParticipant() {
             closeSubmitConfirmModal();
-            resetFormForNextParticipant();
+            const submittedModule = lastSubmittedSummary ? lastSubmittedSummary.module : selectedEmsModule;
+            if (submittedModule) {
+                removeModulePhoto(submittedModule);
+            }
+            const staffInput = document.getElementById('staffInput');
+            const clearBtn = document.getElementById('clearStaffBtn');
+            const profileCard = document.getElementById('profileCard');
+            const scoreSelect = document.getElementById('scoreSelect');
+            const noteInput = document.getElementById('coachingNoteInput');
+            const tncCb = document.getElementById('tncCheckbox');
+
+            if (staffInput) staffInput.value = "";
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (profileCard) profileCard.classList.add('hidden');
+            selectedStaffProfile = null;
+            lockedModulesForStaff.clear();
+            updateModuleLockBanner();
+
+            selectedEmsModule = "";
+            refreshModuleCardsState();
+
+            if (scoreSelect) scoreSelect.value = "";
+            updateScoreBadge();
+            if (noteInput) noteInput.value = "";
+            if (tncCb) tncCb.checked = false;
+            toggleSubmitButtonState();
+
+            if (staffInput) {
+                staffInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => staffInput.focus(), 250);
+            }
         }
 
-        let pendingHoDuplicatePayload = null;
-        let pendingHoDuplicateSnapshot = null;
+        function submitAssessment() {
+            if (isSubmitting) return;
 
-        function findSameDaySameEmailHistory(email, submitDate) {
-            const normEmail = String(email || "").trim().toLowerCase();
-            const normDate = String(submitDate || "").trim();
-            if (!normEmail || !normDate) return [];
-            return submitHistoryData.filter(item => {
-                const itemEmail = String(item.salesCoach || "").trim().toLowerCase();
-                const itemDate = String(item.fullDate || "").trim();
-                return itemEmail === normEmail && itemDate === normDate;
+            const tncChecked = document.getElementById('tncCheckbox').checked;
+            if (!tncChecked) {
+                alert("Silakan centang persetujuan TnC terlebih dahulu sebelum menyimpan hasil evaluasi.");
+                return;
+            }
+
+            const staffName = document.getElementById('staffInput').value.trim();
+            const assessor = document.getElementById('assessorInput').value.trim();
+            const date = document.getElementById('dateInput').value;
+            const scoreVal = document.getElementById('scoreSelect').value;
+            const coachingNoteInput = document.getElementById('coachingNoteInput');
+            const coachingNote = coachingNoteInput ? coachingNoteInput.value.trim() : "";
+
+            if (!staffName || !selectedEmsModule || !assessor || !date || !scoreVal || !coachingNote) {
+                alert("Mohon lengkapi seluruh field wajib: Nama Peserta, Topic/Module, Assessor, Tanggal, Score (10-100), dan Any Comment.");
+                if (!coachingNote && coachingNoteInput) coachingNoteInput.focus();
+                return;
+            }
+
+            const photoObj = modulePhotos[selectedEmsModule];
+            if (!photoObj || !photoObj.base64) {
+                alert(`Dokumentasi foto untuk modul "${selectedEmsModule}" wajib diunggah/diambil terlebih dahulu.`);
+                return;
+            }
+
+            if (isModuleLockedForCurrentStaff(selectedEmsModule)) {
+                const hoLabel = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "Trainer HO";
+                alert(`⚠️ PERINGATAN: Modul "${selectedEmsModule}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama dan terkunci. Silakan contact Trainer HO (${hoLabel}) jika perlu tindak lanjut/pengecualian.`);
+                refreshModuleCardsState();
+                return;
+            }
+
+            const scoreNum = parseInt(scoreVal, 10);
+            const monthStr = date.slice(0, 7);
+            const salesCoachEmail = selectedStaffProfile ? selectedStaffProfile.email : "-";
+
+            const payload = {
+                action: "submitAssessment",
+                store: selectedStaffProfile ? selectedStaffProfile.store : "-",
+                assessor: assessor,
+                staffName: staffName,
+                salesCoach: salesCoachEmail,
+                module: selectedEmsModule,
+                month: monthStr,
+                date: date,
+                score: scoreNum,
+                coachingNote: coachingNote,
+                photoBase64: photoObj.base64,
+                photoFileName: photoObj.fileName
+            };
+
+            const normalizedEmail = String(salesCoachEmail || "").trim().toLowerCase();
+            const normalizedName = String(staffName || "").trim().toLowerCase();
+            const sameDayEmailDuplicates = submitHistoryData.filter(item => {
+                const sameDate = item.fullDate === date;
+                const sameEmail = normalizedEmail && normalizedEmail !== "-" &&
+                    String(item.salesCoach || "").trim().toLowerCase() === normalizedEmail;
+                const sameName = String(item.name || "").trim().toLowerCase() === normalizedName;
+                return sameDate && (sameEmail || sameName);
             });
-        }
 
-        function openHoDuplicateConfirmModal(email, submitDate, matches, payload, modalSnapshot) {
-            pendingHoDuplicatePayload = payload;
-            pendingHoDuplicateSnapshot = modalSnapshot;
-
-            const modal = document.getElementById('hoDuplicateConfirmModal');
-            const emailEl = document.getElementById('hoDupEmailLabel');
-            const dateEl = document.getElementById('hoDupDateLabel');
-            const listEl = document.getElementById('hoDupHistoryList');
-            const nameInp = document.getElementById('hoTrainerConfirmName');
-            const reasonInp = document.getElementById('hoTrainerConfirmReason');
-            const ackCb = document.getElementById('hoTrainerAckCheckbox');
-
-            if (emailEl) emailEl.innerText = email;
-            if (dateEl) dateEl.innerText = submitDate;
-            if (nameInp) nameInp.value = "";
-            if (reasonInp) reasonInp.value = "";
-            if (ackCb) ackCb.checked = false;
-
-            if (listEl) {
-                listEl.innerHTML = matches.map(m => `
-                    <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                        <div class="min-w-0">
-                            <span class="font-bold text-purple-950 block truncate">${escapeHtml(m.topic)} • Skor: ${escapeHtml(m.score)}</span>
-                            <span class="text-[10px] text-stone-500 block truncate">Store: ${escapeHtml(m.store)} • Assessor: ${escapeHtml(m.assessor)}</span>
-                        </div>
-                        <span class="shrink-0 px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">${escapeHtml(m.status)}</span>
-                    </div>
-                `).join('');
-            }
-
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function closeHoDuplicateConfirmModal() {
-            const modal = document.getElementById('hoDuplicateConfirmModal');
-            if (modal) modal.classList.add('hidden');
-            pendingHoDuplicatePayload = null;
-            pendingHoDuplicateSnapshot = null;
-        }
-
-        function proceedConfirmedHoDuplicateSubmit() {
-            if (!pendingHoDuplicatePayload || !pendingHoDuplicateSnapshot) return;
-
-            const hoNameEl = document.getElementById('hoTrainerConfirmName');
-            const hoReasonEl = document.getElementById('hoTrainerConfirmReason');
-            const hoAckEl = document.getElementById('hoTrainerAckCheckbox');
-
-            const hoName = hoNameEl ? hoNameEl.value.trim() : "";
-            const hoReason = hoReasonEl ? hoReasonEl.value.trim() : "";
-            const hoAck = hoAckEl ? hoAckEl.checked : false;
-
-            if (!hoName) {
-                alert("⚠️ Wajib mengisi Nama Trainer HO yang mengonfirmasi!");
-                if (hoNameEl) hoNameEl.focus();
-                return;
-            }
-            if (!hoReason) {
-                alert("⚠️ Wajib mengisi alasan/catatan persetujuan dari Trainer HO!");
-                if (hoReasonEl) hoReasonEl.focus();
-                return;
-            }
-            if (!hoAck) {
-                alert("⚠️ Wajib mencentang pernyataan konfirmasi Trainer HO sebelum mengirim!");
-                if (hoAckEl) hoAckEl.focus();
+            if (sameDayEmailDuplicates.length > 0 && !payload.hoConfirmedBy) {
+                openHoDuplicateConfirmModal(payload, sameDayEmailDuplicates);
                 return;
             }
 
-            const payloadToSend = {
-                ...pendingHoDuplicatePayload,
-                hoConfirmedBy: hoName,
-                hoConfirmationNote: hoReason,
-                anyComment: `${pendingHoDuplicatePayload.anyComment} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`
-            };
-            const snapshotToShow = {
-                ...pendingHoDuplicateSnapshot,
-                comment: payloadToSend.anyComment
-            };
-
-            const modal = document.getElementById('hoDuplicateConfirmModal');
-            if (modal) modal.classList.add('hidden');
-            pendingHoDuplicatePayload = null;
-            pendingHoDuplicateSnapshot = null;
-
-            executeAssessmentPost(payloadToSend, snapshotToShow);
+            executeAssessmentSubmission(payload);
         }
 
-        function executeAssessmentPost(payload, modalSnapshot) {
+        function executeAssessmentSubmission(payload) {
             if (isSubmitting) return;
             isSubmitting = true;
 
-            const submitButton = document.getElementById('submitBtn');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.classList.add('pointer-events-none');
-                submitButton.dataset.originalText = submitButton.dataset.originalText || submitButton.innerHTML;
-                submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim...';
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan &amp; Mengunggah Foto 720p...</span>`;
             }
-            startFetchGauge("Mengirim hasil evaluasi EMS...", `Mengirim data ${modalSnapshot.name} (${modalSnapshot.topic} — Skor ${modalSnapshot.score}) ke database`);
+
+            const photoObj = modulePhotos[payload.module] || {};
+            const summarySnapshot = {
+                staffName: payload.staffName,
+                store: payload.store,
+                module: payload.module,
+                date: payload.date,
+                assessor: payload.assessor,
+                score: payload.score,
+                coachingNote: payload.coachingNote,
+                photoBase64: payload.photoBase64,
+                photoWidth: photoObj.width || 1280,
+                photoHeight: photoObj.height || 720,
+                photoSizeKB: photoObj.sizeKB || "-"
+            };
 
             fetch(WEB_APP_URL, {
                 method: "POST",
@@ -4091,187 +4120,22 @@
                 body: JSON.stringify(payload)
             })
             .then(() => {
-                setTimeout(() => {
-                    isSubmitting = false;
-                    if (submitButton) {
-                        submitButton.disabled = false;
-                        submitButton.classList.remove('pointer-events-none');
-                        if (submitButton.dataset.originalText) {
-                            submitButton.innerHTML = submitButton.dataset.originalText;
-                        }
-                    }
-                    finishFetchGauge(true, "Evaluasi terkirim ke Google Sheets");
-                    openSubmitConfirmModal(modalSnapshot);
-                }, 600);
-            })
-            .catch(error => {
-                console.error("Error:", error);
                 isSubmitting = false;
-                if (submitButton) {
-                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
-                    submitButton.classList.remove('pointer-events-none');
-                    if (submitButton.dataset.originalText) submitButton.innerHTML = submitButton.dataset.originalText;
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalBtnHtml;
                 }
-                finishFetchGauge(false);
-                alert("Gagal mengirim permintaan ke database. Periksa koneksi internet Anda.");
+                toggleSubmitButtonState();
+                openSubmitConfirmModal(summarySnapshot);
+            })
+            .catch(err => {
+                console.error("Submit error:", err);
+                isSubmitting = false;
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+                toggleSubmitButtonState();
+                alert("Gagal mengirim evaluasi ke database. Periksa koneksi internet Anda lalu coba lagi.");
             });
-        }
-
-        function submitAssessment() {
-            if (isSubmitting) return;
-            const submitButton = document.getElementById('submitBtn');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.classList.add('pointer-events-none');
-            }
-
-            const releaseEarlyLock = () => {
-                if (submitButton) {
-                    submitButton.disabled = !document.getElementById('tncCheckbox').checked;
-                    submitButton.classList.remove('pointer-events-none');
-                }
-            };
-
-            if (!selectedStaffProfile) {
-                alert("⚠️ PERINGATAN: Nama Peserta tidak valid atau belum dipilih dari daftar Master!");
-                releaseEarlyLock();
-                document.getElementById('staffInput').focus();
-                return;
-            }
-
-            if (isModuleLockedForCurrentStaff(selectedEmsModule)) {
-                alert(`⚠️ PERINGATAN: Modul "${selectedEmsModule}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama dan terkunci.`);
-                releaseEarlyLock();
-                return;
-            }
-
-            if (!selectedEmsModule) {
-                alert("⚠️ PERINGATAN: Silakan pilih salah satu Module / Topic terlebih dahulu!");
-                releaseEarlyLock();
-                return;
-            }
-            const topic = selectedEmsModule;
-
-            const assessorVal = document.getElementById('assessorInput').value.trim();
-            if (!assessorVal) {
-                alert("⚠️ PERINGATAN: Nama Assessor / Trainer wajib diisi!");
-                releaseEarlyLock();
-                document.getElementById('assessorInput').focus();
-                return;
-            }
-
-            const submitDate = document.getElementById('dateInput').value;
-            if (!submitDate) {
-                alert("⚠️ PERINGATAN: Silakan pilih Tanggal Kegiatan terlebih dahulu!");
-                releaseEarlyLock();
-                document.getElementById('dateInput').focus();
-                return;
-            }
-
-            const scoreRaw = document.getElementById('scoreSelect').value;
-            if (!scoreRaw) {
-                alert("⚠️ PERINGATAN: Silakan pilih Score (10 - 100) terlebih dahulu!");
-                releaseEarlyLock();
-                document.getElementById('scoreSelect').focus();
-                return;
-            }
-            const scoreVal = parseInt(scoreRaw, 10);
-
-            const attachedPhoto = modulePhotos[topic] || null;
-            if (!attachedPhoto || !attachedPhoto.base64) {
-                alert(`⚠️ PERINGATAN: Foto dokumentasi untuk module ${topic} wajib diunggah sebelum submit!`);
-                releaseEarlyLock();
-                const photoInput = document.getElementById(`camInput_${getModuleDomKey(topic)}`);
-                if (photoInput) photoInput.focus();
-                return;
-            }
-
-            const coachingNoteInput = document.getElementById('coachingNoteInput');
-            const coachingNote = coachingNoteInput ? coachingNoteInput.value.trim() : "";
-            if (!coachingNote) {
-                alert("⚠️ PERINGATAN: Any Comment wajib diisi sebelum submit!");
-                releaseEarlyLock();
-                if (coachingNoteInput) coachingNoteInput.focus();
-                return;
-            }
-
-            const participantEmail = String(selectedStaffProfile.email || "").trim();
-            if (!participantEmail) {
-                alert("⚠️ PERINGATAN: Email SEED peserta tidak ditemukan di Master Karyawan. Periksa data Master Karyawan sebelum submit.");
-                releaseEarlyLock();
-                document.getElementById('staffInput').focus();
-                return;
-            }
-
-            const tncChecked = document.getElementById('tncCheckbox').checked;
-            if (!tncChecked) {
-                alert("⚠️ PERINGATAN: Anda wajib mencentang persetujuan 'Saya memahami TnC ini' sebelum menyimpan data!");
-                releaseEarlyLock();
-                document.getElementById('tncCheckbox').focus();
-                return;
-            }
-
-            const monthStr = submitDate.slice(0, 7);
-            const submissionId = (typeof crypto !== "undefined" && crypto.randomUUID)
-                ? crypto.randomUUID()
-                : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-
-            const payload = {
-                submissionId: submissionId,
-                timestamp: new Date().toISOString(),
-                store: selectedStaffProfile.store,
-                trainerName: assessorVal,
-                participantsName: selectedStaffProfile.name,
-                email: participantEmail,
-                participantsSalesCoach: participantEmail,
-                topic: topic,
-                month: monthStr,
-                date: submitDate,
-                score: scoreVal,
-                anyComment: coachingNote,
-                photoBase64: attachedPhoto ? attachedPhoto.base64 : "",
-                photoFileName: attachedPhoto ? attachedPhoto.fileName : ""
-            };
-
-            const modalSnapshot = {
-                name: selectedStaffProfile.name,
-                store: selectedStaffProfile.store,
-                topic: topic,
-                date: submitDate,
-                score: scoreVal,
-                assessor: assessorVal,
-                comment: coachingNote,
-                photoBase64: attachedPhoto.base64,
-                photoMeta: `JPEG ${attachedPhoto.width}×${attachedPhoto.height}px (${attachedPhoto.sizeKB} KB)`
-            };
-
-            const sameDaySameEmailMatches = findSameDaySameEmailHistory(participantEmail, submitDate);
-            if (sameDaySameEmailMatches.length > 0) {
-                releaseEarlyLock();
-                openHoDuplicateConfirmModal(participantEmail, submitDate, sameDaySameEmailMatches, payload, modalSnapshot);
-                return;
-            }
-
-            executeAssessmentPost(payload, modalSnapshot);
-        }
-
-        function extractDriveFileId(url) {
-            if (!url) return "";
-            const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
-            if (m1 && m1[1]) return m1[1];
-            const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
-            if (m2 && m2[1]) return m2[1];
-            return "";
-        }
-
-        function getPhotoDisplaySrc(url) {
-            if (!url) return "";
-            if (url.startsWith("data:image/")) return url;
-            const fileId = extractDriveFileId(url);
-            if (fileId) {
-                return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
-            }
-            return url;
         }
 
         function populateGalleryFilters() {
@@ -4283,103 +4147,38 @@
                 ...masterEmployees.map(e => e[1]).filter(Boolean),
                 ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
             ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+
             storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
-                stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtmlAttr(s)}</option>`).join('');
-            if ([...storeSel.options].some(o => o.value === prev)) {
-                storeSel.value = prev;
-            }
+                stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
+            if ([...storeSel.options].some(o => o.value === prev)) storeSel.value = prev;
         }
 
         function resetGalleryFilters() {
-            const m = document.getElementById('galFilterMonth');
-            const t = document.getElementById('galFilterTopic');
-            const s = document.getElementById('galFilterStore');
-            const o = document.getElementById('galSortOrder');
-            const q = document.getElementById('galSearchInput');
-            if (m) m.value = "ALL";
-            if (t) t.value = "ALL";
-            if (s) s.value = "ALL";
-            if (o) o.value = "NEWEST";
-            if (q) q.value = "";
+            document.getElementById('galFilterMonth').value = "ALL";
+            document.getElementById('galFilterTopic').value = "ALL";
+            document.getElementById('galFilterStore').value = "ALL";
+            document.getElementById('galSortOrder').value = "NEWEST";
+            document.getElementById('galSearchInput').value = "";
             renderPhotoGallery();
         }
 
-        function parseGallerySortTime(item) {
-            if (item.timestamp && item.timestamp !== "-") {
-                const ts = Date.parse(item.timestamp);
-                if (!isNaN(ts)) return ts;
+        function convertGoogleDriveUrl(url) {
+            if (!url) return "";
+            const str = String(url).trim();
+            if (str.startsWith("data:image/")) return str;
+
+            let fileId = "";
+            const m1 = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            const m3 = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (m1 && m1[1]) fileId = m1[1];
+            else if (m2 && m2[1]) fileId = m2[1];
+            else if (m3 && m3[1]) fileId = m3[1];
+
+            if (fileId) {
+                return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
             }
-            if (item.fullDate && /^\d{4}-\d{2}-\d{2}$/.test(item.fullDate)) {
-                const [y, m, d] = item.fullDate.split("-").map(Number);
-                return new Date(y, m - 1, d).getTime();
-            }
-            return 0;
-        }
-
-        function buildGalleryItems() {
-            const items = [];
-
-            Object.keys(modulePhotos).forEach((modName, idx) => {
-                const p = modulePhotos[modName];
-                if (p && p.base64) {
-                    const today = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
-                    items.push({
-                        name: (selectedStaffProfile && selectedStaffProfile.name) || document.getElementById('staffInput').value.trim() || "Peserta Sesi Ini",
-                        store: (selectedStaffProfile && selectedStaffProfile.store) || "-",
-                        assessor: (document.getElementById('assessorInput') && document.getElementById('assessorInput').value.trim()) || "-",
-                        topic: modName,
-                        dateStr: today.slice(0, 7),
-                        fullDate: today,
-                        timestamp: new Date(Date.now() + idx).toISOString(),
-                        score: (document.getElementById('scoreSelect') && document.getElementById('scoreSelect').value) || "-",
-                        note: (document.getElementById('coachingNoteInput') && document.getElementById('coachingNoteInput').value.trim()) || "Foto lokal belum di-submit",
-                        src: p.base64,
-                        driveUrl: "",
-                        isLocalDraft: true
-                    });
-                }
-            });
-
-            submitHistoryData.forEach((h, rowIdx) => {
-                if (h.photoUrl && h.photoUrl !== "-" && !h.photoUrl.toLowerCase().startsWith("gagal")) {
-                    items.push({
-                        name: h.name || "-",
-                        store: h.store || "-",
-                        assessor: h.assessor || "-",
-                        topic: h.topic || "-",
-                        dateStr: h.dateStr || "",
-                        fullDate: h.fullDate || "-",
-                        timestamp: h.timestamp || "-",
-                        _sheetRowIdx: rowIdx,
-                        score: h.score || "-",
-                        note: h.coachingNote || "-",
-                        src: getPhotoDisplaySrc(h.photoUrl),
-                        driveUrl: h.photoUrl,
-                        isLocalDraft: false
-                    });
-                }
-            });
-
-            return items;
-        }
-
-        function sortGalleryItems(items, sortOrder = "NEWEST") {
-            const isOldest = sortOrder === "OLDEST";
-            return [...items].sort((a, b) => {
-                if (a.isLocalDraft !== b.isLocalDraft) {
-                    if (!isOldest) return a.isLocalDraft ? -1 : 1;
-                    return a.isLocalDraft ? 1 : -1;
-                }
-
-                const dateCmp = String(a.fullDate || "").localeCompare(String(b.fullDate || ""));
-                if (dateCmp !== 0) return isOldest ? dateCmp : -dateCmp;
-
-                const timeDiff = parseGallerySortTime(a) - parseGallerySortTime(b);
-                if (timeDiff !== 0) return isOldest ? timeDiff : -timeDiff;
-
-                const rowDiff = (a._sheetRowIdx ?? 0) - (b._sheetRowIdx ?? 0);
-                return isOldest ? rowDiff : -rowDiff;
-            });
+            return str;
         }
 
         function renderPhotoGallery() {
@@ -4387,92 +4186,140 @@
             const badge = document.getElementById('galleryCountBadge');
             if (!grid) return;
 
-            const selMonth = (document.getElementById('galFilterMonth') && document.getElementById('galFilterMonth').value) || "ALL";
-            const selTopic = (document.getElementById('galFilterTopic') && document.getElementById('galFilterTopic').value) || "ALL";
-            const selStore = (document.getElementById('galFilterStore') && document.getElementById('galFilterStore').value) || "ALL";
+            const selMonth = document.getElementById('galFilterMonth').value;
+            const selTopic = document.getElementById('galFilterTopic').value;
+            const selStore = document.getElementById('galFilterStore').value;
             const sortOrder = (document.getElementById('galSortOrder') && document.getElementById('galSortOrder').value) || "NEWEST";
-            const query = ((document.getElementById('galSearchInput') && document.getElementById('galSearchInput').value) || "").trim().toLowerCase();
+            const q = document.getElementById('galSearchInput').value.trim().toLowerCase();
 
-            const filtered = sortGalleryItems(
-                buildGalleryItems().filter(item => {
-                    const mOk = selMonth === "ALL" || item.dateStr === selMonth || item.isLocalDraft;
-                    const tOk = selTopic === "ALL" || item.topic.toLowerCase() === selTopic.toLowerCase();
-                    const sOk = selStore === "ALL" || item.store.toLowerCase() === selStore.toLowerCase() || item.isLocalDraft;
-                    const qOk = !query ||
-                        item.name.toLowerCase().includes(query) ||
-                        item.assessor.toLowerCase().includes(query) ||
-                        item.store.toLowerCase().includes(query);
-                    return mOk && tOk && sOk && qOk;
-                }),
-                sortOrder
-            );
+            const items = [];
+
+            Object.keys(modulePhotos).forEach(modName => {
+                const p = modulePhotos[modName];
+                if (p && p.base64) {
+                    items.push({
+                        imgSrc: p.base64,
+                        driveUrl: "",
+                        topic: modName,
+                        name: (selectedStaffProfile && selectedStaffProfile.name) || "Sesi Saat Ini (Draft)",
+                        store: (selectedStaffProfile && selectedStaffProfile.store) || "-",
+                        assessor: (document.getElementById('assessorInput') && document.getElementById('assessorInput').value) || "-",
+                        date: (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO(),
+                        month: ((document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO()).slice(0, 7),
+                        score: (document.getElementById('scoreSelect') && document.getElementById('scoreSelect').value) || "-",
+                        note: (document.getElementById('coachingNoteInput') && document.getElementById('coachingNoteInput').value) || "Foto 720p siap diunggah",
+                        isDraft: true
+                    });
+                }
+            });
+
+            submitHistoryData.forEach(h => {
+                if (h.photoUrl && String(h.photoUrl).trim() !== "") {
+                    const converted = convertGoogleDriveUrl(h.photoUrl);
+                    items.push({
+                        imgSrc: converted,
+                        driveUrl: h.photoUrl,
+                        topic: h.topic,
+                        name: h.name,
+                        store: h.store,
+                        assessor: h.assessor,
+                        date: h.fullDate,
+                        month: h.dateStr,
+                        score: h.score,
+                        note: h.coachingNote || "-",
+                        isDraft: false
+                    });
+                }
+            });
+
+            const filtered = items.filter(it => {
+                const mOk = selMonth === "ALL" || it.month === selMonth;
+                const tOk = selTopic === "ALL" || it.topic.toLowerCase() === selTopic.toLowerCase();
+                const sOk = selStore === "ALL" || it.store.toLowerCase() === selStore.toLowerCase();
+                const qOk = !q ||
+                    it.name.toLowerCase().includes(q) ||
+                    it.assessor.toLowerCase().includes(q) ||
+                    it.store.toLowerCase().includes(q) ||
+                    it.topic.toLowerCase().includes(q);
+                return mOk && tOk && sOk && qOk;
+            });
+
+            filtered.sort((a, b) => {
+                if (a.isDraft && !b.isDraft) return -1;
+                if (!a.isDraft && b.isDraft) return 1;
+                const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+                return sortOrder === "OLDEST" ? cmp : -cmp;
+            });
 
             if (badge) badge.innerText = `${filtered.length} Foto`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-[#FFFDF8] border border-purple-200 rounded-2xl p-8 text-center space-y-2">
+                    <div class="col-span-full bg-[#FFFDF8] border border-purple-200/80 rounded-2xl p-8 text-center space-y-2">
                         <i class="fa-solid fa-images text-3xl text-purple-300"></i>
-                        <p class="text-xs font-bold text-stone-700">Belum ada foto dokumentasi untuk filter ini</p>
-                        <p class="text-[11px] text-stone-400">Ambil foto sesi pada kartu Module di tab Input &amp; Profiling atau pastikan kolom Photo URL di Google Sheet terisi.</p>
+                        <p class="text-xs font-bold text-stone-600">Belum ada foto dokumentasi pada filter ini.</p>
+                        <p class="text-[11px] text-stone-400">Ambil foto pada tab Input &amp; Profiling atau pastikan kolom URL Foto di Google Sheets terisi.</p>
                     </div>
                 `;
                 return;
             }
 
-            grid.innerHTML = filtered.map((item, idx) => `
-                <div onclick="openPhotoLightbox(${idx})" data-gallery-idx="${idx}" class="gallery-item bg-[#FFFDF8] border border-purple-200/80 hover:border-teal-500 rounded-2xl overflow-hidden shadow-md shadow-purple-200/20 transition cursor-pointer group flex flex-col justify-between">
-                    <div class="relative h-48 bg-[#FAF5FF] overflow-hidden">
-                        <img src="${escapeHtmlAttr(item.src)}" alt="${escapeHtmlAttr(item.topic)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#FFFDF7]/95 backdrop-blur-xs text-purple-800 border border-purple-200 text-[10px] font-extrabold shadow-2xs">
-                            ${escapeHtmlAttr(item.topic)}
-                        </span>
-                        ${item.isLocalDraft
-                            ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold">Draft Sesi</span>`
-                            : `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-teal-800/85 text-white text-[10px] font-bold">Skor: ${escapeHtmlAttr(item.score)}</span>`
-                        }
-                    </div>
-                    <div class="p-3.5 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs font-extrabold text-stone-800 truncate">${escapeHtmlAttr(item.name)}</div>
-                            <span class="text-[10px] text-stone-400 shrink-0">${escapeHtmlAttr(item.fullDate)}</span>
-                        </div>
-                        <div class="text-[10px] text-teal-800 font-semibold truncate">
-                            <i class="fa-solid fa-store mr-1"></i>${escapeHtmlAttr(item.store)} • Assessor: ${escapeHtmlAttr(item.assessor)}
-                        </div>
-                        <p class="text-[11px] text-stone-500 italic line-clamp-2 pt-1 border-t border-purple-100">${escapeHtmlAttr(item.note)}</p>
-                    </div>
-                </div>
-            `).join('');
+            grid.innerHTML = filtered.map((it, idx) => {
+                const numScore = parseInt(it.score, 10);
+                const scoreCls = !isNaN(numScore)
+                    ? (numScore >= 80 ? "bg-teal-100 text-teal-900 border-teal-300" : "bg-purple-100 text-purple-900 border-purple-300")
+                    : "bg-amber-100 text-amber-900 border-amber-300";
 
-            window._latestGalleryItems = filtered;
+                return `
+                    <div onclick="openPhotoLightbox(${idx})" class="group cursor-pointer bg-[#FFFDF8] border border-purple-200/90 hover:border-teal-500 rounded-2xl overflow-hidden shadow-md shadow-purple-200/25 transition flex flex-col justify-between">
+                        <div class="relative h-48 bg-stone-900 overflow-hidden">
+                            <img src="${escapeHtmlAttr(it.imgSrc)}" alt="${escapeHtmlAttr(it.topic)}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'h-full flex flex-col items-center justify-center text-stone-400 text-[11px] p-4 text-center\\'><i class=\\'fa-solid fa-image-slash text-xl mb-1\\'></i><span>Preview tidak dapat dimuat langsung.<br/>Klik kartu untuk buka link Drive.</span></div>';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-purple-900/85 text-white text-[10px] font-bold backdrop-blur-xs">
+                                ${escapeHtml(it.topic)}
+                            </span>
+                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ${scoreCls}">
+                                Skor: ${escapeHtml(it.score)}
+                            </span>
+                            ${it.isDraft ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-teal-600 text-white text-[9px] font-extrabold uppercase">Draft Sesi Ini</span>` : ''}
+                        </div>
+                        <div class="p-3.5 space-y-1.5 text-xs">
+                            <div class="font-extrabold text-stone-800 truncate">${escapeHtml(it.name)}</div>
+                            <div class="text-[11px] text-teal-800 font-semibold truncate"><i class="fa-solid fa-store mr-1 text-teal-600"></i>${escapeHtml(it.store)}</div>
+                            <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-purple-100">
+                                <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(it.date)}</span>
+                                <span class="truncate max-w-[130px]">Trainer: ${escapeHtml(it.assessor)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            window.__currentGalleryItems = filtered;
         }
 
         function openPhotoLightbox(idx) {
-            const list = window._latestGalleryItems || [];
-            const item = list[idx];
-            if (!item) return;
+            const list = window.__currentGalleryItems || [];
+            const it = list[idx];
+            if (!it) return;
 
-            const modal = document.getElementById('photoLightboxModal');
-            document.getElementById('lightboxTitle').innerText = `${escapeHtml(item.name)} — ${escapeHtml(item.topic)}`;
-            document.getElementById('lightboxSubtitle').innerText = `${escapeHtml(item.store)} • Assessor: ${escapeHtml(item.assessor)} • Tanggal: ${escapeHtml(item.fullDate)} • Skor: ${escapeHtml(item.score)}`;
-            document.getElementById('lightboxImage').src = item.src;
-            document.getElementById('lightboxNote').innerText = item.note || "-";
+            document.getElementById('lightboxTitle').innerText = `${it.name} — ${it.topic}`;
+            document.getElementById('lightboxSubtitle').innerText = `${it.store} • Tanggal: ${it.date} • Skor: ${it.score} • Trainer: ${it.assessor}`;
+            document.getElementById('lightboxImage').src = it.imgSrc;
+            document.getElementById('lightboxNote').innerText = it.note || "-";
 
-            const driveLink = document.getElementById('lightboxDriveLink');
-            if (item.driveUrl && item.driveUrl.startsWith("http")) {
-                driveLink.href = item.driveUrl;
-                driveLink.classList.remove('hidden');
+            const driveBtn = document.getElementById('lightboxDriveLink');
+            if (it.driveUrl && it.driveUrl.startsWith("http")) {
+                driveBtn.href = it.driveUrl;
+                driveBtn.classList.remove('hidden');
             } else {
-                driveLink.classList.add('hidden');
+                driveBtn.classList.add('hidden');
             }
 
-            modal.classList.remove('hidden');
+            document.getElementById('photoLightboxModal').classList.remove('hidden');
         }
 
         function closePhotoLightbox() {
-            const modal = document.getElementById('photoLightboxModal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('photoLightboxModal').classList.add('hidden');
         }
     </script>
 </body>
