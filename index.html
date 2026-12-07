@@ -56,6 +56,9 @@
 </head>
 <body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-dvh pb-24 md:pb-16 selection:bg-teal-600 selection:text-white transition-opacity duration-500" id="mainBody">
 
+    <!-- TOAST NOTIFIKASI SINGKAT -->
+    <div id="emsToastContainer" class="fixed top-4 right-4 z-[130] flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
     <!-- HEADER -->
     <header class="bg-[#FFFDF8]/92 backdrop-blur-lg border-b border-purple-200/80 sticky top-0 z-40 shadow-sm shadow-purple-200/35">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex justify-between items-center gap-2.5">
@@ -348,7 +351,7 @@
                 <div id="moduleLockBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-lock text-amber-600"></i>
-                        <span id="moduleLockBannerText">Peserta ini sudah memiliki catatan evaluasi pada tanggal yang sama.</span>
+                        <span id="moduleLockBannerText">Modul yang sudah tercatat pada tanggal yang sama dikunci (modul lain tetap dapat dipilih).</span>
                     </div>
                     <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-extrabold text-[10px] shrink-0">Terkunci</span>
                 </div>
@@ -1093,94 +1096,6 @@
         </section>
     </main>
 
-    <!-- MODAL KONFIRMASI SUBMIT MODERN -->
-    <div id="submitConfirmModal" class="hidden fixed inset-0 z-[110] bg-stone-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeSubmitConfirmModal()">
-        <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 max-h-[92dvh] flex flex-col" onclick="event.stopPropagation()">
-            <div class="px-5 py-4 bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-100 block">Evaluasi EMS Terkirim</span>
-                        <h3 class="text-sm sm:text-base font-extrabold leading-tight">Ringkasan Penilaian Sesi</h3>
-                    </div>
-                </div>
-                <button type="button" onclick="closeSubmitConfirmModal()" aria-label="Tutup modal" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-
-            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
-                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF5FF] to-[#F0FDFA] border border-purple-200/80">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Status Kompetensi</span>
-                        <span id="confirmModalStatusBadge" class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300">
-                            <i class="fa-solid fa-award"></i> PASSED
-                        </span>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Skor Evaluasi</span>
-                        <span id="confirmModalScore" class="text-2xl font-extrabold text-purple-900">100</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5 bg-[#FFFDF7] border border-purple-100 rounded-2xl p-3.5">
-                    <div class="col-span-2 sm:col-span-1">
-                        <span class="text-[10px] text-stone-400 block">Nama Peserta</span>
-                        <strong id="confirmModalName" class="text-stone-900 text-xs font-extrabold block truncate">-</strong>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1">
-                        <span class="text-[10px] text-stone-400 block">Toko (Store)</span>
-                        <strong id="confirmModalStore" class="text-teal-800 text-xs font-bold block truncate">-</strong>
-                    </div>
-                    <div>
-                        <span class="text-[10px] text-stone-400 block">Topic / Module</span>
-                        <strong id="confirmModalModule" class="text-purple-800 text-xs font-bold block">-</strong>
-                    </div>
-                    <div>
-                        <span class="text-[10px] text-stone-400 block">Tanggal Kegiatan</span>
-                        <strong id="confirmModalDate" class="text-stone-800 text-xs font-bold block">-</strong>
-                    </div>
-                    <div class="col-span-2">
-                        <span class="text-[10px] text-stone-400 block">Assessor / Trainer</span>
-                        <strong id="confirmModalAssessor" class="text-stone-800 text-xs font-semibold block">-</strong>
-                    </div>
-                    <div class="col-span-2 pt-1.5 border-t border-purple-100">
-                        <span class="text-[10px] text-stone-400 block">Any Comment</span>
-                        <p id="confirmModalComment" class="text-stone-700 italic text-[11px] mt-0.5">-</p>
-                    </div>
-                </div>
-
-                <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-stone-700"><i class="fa-solid fa-image text-teal-600 mr-1"></i> Dokumentasi Foto Sesi (JPEG 720p)</span>
-                        <span id="confirmModalPhotoMeta" class="text-[10px] font-semibold text-teal-700">720p Ready</span>
-                    </div>
-                    <div class="rounded-2xl overflow-hidden border border-purple-200 bg-stone-900 max-h-48 flex items-center justify-center">
-                        <img id="confirmModalPhotoPreview" src="" alt="Preview Foto 720p" class="w-full max-h-48 object-cover">
-                    </div>
-                </div>
-
-                <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-[11px] text-amber-900 leading-relaxed flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
-                    <span>Data telah dikirim ke Google Sheets. Gunakan tombol <strong>Refresh &amp; Verifikasi</strong> untuk memastikan baris terbaru sudah masuk ke riwayat dan dashboard.</span>
-                </div>
-            </div>
-
-            <div class="p-4 bg-[#FAF5FF] border-t border-purple-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
-                <button type="button" onclick="confirmModalRefreshAndVerify()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-arrows-rotate"></i>
-                    <span>Refresh &amp; Verifikasi</span>
-                </button>
-                <button type="button" onclick="confirmModalResetForNextParticipant()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7E22CE] hover:from-[#7E22CE] hover:to-[#6B21A8] active:scale-95 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-user-plus"></i>
-                    <span>Input Peserta Lain</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- ACTION SHEET PILIH SUMBER FOTO -->
     <div id="photoSourceActionSheet" class="hidden fixed inset-0 z-[115] bg-stone-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closePhotoSourceSheet()">
         <div class="animate-pop-in bg-[#FFFDF8] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-purple-200 p-5 space-y-4" onclick="event.stopPropagation()">
@@ -1245,10 +1160,10 @@
                 <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1">
                     <div class="font-extrabold text-xs flex items-center gap-1.5 text-rose-800">
                         <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>Submit Ulang Diblokir Otomatis</span>
+                        <span>Modul yang Sama di Tanggal yang Sama Diblokir</span>
                     </div>
                     <p class="text-[11px] leading-relaxed text-rose-900">
-                        Peserta dengan email <strong id="hoDupEmailLabel" class="underline">-</strong> sudah memiliki catatan riwayat EMS pada tanggal <strong id="hoDupDateLabel">-</strong>. Pengiriman ulang otomatis ditahan sampai mendapat persetujuan &amp; konfirmasi <strong>Trainer HO</strong>.
+                        Peserta dengan email <strong id="hoDupEmailLabel" class="underline">-</strong> sudah memiliki catatan untuk modul <strong id="hoDupModuleLabel" class="underline">-</strong> pada tanggal <strong id="hoDupDateLabel">-</strong>. Penguncian hanya berlaku untuk modul yang sama di hari yang sama; pengiriman ulang ditahan sampai mendapat konfirmasi <strong>Trainer HO</strong>.
                     </p>
                 </div>
 
@@ -1497,6 +1412,7 @@
         let gaugePercent = 0;
         let isFetching = false;
         let isSubmitting = false;
+        const recentSubmittedFingerprints = new Set();
 
         function getLocalDateISO(date = new Date()) {
             const y = date.getFullYear();
@@ -3704,18 +3620,23 @@
             const emp = masterEmployees.find(e => getEmpName(e).toLowerCase() === staffName.toLowerCase());
 
             if (emp) {
+                const rawCols = emp.map(v => (v !== undefined && v !== null ? String(v).trim() : ""));
+                const detectedEmail = rawCols.find(v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (rawCols[4] && rawCols[4].includes("@") ? rawCols[4] : "-");
+                const detectedExp = rawCols.find(v => /(tahun|bulan|hari|year|month|day)/i.test(v)) || rawCols[7] || "-";
+                const detectedPos = rawCols[6] && !rawCols[6].includes("@") && !/(tahun|bulan|hari)/i.test(rawCols[6]) ? rawCols[6] : "-";
+
                 selectedStaffProfile = {
                     name: getEmpName(emp),
-                    store: emp[1] ? String(emp[1]).trim() : "-",
-                    nik: emp[3] ? String(emp[3]).trim() : "-",
-                    email: emp[4] ? String(emp[4]).trim() : "-",
-                    joinDate: emp[5] ? String(emp[5]).trim() : "-",
-                    position: emp[6] ? String(emp[6]).trim() : "-",
-                    exp: emp[7] ? String(emp[7]).trim() : "-",
-                    am: emp[8] ? String(emp[8]).trim() : "-",
-                    trainerHo: emp[10] ? String(emp[10]).trim() : "-",
-                    subRegion: emp[11] ? String(emp[11]).trim() : "-",
-                    region: emp[12] ? String(emp[12]).trim() : "-"
+                    store: rawCols[1] || "-",
+                    nik: rawCols[3] || "-",
+                    email: detectedEmail,
+                    joinDate: rawCols[5] || "-",
+                    position: detectedPos,
+                    exp: detectedExp,
+                    am: rawCols[8] || "-",
+                    trainerHo: rawCols[10] || "-",
+                    subRegion: rawCols[11] || "-",
+                    region: rawCols[12] || "-"
                 };
 
                 document.getElementById('pStore').innerText = selectedStaffProfile.store;
@@ -3757,11 +3678,11 @@
                 return;
             }
 
-            const sameDayTopics = [...lockedModulesForStaff].join(', ');
+            const sameDayTopics = [...lockedModulesForStaff].map(t => normalizeTopicName(t)).join(', ');
             const hoName = selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-"
                 ? selectedStaffProfile.trainerHo
                 : "Trainer HO";
-            bannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki modul (<strong>${escapeHtml(sameDayTopics)}</strong>) pada tanggal <strong>${escapeHtml(targetDate)}</strong> — modul tersebut dikunci untuk hari ini. Silakan <strong>contact Trainer HO</strong> (<strong>${escapeHtml(hoName)}</strong>) jika perlu tindak lanjut/pengecualian.`;
+            bannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki catatan modul <strong>${escapeHtml(sameDayTopics)}</strong> pada tanggal <strong>${escapeHtml(targetDate)}</strong> — penguncian hanya berlaku untuk <strong>modul yang sama</strong> di tanggal tersebut (modul lain tetap dapat dipilih). Hubungi <strong>Trainer HO</strong> (<strong>${escapeHtml(hoName)}</strong>) jika perlu pengecualian.`;
             banner.classList.remove('hidden');
         }
 
@@ -3841,8 +3762,58 @@
             }
         }
 
-        let lastSubmittedSummary = null;
         let pendingHoDuplicatePayload = null;
+
+        function showEmsToast(message, type = "success") {
+            const container = document.getElementById('emsToastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const isSuccess = type === "success";
+            toast.className = `animate-pop-in pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 ${
+                isSuccess
+                    ? "bg-gradient-to-r from-[#7E22CE] to-[#0D9488] text-white border-teal-300/60"
+                    : "bg-rose-600 text-white border-rose-300"
+            }`;
+            toast.innerHTML = `
+                <i class="fa-solid ${isSuccess ? 'fa-circle-check text-teal-200' : 'fa-circle-exclamation'} text-base shrink-0"></i>
+                <span class="leading-snug">${escapeHtml(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-6px)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function resetFormAfterSubmit(submittedModule) {
+            if (submittedModule) {
+                removeModulePhoto(submittedModule);
+            }
+            const staffInput = document.getElementById('staffInput');
+            const clearBtn = document.getElementById('clearStaffBtn');
+            const profileCard = document.getElementById('profileCard');
+            const scoreSelect = document.getElementById('scoreSelect');
+            const noteInput = document.getElementById('coachingNoteInput');
+            const tncCb = document.getElementById('tncCheckbox');
+
+            if (staffInput) staffInput.value = "";
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (profileCard) profileCard.classList.add('hidden');
+            selectedStaffProfile = null;
+            lockedModulesForStaff.clear();
+            updateModuleLockBanner();
+
+            selectedEmsModule = "";
+            refreshModuleCardsState();
+
+            if (scoreSelect) scoreSelect.value = "";
+            updateScoreBadge();
+            if (noteInput) noteInput.value = "";
+            if (tncCb) tncCb.checked = false;
+            toggleSubmitButtonState();
+        }
 
         function closeHoDuplicateConfirmModal() {
             const modal = document.getElementById('hoDuplicateConfirmModal');
@@ -3853,6 +3824,7 @@
         function openHoDuplicateConfirmModal(payload, duplicateRecords) {
             pendingHoDuplicatePayload = payload;
             const emailEl = document.getElementById('hoDupEmailLabel');
+            const moduleEl = document.getElementById('hoDupModuleLabel');
             const dateEl = document.getElementById('hoDupDateLabel');
             const listEl = document.getElementById('hoDupHistoryList');
             const hoNameInput = document.getElementById('hoTrainerConfirmName');
@@ -3860,6 +3832,7 @@
             const ackCb = document.getElementById('hoTrainerAckCheckbox');
 
             if (emailEl) emailEl.innerText = payload.salesCoach || payload.staffName || "-";
+            if (moduleEl) moduleEl.innerText = normalizeTopicName(payload.module) || "-";
             if (dateEl) dateEl.innerText = payload.date || "-";
 
             if (hoNameInput) {
@@ -3912,107 +3885,17 @@
                 return;
             }
 
+            const mergedNote = `${pendingHoDuplicatePayload.anyComment || pendingHoDuplicatePayload.coachingNote} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`;
             const confirmedPayload = {
                 ...pendingHoDuplicatePayload,
                 hoConfirmedBy: hoName,
                 hoConfirmationReason: hoReason,
-                coachingNote: `${pendingHoDuplicatePayload.coachingNote} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`
+                anyComment: mergedNote,
+                coachingNote: mergedNote
             };
 
             closeHoDuplicateConfirmModal();
             executeAssessmentSubmission(confirmedPayload);
-        }
-
-        function openSubmitConfirmModal(summaryData) {
-            lastSubmittedSummary = summaryData;
-            const modal = document.getElementById('submitConfirmModal');
-            if (!modal) return;
-
-            const isPassed = Number(summaryData.score) >= 80;
-            const statusBadge = document.getElementById('confirmModalStatusBadge');
-            const scoreEl = document.getElementById('confirmModalScore');
-            const nameEl = document.getElementById('confirmModalName');
-            const storeEl = document.getElementById('confirmModalStore');
-            const moduleEl = document.getElementById('confirmModalModule');
-            const dateEl = document.getElementById('confirmModalDate');
-            const assessorEl = document.getElementById('confirmModalAssessor');
-            const commentEl = document.getElementById('confirmModalComment');
-            const photoImgEl = document.getElementById('confirmModalPhotoPreview');
-            const photoMetaEl = document.getElementById('confirmModalPhotoMeta');
-
-            if (statusBadge) {
-                statusBadge.innerHTML = isPassed
-                    ? '<i class="fa-solid fa-award"></i> PASSED (Skor 80+)'
-                    : '<i class="fa-solid fa-triangle-exclamation"></i> RETRAINING (&lt; 80)';
-                statusBadge.className = isPassed
-                    ? "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300"
-                    : "inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
-            }
-            if (scoreEl) scoreEl.innerText = summaryData.score;
-            if (nameEl) nameEl.innerText = summaryData.staffName;
-            if (storeEl) storeEl.innerText = summaryData.store;
-            if (moduleEl) moduleEl.innerText = summaryData.module;
-            if (dateEl) dateEl.innerText = summaryData.date;
-            if (assessorEl) assessorEl.innerText = summaryData.assessor;
-            if (commentEl) commentEl.innerText = summaryData.coachingNote;
-            if (photoImgEl) photoImgEl.src = summaryData.photoBase64;
-            if (photoMetaEl) {
-                photoMetaEl.innerText = `${summaryData.photoWidth}×${summaryData.photoHeight}px • ${summaryData.photoSizeKB} KB`;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeSubmitConfirmModal() {
-            const modal = document.getElementById('submitConfirmModal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function confirmModalRefreshAndVerify() {
-            closeSubmitConfirmModal();
-            if (lastSubmittedSummary && lastSubmittedSummary.date && /^\d{4}-\d{2}/.test(lastSubmittedSummary.date)) {
-                const ym = lastSubmittedSummary.date.slice(0, 7);
-                const filterBulanEl = document.getElementById('filterBulan');
-                if (filterBulanEl && [...filterBulanEl.options].some(o => o.value === ym)) {
-                    filterBulanEl.value = ym;
-                }
-            }
-            fetchDataFromSheet();
-        }
-
-        function confirmModalResetForNextParticipant() {
-            closeSubmitConfirmModal();
-            const submittedModule = lastSubmittedSummary ? lastSubmittedSummary.module : selectedEmsModule;
-            if (submittedModule) {
-                removeModulePhoto(submittedModule);
-            }
-            const staffInput = document.getElementById('staffInput');
-            const clearBtn = document.getElementById('clearStaffBtn');
-            const profileCard = document.getElementById('profileCard');
-            const scoreSelect = document.getElementById('scoreSelect');
-            const noteInput = document.getElementById('coachingNoteInput');
-            const tncCb = document.getElementById('tncCheckbox');
-
-            if (staffInput) staffInput.value = "";
-            if (clearBtn) clearBtn.classList.add('hidden');
-            if (profileCard) profileCard.classList.add('hidden');
-            selectedStaffProfile = null;
-            lockedModulesForStaff.clear();
-            updateModuleLockBanner();
-
-            selectedEmsModule = "";
-            refreshModuleCardsState();
-
-            if (scoreSelect) scoreSelect.value = "";
-            updateScoreBadge();
-            if (noteInput) noteInput.value = "";
-            if (tncCb) tncCb.checked = false;
-            toggleSubmitButtonState();
-
-            if (staffInput) {
-                staffInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                setTimeout(() => staffInput.focus(), 250);
-            }
         }
 
         function submitAssessment() {
@@ -4053,17 +3936,25 @@
             const scoreNum = parseInt(scoreVal, 10);
             const monthStr = date.slice(0, 7);
             const salesCoachEmail = selectedStaffProfile ? selectedStaffProfile.email : "-";
+            const submissionId = `EMS-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
             const payload = {
                 action: "submitAssessment",
+                submissionId: submissionId,
                 store: selectedStaffProfile ? selectedStaffProfile.store : "-",
+                trainerName: assessor,
                 assessor: assessor,
+                participantsName: staffName,
                 staffName: staffName,
+                email: salesCoachEmail,
+                participantsSalesCoach: salesCoachEmail,
                 salesCoach: salesCoachEmail,
+                topic: selectedEmsModule,
                 module: selectedEmsModule,
                 month: monthStr,
                 date: date,
                 score: scoreNum,
+                anyComment: coachingNote,
                 coachingNote: coachingNote,
                 photoBase64: photoObj.base64,
                 photoFileName: photoObj.fileName
@@ -4071,12 +3962,14 @@
 
             const normalizedEmail = String(salesCoachEmail || "").trim().toLowerCase();
             const normalizedName = String(staffName || "").trim().toLowerCase();
+            const normalizedModule = normalizeTopicName(selectedEmsModule).trim().toLowerCase();
             const sameDayEmailDuplicates = submitHistoryData.filter(item => {
                 const sameDate = item.fullDate === date;
                 const sameEmail = normalizedEmail && normalizedEmail !== "-" &&
                     String(item.salesCoach || "").trim().toLowerCase() === normalizedEmail;
                 const sameName = String(item.name || "").trim().toLowerCase() === normalizedName;
-                return sameDate && (sameEmail || sameName);
+                const sameModule = normalizeTopicName(item.topic).trim().toLowerCase() === normalizedModule;
+                return sameDate && (sameEmail || sameName) && sameModule;
             });
 
             if (sameDayEmailDuplicates.length > 0 && !payload.hoConfirmedBy) {
@@ -4089,6 +3982,20 @@
 
         function executeAssessmentSubmission(payload) {
             if (isSubmitting) return;
+
+            const fingerprint = [
+                String(payload.date || "").trim(),
+                String(payload.staffName || "").trim().toLowerCase(),
+                String(payload.salesCoach || "").trim().toLowerCase(),
+                String(payload.module || "").trim().toLowerCase(),
+                String(payload.hoConfirmedBy || "").trim().toLowerCase()
+            ].join("|");
+
+            if (recentSubmittedFingerprints.has(fingerprint)) {
+                alert("⚠️ Data evaluasi dengan peserta, tanggal, dan modul yang sama baru saja terkirim pada sesi ini (Anti-Double Submit aktif).");
+                return;
+            }
+
             isSubmitting = true;
 
             const submitBtn = document.getElementById('submitBtn');
@@ -4098,21 +4005,6 @@
                 submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan &amp; Mengunggah Foto 720p...</span>`;
             }
 
-            const photoObj = modulePhotos[payload.module] || {};
-            const summarySnapshot = {
-                staffName: payload.staffName,
-                store: payload.store,
-                module: payload.module,
-                date: payload.date,
-                assessor: payload.assessor,
-                score: payload.score,
-                coachingNote: payload.coachingNote,
-                photoBase64: payload.photoBase64,
-                photoWidth: photoObj.width || 1280,
-                photoHeight: photoObj.height || 720,
-                photoSizeKB: photoObj.sizeKB || "-"
-            };
-
             fetch(WEB_APP_URL, {
                 method: "POST",
                 mode: "no-cors",
@@ -4120,12 +4012,50 @@
                 body: JSON.stringify(payload)
             })
             .then(() => {
+                recentSubmittedFingerprints.add(fingerprint);
+                submitHistoryData.unshift({
+                    timestamp: new Date().toISOString(),
+                    dateStr: payload.month,
+                    fullDate: payload.date,
+                    store: payload.store,
+                    assessor: payload.assessor,
+                    name: payload.staffName,
+                    salesCoach: payload.salesCoach,
+                    topic: normalizeTopicName(payload.module),
+                    monthLabel: payload.month,
+                    score: String(payload.score),
+                    numericScore: Number(payload.score),
+                    coachingNote: payload.coachingNote,
+                    photoUrl: "",
+                    status: Number(payload.score) >= 80 ? "PASSED" : "RETRAINING",
+                    subRegion: selectedStaffProfile ? selectedStaffProfile.subRegion : "Lainnya",
+                    region: selectedStaffProfile ? selectedStaffProfile.region : "Lainnya",
+                    am: selectedStaffProfile ? selectedStaffProfile.am : "Lainnya",
+                    trainerHo: selectedStaffProfile ? selectedStaffProfile.trainerHo : "Lainnya",
+                    position: selectedStaffProfile ? selectedStaffProfile.position : "-"
+                });
+
+                const submittedModule = payload.module;
+                const submittedMonth = payload.month;
+                const submittedName = payload.staffName;
+
                 isSubmitting = false;
                 if (submitBtn) {
                     submitBtn.innerHTML = originalBtnHtml;
                 }
-                toggleSubmitButtonState();
-                openSubmitConfirmModal(summarySnapshot);
+
+                resetFormAfterSubmit(submittedModule);
+
+                if (submittedMonth && /^\d{4}-\d{2}$/.test(submittedMonth)) {
+                    const sumMonthEl = document.getElementById('sumFilterMonth');
+                    if (sumMonthEl && [...sumMonthEl.options].some(o => o.value === submittedMonth)) {
+                        sumMonthEl.value = submittedMonth;
+                    }
+                }
+
+                switchTab('summary');
+                showEmsToast(`Evaluasi ${submittedName} (${submittedModule}) tersimpan!`);
+                fetchDataFromSheet();
             })
             .catch(err => {
                 console.error("Submit error:", err);
@@ -4270,24 +4200,37 @@
                     ? (numScore >= 80 ? "bg-teal-100 text-teal-900 border-teal-300" : "bg-purple-100 text-purple-900 border-purple-300")
                     : "bg-amber-100 text-amber-900 border-amber-300";
 
+                const cleanTopic = (it.topic && String(it.topic).trim() !== "-")
+                    ? String(it.topic).trim()
+                    : "Topik Belum Tercatat";
+                const cleanName = (it.name && String(it.name).trim() !== "-")
+                    ? String(it.name).trim()
+                    : "Nama Peserta Belum Tercatat";
+
                 return `
                     <div onclick="openPhotoLightbox(${idx})" class="group cursor-pointer bg-[#FFFDF8] border border-purple-200/90 hover:border-teal-500 rounded-2xl overflow-hidden shadow-md shadow-purple-200/25 transition flex flex-col justify-between">
                         <div class="relative h-48 bg-stone-900 overflow-hidden">
-                            <img src="${escapeHtmlAttr(it.imgSrc)}" alt="${escapeHtmlAttr(it.topic)}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'h-full flex flex-col items-center justify-center text-stone-400 text-[11px] p-4 text-center\\'><i class=\\'fa-solid fa-image-slash text-xl mb-1\\'></i><span>Preview tidak dapat dimuat langsung.<br/>Klik kartu untuk buka link Drive.</span></div>';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-purple-900/85 text-white text-[10px] font-bold backdrop-blur-xs">
-                                ${escapeHtml(it.topic)}
+                            <img src="${escapeHtmlAttr(it.imgSrc)}" alt="${escapeHtmlAttr(cleanName)} - ${escapeHtmlAttr(cleanTopic)}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'h-full flex flex-col items-center justify-center text-stone-400 text-[11px] p-4 text-center\\'><i class=\\'fa-solid fa-image-slash text-xl mb-1\\'></i><span>Preview tidak dapat dimuat langsung.<br/>Klik kartu untuk buka link Drive.</span></div>';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2.5 left-2.5 max-w-[68%] truncate px-2.5 py-1 rounded-lg bg-purple-900/90 text-white text-[10px] font-extrabold backdrop-blur-xs shadow-sm" title="${escapeHtmlAttr(cleanTopic)}">
+                                <i class="fa-solid fa-layer-group mr-1 text-teal-300"></i>${escapeHtml(cleanTopic)}
                             </span>
-                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ${scoreCls}">
+                            <span class="absolute top-2.5 right-2.5 px-2 py-1 rounded-lg border text-[10px] font-extrabold shadow-sm ${scoreCls}">
                                 Skor: ${escapeHtml(it.score)}
                             </span>
                             ${it.isDraft ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-teal-600 text-white text-[9px] font-extrabold uppercase">Draft Sesi Ini</span>` : ''}
                         </div>
                         <div class="p-3.5 space-y-1.5 text-xs">
-                            <div class="font-extrabold text-stone-800 truncate">${escapeHtml(it.name)}</div>
-                            <div class="text-[11px] text-teal-800 font-semibold truncate"><i class="fa-solid fa-store mr-1 text-teal-600"></i>${escapeHtml(it.store)}</div>
-                            <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-purple-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="font-extrabold text-purple-950 text-xs sm:text-sm truncate" title="${escapeHtmlAttr(cleanName)}">
+                                    <i class="fa-solid fa-user text-purple-700 mr-1.5 text-[11px]"></i>${escapeHtml(cleanName)}
+                                </div>
+                            </div>
+                            <div class="text-[11px] text-teal-800 font-semibold truncate" title="${escapeHtmlAttr(it.store)}">
+                                <i class="fa-solid fa-store mr-1 text-teal-600"></i>${escapeHtml(it.store)}
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1.5 border-t border-purple-100">
                                 <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(it.date)}</span>
-                                <span class="truncate max-w-[130px]">Trainer: ${escapeHtml(it.assessor)}</span>
+                                <span class="truncate max-w-[140px]" title="${escapeHtmlAttr(it.assessor)}">Trainer: ${escapeHtml(it.assessor)}</span>
                             </div>
                         </div>
                     </div>
