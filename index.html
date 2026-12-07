@@ -2460,10 +2460,26 @@
                                 parsedStatus = (numericScore <= 1 ? numericScore * 100 : numericScore) >= 80 ? "PASSED" : "RETRAINING";
                             }
 
+                            let colHTime = 0;
+                            let colHLabel = "";
+                            if (row[7] !== undefined && row[7] !== null && String(row[7]).trim() !== "") {
+                                const hText = String(row[7]).trim();
+                                colHLabel = hText;
+                                const hOnlyMatch = hText.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                                const parsedH = hOnlyMatch
+                                    ? new Date(Number(hOnlyMatch[1]), Number(hOnlyMatch[2]) - 1, Number(hOnlyMatch[3]))
+                                    : new Date(hText);
+                                if (!isNaN(parsedH.getTime())) {
+                                    colHTime = parsedH.getTime();
+                                }
+                            }
+
                             return {
                                 timestamp: row[0] ? String(row[0]).trim() : "-",
                                 dateStr: dateString,
                                 fullDate: fullDateLabel,
+                                colHLabel: colHLabel,
+                                colHTime: colHTime,
                                 store: row[1] ? String(row[1]).trim() : (empProfile ? String(empProfile[1]).trim() : "-"),
                                 assessor: row[2] ? String(row[2]).trim() : "-",
                                 name: staffName,
@@ -4013,10 +4029,17 @@
             })
             .then(() => {
                 recentSubmittedFingerprints.add(fingerprint);
+                const optDateMatch = String(payload.date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                const optColHTime = optDateMatch
+                    ? new Date(Number(optDateMatch[1]), Number(optDateMatch[2]) - 1, Number(optDateMatch[3])).getTime()
+                    : Date.now();
+
                 submitHistoryData.unshift({
                     timestamp: new Date().toISOString(),
                     dateStr: payload.month,
                     fullDate: payload.date,
+                    colHLabel: payload.date,
+                    colHTime: optColHTime,
                     store: payload.store,
                     assessor: payload.assessor,
                     name: payload.staffName,
@@ -4127,6 +4150,9 @@
             Object.keys(modulePhotos).forEach(modName => {
                 const p = modulePhotos[modName];
                 if (p && p.base64) {
+                    const draftDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
+                    const dm = draftDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                    const draftColHTime = dm ? new Date(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3])).getTime() : Date.now();
                     items.push({
                         imgSrc: p.base64,
                         driveUrl: "",
@@ -4134,8 +4160,10 @@
                         name: (selectedStaffProfile && selectedStaffProfile.name) || "Sesi Saat Ini (Draft)",
                         store: (selectedStaffProfile && selectedStaffProfile.store) || "-",
                         assessor: (document.getElementById('assessorInput') && document.getElementById('assessorInput').value) || "-",
-                        date: (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO(),
-                        month: ((document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO()).slice(0, 7),
+                        date: draftDate,
+                        colHLabel: draftDate,
+                        colHTime: draftColHTime,
+                        month: draftDate.slice(0, 7),
                         score: (document.getElementById('scoreSelect') && document.getElementById('scoreSelect').value) || "-",
                         note: (document.getElementById('coachingNoteInput') && document.getElementById('coachingNoteInput').value) || "Foto 720p siap diunggah",
                         isDraft: true
@@ -4143,7 +4171,7 @@
                 }
             });
 
-            submitHistoryData.forEach(h => {
+            submitHistoryData.forEach((h, rowIdx) => {
                 if (h.photoUrl && String(h.photoUrl).trim() !== "") {
                     const converted = convertGoogleDriveUrl(h.photoUrl);
                     items.push({
@@ -4154,6 +4182,9 @@
                         store: h.store,
                         assessor: h.assessor,
                         date: h.fullDate,
+                        colHLabel: h.colHLabel || "",
+                        colHTime: h.colHTime || 0,
+                        sheetRowOrder: rowIdx,
                         month: h.dateStr,
                         score: h.score,
                         note: h.coachingNote || "-",
@@ -4177,8 +4208,16 @@
             filtered.sort((a, b) => {
                 if (a.isDraft && !b.isDraft) return -1;
                 if (!a.isDraft && b.isDraft) return 1;
-                const cmp = String(a.date || "").localeCompare(String(b.date || ""));
-                return sortOrder === "OLDEST" ? cmp : -cmp;
+                if (a.colHTime !== b.colHTime) {
+                    return sortOrder === "OLDEST" ? (a.colHTime - b.colHTime) : (b.colHTime - a.colHTime);
+                }
+                const cmp = String(a.colHLabel || "").localeCompare(String(b.colHLabel || ""), 'id', { numeric: true });
+                if (cmp !== 0) {
+                    return sortOrder === "OLDEST" ? cmp : -cmp;
+                }
+                const rowA = typeof a.sheetRowOrder === "number" ? a.sheetRowOrder : 0;
+                const rowB = typeof b.sheetRowOrder === "number" ? b.sheetRowOrder : 0;
+                return sortOrder === "OLDEST" ? (rowA - rowB) : (rowB - rowA);
             });
 
             if (badge) badge.innerText = `${filtered.length} Foto`;
