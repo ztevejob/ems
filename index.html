@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EMS — ECOSYSTEM MASTERY SESSIONS | Retail Capability &amp; Coaching</title>
     <meta name="description" content="Retail Capability & Coaching — ECOSYSTEM MASTERY SESSIONS">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ztevejob.github.io/ems/">
-<meta property="og:title" content="EMS — ECOSYSTEM MASTERY SESSIONS">
-<meta property="og:description" content="Retail Capability & Coaching — Daily Briefing & Evaluation Portal">
-<meta property="og:site_name" content="EMS Digimap">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ztevejob.github.io/ems/">
+    <meta property="og:title" content="EMS — ECOSYSTEM MASTERY SESSIONS">
+    <meta property="og:description" content="Retail Capability & Coaching — Daily Briefing & Evaluation Portal">
+    <meta property="og:site_name" content="EMS Digimap">
+    <!-- Tailwind CSS v4 Browser CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- SheetJS (XLSX) CDN untuk Export Excel Multi-Sheet (.xlsx) -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -18,7 +20,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
         @keyframes fadeIn {
@@ -29,11 +31,42 @@
             0% { opacity: 0; transform: scale(0.94) translateY(10px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        @keyframes runnerBounce {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-5px) rotate(6deg); }
+        }
+        @keyframes shimmerWave {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes emojiBoing {
+            0% { transform: scale(1) rotate(0deg); }
+            35% { transform: scale(1.22) rotate(-8deg); }
+            70% { transform: scale(0.92) rotate(6deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
         .animate-fade-in {
             animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .animate-pop-in {
             animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-float-slow {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+        .animate-runner {
+            animation: runnerBounce 0.45s ease-in-out infinite;
+        }
+        .animate-emoji-boing {
+            animation: emojiBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .loading-shimmer {
+            background-size: 200% 100%;
+            animation: shimmerWave 2.2s linear infinite;
         }
         .turquoise-cream-input {
             background-image: linear-gradient(135deg, #FFFDF7 0%, #F0FDFA 60%, #FAF5FF 100%);
@@ -54,12 +87,137 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-dvh pb-24 md:pb-16 selection:bg-teal-600 selection:text-white transition-opacity duration-500" id="mainBody">
+<body class="bg-gradient-to-br from-[#F5EFFE] via-[#FDFBF7] to-[#E6FAF6] text-stone-800 min-h-dvh pb-24 md:pb-16 selection:bg-teal-600 selection:text-white transition-opacity duration-500 overflow-hidden" id="mainBody">
+
+    <!-- ========================================================= -->
+    <!-- SPLASH SCREEN & LOADING BAR INTERAKTIF EMS                -->
+    <!-- ========================================================= -->
+    <div id="emsSplashScreen" class="fixed inset-0 z-[200] bg-gradient-to-br from-[#F3E8FF] via-[#FFFDF8] to-[#CCFBF1] flex items-center justify-center p-4 sm:p-6 transition-all duration-700">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-purple-300/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-teal-300/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative w-full max-w-lg bg-[#FFFDF8]/95 backdrop-blur-xl border-2 border-purple-200/90 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-purple-300/40 text-center space-y-5 animate-pop-in">
+            
+            <!-- IKON UTAMA & BADGE -->
+            <div class="flex flex-col items-center space-y-2.5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-[#7E22CE] via-[#9333EA] to-[#14B8A6] flex items-center justify-center shadow-lg shadow-purple-400/40 animate-float-slow">
+                    <i class="fa-solid fa-award text-white text-3xl sm:text-4xl"></i>
+                </div>
+
+                <!-- IDENTITAS UTAMA -->
+                <div class="space-y-1">
+                    <div class="flex items-center justify-center gap-2">
+                        <h1 class="text-3xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0F766E] bg-clip-text text-transparent">
+                            EMS
+                        </h1>
+                        <span class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs">
+                            Capability &amp; Coaching
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs font-semibold text-stone-600 leading-relaxed max-w-md mx-auto pt-1">
+                        ECOSYSTEM MASTERY SESSIONS &bull; Concept &amp; Curation by <span class="text-purple-800 font-bold">Novi Riyanto</span> | Developed in collaboration with <span class="text-teal-700 font-bold">Gemini AI</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- KARTU STATUS LUCU & PERSENTASE NATURAL -->
+            <div class="bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] border border-purple-200/80 rounded-2xl p-4 sm:p-5 space-y-3.5 text-left shadow-inner">
+                <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button type="button" id="splashEmojiBubble" onclick="cycleSplashPlayfulQuip()" title="Klik untuk ganti penyemangat briefing!" class="w-10 h-10 rounded-xl bg-purple-100 hover:bg-purple-200/80 active:scale-90 border border-purple-200 flex items-center justify-center text-lg shrink-0 transition cursor-pointer shadow-2xs select-none">
+                            ☕
+                        </button>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Status Briefing Pagi</span>
+                                <span class="text-[9px] font-semibold text-purple-600 bg-purple-100/80 px-1.5 py-0.2 rounded">tap ikon</span>
+                            </div>
+                            <p id="splashFunnyText" class="text-xs sm:text-[13px] font-bold text-stone-800 leading-snug mt-0.5">
+                                Nyiapin kopi &amp; cue card biar nggak grogi pas demo...
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span id="splashPercentText" class="text-xl sm:text-2xl font-black bg-gradient-to-r from-[#7E22CE] to-[#0D9488] bg-clip-text text-transparent">
+                            0%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- PROGRESS BAR DENGAN IKON BERLARI & MILESTONE DOTS -->
+                <div class="pt-4">
+                    <div class="relative w-full h-4 bg-purple-100/90 rounded-full border border-purple-200/90 p-0.5 shadow-inner">
+                        <!-- Pelari / Maskot Bergerak Mengikuti Persentase -->
+                        <div id="splashRunnerBadge" style="left: 4%;" class="absolute -top-6 -translate-x-1/2 transition-all duration-200 ease-out pointer-events-none select-none z-10">
+                            <span id="splashRunnerIcon" class="inline-block text-base animate-runner drop-shadow-xs">🏃‍♂️💨</span>
+                        </div>
+
+                        <!-- Bar Isi -->
+                        <div id="splashProgressBar" style="width: 0%;" class="relative z-[1] h-full rounded-full bg-gradient-to-r from-[#7E22CE] via-[#A855F7] to-[#14B8A6] loading-shimmer transition-all duration-200 ease-out flex items-center justify-end pr-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/90"></span>
+                        </div>
+
+                        <!-- Titik Milestone (25%, 50%, 75%) -->
+                        <span data-milestone="25" class="splash-milestone-dot absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-purple-300/80 z-[2] transition-colors"></span>
+                        <span data-milestone="50" class="splash-milestone-dot absolute top-1/2 left-2/4 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-purple-300/80 z-[2] transition-colors"></span>
+                        <span data-milestone="75" class="splash-milestone-dot absolute top-1/2 left-3/4 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-purple-300/80 z-[2] transition-colors"></span>
+                    </div>
+                    <div class="flex justify-between text-[9px] font-bold text-stone-400 px-0.5 mt-1">
+                        <span>0%</span>
+                        <span>25%</span>
+                        <span>50%</span>
+                        <span>75%</span>
+                        <span class="text-teal-700">100%</span>
+                    </div>
+                </div>
+
+                <!-- MINI TICKER TIPS KILAT STANDAR EMS -->
+                <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-200/80 flex items-start gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[9px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">
+                        Tips EMS
+                    </span>
+                    <p id="splashQuickTipText" class="text-[11px] font-semibold text-stone-700 leading-snug transition-opacity duration-300">
+                        Gunakan pola Show &amp; Tell: operasikan unit langsung di depan pelanggan agar manfaat terasa nyata.
+                    </p>
+                </div>
+
+                <!-- MINI FUN FACT / STATUS SINKRONISASI -->
+                <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1 border-t border-purple-100/80">
+                    <span id="splashSubStatus" class="font-medium flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-notch fa-spin text-teal-600"></i>
+                        <span>Sinkronisasi 106 Master Toko &amp; Bank Fitur...</span>
+                    </span>
+                    <span class="font-bold text-purple-800">Max 5 Menit/Sesi</span>
+                </div>
+            </div>
+
+            <!-- AREA COUNTDOWN & TOMBOL MASUK (MUNCUL SAAT 100%) -->
+            <div id="splashReadyArea" class="hidden space-y-3 pt-1 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold">
+                    <i class="fa-solid fa-hourglass-half text-teal-600 animate-pulse"></i>
+                    <span>Masuk otomatis dalam <strong id="splashCountdownNum" class="text-purple-800 text-sm font-black">5</strong> detik...</span>
+                </div>
+
+                <button type="button" onclick="enterEmsPortal()" id="splashEnterBtn" class="min-h-[50px] w-full bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#0D9488] hover:from-[#6B21A8] hover:to-[#0F766E] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-purple-400/40 transition flex items-center justify-center gap-2.5 cursor-pointer group">
+                    <span>Masuk ke Portal EMS Sekarang</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- TOMBOL SKIP HALUS SAAT MASIH LOADING -->
+            <div id="splashSkipWrap" class="pt-0.5">
+                <button type="button" onclick="fastForwardSplash()" class="text-[11px] font-semibold text-stone-400 hover:text-purple-700 transition cursor-pointer underline decoration-dotted">
+                    Lewati animasi loading &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- TOAST NOTIFIKASI SINGKAT -->
     <div id="emsToastContainer" class="fixed top-4 right-4 z-[130] flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
 
-    <!-- HEADER -->
+    <!-- HEADER STICKY -->
     <header class="bg-[#FFFDF8]/92 backdrop-blur-lg border-b border-purple-200/80 sticky top-0 z-40 shadow-sm shadow-purple-200/35">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex justify-between items-center gap-2.5">
             <div class="flex items-center space-x-2.5 sm:space-x-3">
@@ -148,7 +306,9 @@
         </div>
     </nav>
 
-    <!-- VIEW 1: FORMULIR EVALUASI (DEFAULT) -->
+    <!-- ========================================================= -->
+    <!-- VIEW 1: FORMULIR EVALUASI & PROFILING (DEFAULT)           -->
+    <!-- ========================================================= -->
     <main id="viewForm" class="max-w-4xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="relative z-30 bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-4">
             <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
@@ -208,6 +368,7 @@
             </div>
         </section>
 
+        <!-- RANDOM CHALLENGE OF THE DAY (SPINNING WHEEL) -->
         <section class="relative z-20 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF8] to-[#F0FDFA] border border-purple-200/90 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-200/70 pb-3 mb-4">
                 <div>
@@ -320,6 +481,7 @@
             </div>
         </section>
 
+        <!-- FORM PENILAIAN & DOKUMENTASI FOTO -->
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-6 shadow-lg shadow-purple-200/30 space-y-5">
             <div class="flex items-center justify-between border-b border-purple-100 pb-3">
                 <h2 class="text-xs font-bold text-purple-800 uppercase tracking-wider flex items-center">
@@ -516,6 +678,7 @@
                 <input type="text" id="coachingNoteInput" required aria-required="true" placeholder="Wajib diisi: tuliskan catatan observasi atau komentar tambahan..." class="turquoise-cream-input min-h-[46px] w-full border border-teal-300/90 rounded-xl px-3.5 py-2.5 text-xs font-medium text-stone-900 placeholder-stone-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-purple-200 transition-all">
             </div>
 
+            <!-- TERMS & CONDITIONS -->
             <div class="rounded-2xl border border-purple-200/90 bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-purple-800 uppercase tracking-wide flex items-center">
@@ -603,7 +766,9 @@
         </section>
     </main>
 
-    <!-- VIEW KEDISIPLINAN BULANAN (HORIZONTAL DATE) -->
+    <!-- ========================================================= -->
+    <!-- VIEW 2: KEDISIPLINAN BULANAN (HORIZONTAL DATE)            -->
+    <!-- ========================================================= -->
     <main id="viewDiscipline" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-4 sm:space-y-6 animate-fade-in">
         <section class="bg-[#FFFDF8]/95 border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3">
@@ -710,7 +875,9 @@
         </section>
     </main>
 
-    <!-- VIEW 2: EXECUTIVE DASHBOARD (MANAJEMEN) -->
+    <!-- ========================================================= -->
+    <!-- VIEW 3: EXECUTIVE DASHBOARD (MANAJEMEN)                   -->
+    <!-- ========================================================= -->
     <main id="viewSummary" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="relative z-30 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3.5">
@@ -819,6 +986,7 @@
             </div>
         </section>
 
+        <!-- KPI CARDS -->
         <section class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="bg-[#FAF5FF]/95 backdrop-blur-sm border border-purple-200/90 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-purple-200/20">
                 <div class="flex items-center justify-between text-purple-900 text-[11px] font-bold mb-1">
@@ -875,6 +1043,7 @@
             </div>
         </section>
 
+        <!-- CHARTS GRID -->
         <section class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div class="lg:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/25 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-2 border-b border-purple-100 pb-2.5 mb-3">
@@ -949,6 +1118,7 @@
             </div>
         </section>
 
+        <!-- ACTION PLAN WATCHLIST -->
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/90 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
@@ -981,7 +1151,9 @@
         </section>
     </main>
 
-    <!-- VIEW BARU: MATRIKS & LOG EVALUASI -->
+    <!-- ========================================================= -->
+    <!-- VIEW 4: MATRIKS & LOG EVALUASI                            -->
+    <!-- ========================================================= -->
     <main id="viewMatrixLog" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="relative z-10 bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-purple-100 pb-3">
@@ -1030,7 +1202,9 @@
         </section>
     </main>
 
-    <!-- VIEW 3: FOTO GALERI DOKUMENTASI EMS -->
+    <!-- ========================================================= -->
+    <!-- VIEW 5: FOTO GALERI DOKUMENTASI EMS                       -->
+    <!-- ========================================================= -->
     <main id="viewGallery" class="hidden max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <section class="bg-[#FFFDF8]/95 backdrop-blur-md border border-purple-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-purple-200/30 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-100 pb-3.5">
@@ -1348,6 +1522,223 @@
         ];
         let latestUnactiveStoresList = [];
 
+        /* =========================================================
+           LOGIKA SPLASH SCREEN, NATURAL LOADING BAR & COUNTDOWN
+           ========================================================= */
+        let splashProgress = 0;
+        let splashInterval = null;
+        let splashTipInterval = null;
+        let splashCountdownInterval = null;
+        let splashCountdownSeconds = 5;
+        let splashCompleted = false;
+        let splashEntered = false;
+        let initialSheetFetchDone = false;
+        let splashQuipIndex = 0;
+        let splashTipIndex = 0;
+
+        const SPLASH_FUNNY_STAGES = [
+            { minPct: 0,  emoji: "☕", runner: "🏃‍♂️💨", text: "Nyiapin kopi & cue card biar nggak grogi pas demo..." },
+            { minPct: 18, emoji: "💻", runner: "🍎💨", text: "Ngecek fitur Handoff & Universal Clipboard MacBook..." },
+            { minPct: 36, emoji: "⌚", runner: "⌚⚡", text: "Kalibrasi sensor ECG Apple Watch biar detak jantung aman..." },
+            { minPct: 54, emoji: "🎧", runner: "🎧✨", text: "Ngetes pairing AirPods & tempelan magnet MagSafe..." },
+            { minPct: 72, emoji: "❓", runner: "🎯🔥", text: "Nyusun 3 pertanyaan probing maut buat gali kebutuhan..." },
+            { minPct: 88, emoji: "💡", runner: "🚀💫", text: "Pemanasan jurus 'Anda akan merasa..., karena...' (Feel–Because)..." },
+            { minPct: 100, emoji: "🏆", runner: "🎉🏅", text: "Semua amunisi EMS siap! Siap tampil percaya diri maksimal!" }
+        ];
+
+        const SPLASH_PLAYFUL_QUIPS = [
+            { emoji: "☕", text: "Kopi aman, senyum siap, aura percaya diri level maksimal!" },
+            { emoji: "🪄", text: "Ingat rumus sakti: Show & Tell dulu, baru Feel–Because!" },
+            { emoji: "🎯", text: "3 pertanyaan probing tepat sasaran bikin pelanggan langsung klik!" },
+            { emoji: "⚡", text: "Durasi cukup 5 menit, tapi dampaknya nempel seharian di toko!" },
+            { emoji: "🌟", text: "Bukan hafalan kaku—ngobrol santai sambil pegang unit langsung!" }
+        ];
+
+        const SPLASH_QUICK_TIPS = [
+            "Gunakan pola Show & Tell: operasikan unit langsung di depan pelanggan agar manfaat terasa nyata.",
+            "Terapkan Feel–Because: \"Anda akan merasa [Manfaat], karena [Alasan Teknis Fitur].\"",
+            "Opsi B (Question Exercise): siapkan minimal 3 pertanyaan terbuka untuk menggali kebutuhan pelanggan.",
+            "Cue card diperbolehkan! Bawa catatan poin kunci agar alur demo tetap natural & tidak kaku.",
+            "Standar kelulusan sesi EMS adalah skor 80 ke atas — pastikan kesiapan sebelum tampil!"
+        ];
+
+        function cycleSplashPlayfulQuip() {
+            const emojiEl = document.getElementById('splashEmojiBubble');
+            const textEl = document.getElementById('splashFunnyText');
+            const item = SPLASH_PLAYFUL_QUIPS[splashQuipIndex % SPLASH_PLAYFUL_QUIPS.length];
+            splashQuipIndex += 1;
+
+            if (emojiEl) {
+                emojiEl.innerText = item.emoji;
+                emojiEl.classList.remove('animate-emoji-boing');
+                void emojiEl.offsetWidth;
+                emojiEl.classList.add('animate-emoji-boing');
+            }
+            if (textEl) {
+                textEl.innerText = item.text;
+            }
+        }
+
+        function startSplashTipTicker() {
+            const tipEl = document.getElementById('splashQuickTipText');
+            if (!tipEl) return;
+            clearInterval(splashTipInterval);
+            splashTipInterval = setInterval(() => {
+                splashTipIndex = (splashTipIndex + 1) % SPLASH_QUICK_TIPS.length;
+                tipEl.style.opacity = "0.2";
+                setTimeout(() => {
+                    tipEl.innerText = SPLASH_QUICK_TIPS[splashTipIndex];
+                    tipEl.style.opacity = "1";
+                }, 180);
+            }, 2400);
+        }
+
+        function getStageForPercent(pct) {
+            let chosen = SPLASH_FUNNY_STAGES[0];
+            for (let i = 0; i < SPLASH_FUNNY_STAGES.length; i++) {
+                if (pct >= SPLASH_FUNNY_STAGES[i].minPct) {
+                    chosen = SPLASH_FUNNY_STAGES[i];
+                }
+            }
+            return chosen;
+        }
+
+        function updateSplashUI(pct) {
+            const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+            const barEl = document.getElementById('splashProgressBar');
+            const runnerWrap = document.getElementById('splashRunnerBadge');
+            const runnerIcon = document.getElementById('splashRunnerIcon');
+            const pctEl = document.getElementById('splashPercentText');
+            const textEl = document.getElementById('splashFunnyText');
+            const emojiEl = document.getElementById('splashEmojiBubble');
+
+            if (barEl) barEl.style.width = `${clamped}%`;
+            if (runnerWrap) {
+                const safeLeft = Math.min(96, Math.max(4, clamped));
+                runnerWrap.style.left = `${safeLeft}%`;
+            }
+            if (pctEl) pctEl.innerText = `${clamped}%`;
+
+            document.querySelectorAll('.splash-milestone-dot').forEach(dot => {
+                const milestone = Number(dot.getAttribute('data-milestone') || 0);
+                if (clamped >= milestone) {
+                    dot.classList.remove('bg-purple-300/80');
+                    dot.classList.add('bg-white', 'scale-125');
+                } else {
+                    dot.classList.add('bg-purple-300/80');
+                    dot.classList.remove('bg-white', 'scale-125');
+                }
+            });
+
+            const stage = getStageForPercent(clamped);
+            if (stage) {
+                if (textEl) textEl.innerText = stage.text;
+                if (emojiEl) emojiEl.innerText = stage.emoji;
+                if (runnerIcon) runnerIcon.innerText = stage.runner;
+            }
+        }
+
+        function startNaturalSplashLoading() {
+            splashProgress = 0;
+            updateSplashUI(0);
+            startSplashTipTicker();
+
+            clearInterval(splashInterval);
+            splashInterval = setInterval(() => {
+                if (splashCompleted) return;
+
+                let step = 0;
+                if (splashProgress < 28) {
+                    step = Math.random() * 4.5 + 2.5;
+                } else if (splashProgress < 65) {
+                    step = Math.random() * 3.0 + 1.2;
+                } else if (splashProgress < 88) {
+                    step = Math.random() * 1.8 + 0.6;
+                } else if (splashProgress < 96) {
+                    step = initialSheetFetchDone ? (Math.random() * 2.5 + 1.5) : (Math.random() * 0.7 + 0.25);
+                } else {
+                    step = initialSheetFetchDone ? 4 : 1.2;
+                }
+
+                splashProgress = Math.min(100, splashProgress + step);
+                updateSplashUI(splashProgress);
+
+                if (splashProgress >= 100) {
+                    completeSplashLoading();
+                }
+            }, 130);
+        }
+
+        function fastForwardSplash() {
+            if (splashCompleted) {
+                enterEmsPortal();
+                return;
+            }
+            splashProgress = 100;
+            updateSplashUI(100);
+            completeSplashLoading();
+        }
+
+        function completeSplashLoading() {
+            if (splashCompleted) return;
+            splashCompleted = true;
+            clearInterval(splashInterval);
+            updateSplashUI(100);
+
+            const subStatusEl = document.getElementById('splashSubStatus');
+            if (subStatusEl) {
+                subStatusEl.innerHTML = `<i class="fa-solid fa-circle-check text-teal-600"></i><span class="text-teal-800 font-bold">Portal EMS Siap Digunakan!</span>`;
+            }
+
+            const skipWrap = document.getElementById('splashSkipWrap');
+            const readyArea = document.getElementById('splashReadyArea');
+            if (skipWrap) skipWrap.classList.add('hidden');
+            if (readyArea) readyArea.classList.remove('hidden');
+
+            startSplashCountdown();
+        }
+
+        function startSplashCountdown() {
+            splashCountdownSeconds = 5;
+            const numEl = document.getElementById('splashCountdownNum');
+            if (numEl) numEl.innerText = splashCountdownSeconds;
+
+            clearInterval(splashCountdownInterval);
+            splashCountdownInterval = setInterval(() => {
+                splashCountdownSeconds -= 1;
+                if (numEl) numEl.innerText = Math.max(0, splashCountdownSeconds);
+
+                if (splashCountdownSeconds <= 0) {
+                    clearInterval(splashCountdownInterval);
+                    enterEmsPortal();
+                }
+            }, 1000);
+        }
+
+        function enterEmsPortal() {
+            if (splashEntered) return;
+            splashEntered = true;
+            clearInterval(splashInterval);
+            clearInterval(splashTipInterval);
+            clearInterval(splashCountdownInterval);
+
+            const splashEl = document.getElementById('emsSplashScreen');
+            const bodyEl = document.getElementById('mainBody');
+
+            if (splashEl) {
+                splashEl.style.opacity = "0";
+                splashEl.style.transform = "scale(1.03)";
+                splashEl.style.pointerEvents = "none";
+                setTimeout(() => {
+                    splashEl.classList.add('hidden');
+                }, 650);
+            }
+
+            if (bodyEl) {
+                bodyEl.classList.remove('overflow-hidden');
+            }
+        }
+
         if (typeof Chart !== "undefined" && typeof ChartDataLabels !== "undefined") {
             Chart.register(ChartDataLabels);
             Chart.defaults.plugins.datalabels.display = false;
@@ -1466,7 +1857,7 @@
         window.onload = function() {
             const dateEl = document.getElementById('dateInput');
             if (dateEl) dateEl.value = getLocalDateISO();
-            document.getElementById('mainBody').classList.remove('opacity-0');
+            startNaturalSplashLoading();
             syncMonthSelectors();
             renderMonthlyDiscipline();
             fetchDataFromSheet();
@@ -1857,6 +2248,7 @@
             clearInterval(gaugeTimer);
             isFetching = false;
             gaugePercent = 100;
+            initialSheetFetchDone = true;
 
             const hBtn = document.getElementById('headerRefreshBtn');
             const hFill = document.getElementById('headerBtnGaugeFill');
@@ -2072,7 +2464,7 @@
                     ...submitHistoryData.map(h => h.store ? String(h.store).trim() : "").filter(s => s && s !== "-")
                 ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
                 storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
-                    stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtmlAttr(s)}</option>`).join('');
+                    stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
                 if ([...storeSel.options].some(o => o.value === prevStore)) storeSel.value = prevStore;
             }
         }
@@ -3299,9 +3691,9 @@
                                     <span class="text-teal-700">${r.targetPct}%</span>
                                 </div>
                                 <div class="w-full h-1.5 bg-purple-100 rounded-full overflow-hidden mb-1">
-                                    <div class="${barColor} h-full rounded-full transition-all" style="width: ${barWidthPct}%"></div>
+                                    <div class="h-full ${barColor} rounded-full" style="width: ${barWidthPct}%"></div>
                                 </div>
-                                <div class="text-[9px] leading-none">${remainingText}</div>
+                                <div class="text-[9px]">${remainingText}</div>
                             </td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStore}</td>
@@ -3314,10 +3706,11 @@
                 thead.innerHTML = `
                     <tr>
                         <th class="py-2.5 px-2.5 sm:px-3 sticky left-0 bg-[#FAF5FF] z-20 min-w-[125px] sm:min-w-[175px]">Participants Name</th>
-                        <th class="py-2.5 px-2.5">Toko</th>
+                        <th class="py-2.5 px-2.5">Store</th>
+                        <th class="py-2.5 px-2.5">Jabatan</th>
                         ${displayTopics.map(t => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${escapeHtml(t)}</th>`).join('')}
                         <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Avg Skor</th>
-                        <th class="py-2.5 px-3 text-right whitespace-nowrap">Ketuntasan</th>
+                        <th class="py-2.5 px-3 text-right whitespace-nowrap">Lulus</th>
                     </tr>
                 `;
 
@@ -3329,39 +3722,35 @@
                 countLabel.innerText = `Menampilkan ${rows.length} peserta`;
 
                 if (rows.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 4}" class="py-6 text-center text-stone-400">Tidak ada data peserta pada filter ini.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="${displayTopics.length + 5}" class="py-6 text-center text-stone-400">Tidak ada data peserta pada filter ini.</td></tr>`;
                     return;
                 }
 
                 tbody.innerHTML = rows.map(r => {
                     const avgStaff = r.scoreCnt > 0 ? (r.scoreSum / r.scoreCnt).toFixed(1) : "—";
                     const topicCells = displayTopics.map(t => {
-                        const status = r.topics[t];
+                        const st = r.topics[t];
                         const sc = r.topicScores[t] || "";
-                        if (!status) return `<td class="py-2 px-2 text-center text-stone-300">—</td>`;
-                        if (status === "PASSED") {
-                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-300 text-[10px] font-bold">✓ ${escapeHtml(sc)}</span></td>`;
+                        if (!st) return `<td class="py-2 px-2 text-center text-stone-300">—</td>`;
+                        if (st === "PASSED") {
+                            return `<td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-300 text-[10px] font-bold">✓ ${escapeHtml(sc)}</span></td>`;
                         }
-                        if (status === "BELUM DINILAI") {
-                            return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">Belum dinilai</span></td>`;
+                        if (st === "BELUM DINILAI") {
+                            return `<td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-300 text-[10px] font-bold">? BELUM DINILAI</span></td>`;
                         }
-                        return `<td class="py-2 px-2 text-center whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-300 text-[10px] font-bold">⚠ ${escapeHtml(sc)}</span></td>`;
+                        return `<td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-300 text-[10px] font-bold">⚠ ${escapeHtml(sc)}</span></td>`;
                     }).join('');
-
-                    const isComplete = r.passedTopicsCount === displayTopics.length && displayTopics.length > 0;
-                    const progressBadge = isComplete
-                        ? `<span class="text-teal-700 font-extrabold">${r.passedTopicsCount}/${displayTopics.length} ★</span>`
-                        : `<span class="text-purple-800 font-bold">${r.passedTopicsCount}/${displayTopics.length}</span>`;
 
                     return `
                         <tr class="hover:bg-teal-50/35">
                             <td class="py-2.5 px-2.5 sm:px-3 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8]/95 whitespace-nowrap">
                                 <span class="block truncate max-w-[115px] sm:max-w-[170px]">${escapeHtml(r.name)}</span>
                             </td>
-                            <td class="py-2.5 px-2.5 text-teal-800 font-medium text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 text-teal-800 font-semibold text-[11px] whitespace-nowrap">${escapeHtml(r.store)}</td>
+                            <td class="py-2.5 px-2.5 text-stone-500 text-[11px] whitespace-nowrap">${escapeHtml(r.position)}</td>
                             ${topicCells}
                             <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${avgStaff}</td>
-                            <td class="py-2.5 px-3 text-right whitespace-nowrap">${progressBadge}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-stone-800">${r.passedTopicsCount}/${displayTopics.length}</td>
                         </tr>
                     `;
                 }).join('');
@@ -3369,13 +3758,13 @@
             } else {
                 thead.innerHTML = `
                     <tr>
-                        <th class="py-2.5 px-3">Date</th>
+                        <th class="py-2.5 px-2.5">Date</th>
                         <th class="py-2.5 px-2.5">Store</th>
-                        <th class="py-2.5 px-2.5">Participants Name</th>
                         <th class="py-2.5 px-2.5">Trainer Name</th>
+                        <th class="py-2.5 px-2.5">Participants Name</th>
                         <th class="py-2.5 px-2.5">Topic</th>
                         <th class="py-2.5 px-2.5 text-center">Score</th>
-                        <th class="py-2.5 px-3">Any Comment</th>
+                        <th class="py-2.5 px-2.5">Any Comment</th>
                     </tr>
                 `;
 
@@ -3385,42 +3774,247 @@
                         r.store.toLowerCase().includes(searchQuery) ||
                         r.assessor.toLowerCase().includes(searchQuery) ||
                         r.topic.toLowerCase().includes(searchQuery);
-                    const retOk = !onlyRetrain || r.status === "RETRAINING";
+                    const retOk = !onlyRetrain || r.status !== "PASSED";
                     return qOk && retOk;
                 });
                 countLabel.innerText = `Menampilkan ${rows.length} catatan evaluasi`;
 
                 if (rows.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-stone-400">Tidak ada log evaluasi pada filter ini.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-stone-400">Tidak ada catatan evaluasi pada filter ini.</td></tr>`;
                     return;
                 }
 
-                tbody.innerHTML = rows.map(r => {
-                    const scoreBadge = r.status === "PASSED"
-                        ? `<span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-300 font-extrabold">${escapeHtml(r.score)}</span>`
-                        : (r.status === "BELUM DINILAI"
-                            ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-extrabold">BELUM DINILAI</span>`
-                            : `<span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-300 font-extrabold">${escapeHtml(r.score)}</span>`);
-                    return `
-                        <tr class="hover:bg-teal-50/35">
-                            <td class="py-2.5 px-3 text-stone-500 whitespace-nowrap">${escapeHtml(r.fullDate)}</td>
-                            <td class="py-2.5 px-2.5 text-teal-800 font-medium whitespace-nowrap">${escapeHtml(r.store)}</td>
-                            <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(r.name)}</td>
-                            <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(r.assessor)}</td>
-                            <td class="py-2.5 px-2.5 font-semibold text-stone-700 whitespace-nowrap">${escapeHtml(r.topic)}</td>
-                            <td class="py-2.5 px-2.5 text-center">${scoreBadge}</td>
-                            <td class="py-2.5 px-3 text-stone-600 italic">${escapeHtml(r.coachingNote || '-')}</td>
-                        </tr>
-                    `;
-                }).join('');
+                tbody.innerHTML = rows.map(item => `
+                    <tr class="hover:bg-teal-50/35">
+                        <td class="py-2.5 px-2.5 text-stone-500 whitespace-nowrap">${escapeHtml(item.fullDate)}</td>
+                        <td class="py-2.5 px-2.5 text-teal-800 font-semibold whitespace-nowrap">${escapeHtml(item.store)}</td>
+                        <td class="py-2.5 px-2.5 text-stone-600 whitespace-nowrap">${escapeHtml(item.assessor)}</td>
+                        <td class="py-2.5 px-2.5 font-bold text-stone-800 whitespace-nowrap">${escapeHtml(item.name)}</td>
+                        <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200 font-semibold whitespace-nowrap">${escapeHtml(item.topic)}</span></td>
+                        <td class="py-2.5 px-2.5 text-center">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'PASSED' ? 'bg-teal-50 text-teal-800 border border-teal-300' : (item.status === 'BELUM DINILAI' ? 'bg-amber-50 text-amber-800 border border-amber-300' : 'bg-purple-100 text-purple-800 border border-purple-300')}">
+                                ${item.status === 'BELUM DINILAI' ? 'BELUM DINILAI' : escapeHtml(item.score)}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-2.5 text-stone-600 italic max-w-xs truncate">${escapeHtml(item.coachingNote || '-')}</td>
+                    </tr>
+                `).join('');
             }
+        }
+
+        function resolveGalleryImageSrc(rawUrl) {
+            if (!rawUrl) return "";
+            const url = String(rawUrl).trim();
+            if (url.startsWith("data:image/")) return url;
+
+            const idMatch = url.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || url.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+            if (idMatch && idMatch[1]) {
+                return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1000`;
+            }
+            if (/^https?:\/\//i.test(url)) return url;
+            return "";
+        }
+
+        function populateGalleryFilters() {
+            const monthSel = document.getElementById('galFilterMonth');
+            const storeSel = document.getElementById('galFilterStore');
+            if (!monthSel || !storeSel) return;
+
+            const prevMonth = monthSel.value || getLocalDateISO().slice(0, 7);
+            const monthsSet = new Set([getLocalDateISO().slice(0, 7)]);
+            submitHistoryData.forEach(h => {
+                if (h.dateStr && /^\d{4}-\d{2}$/.test(h.dateStr)) monthsSet.add(h.dateStr);
+            });
+            const sortedMonths = [...monthsSet].sort();
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+            monthSel.innerHTML = `<option value="ALL">Semua Periode</option>` + sortedMonths.map(ym => {
+                const [y, m] = ym.split("-");
+                return `<option value="${ym}">${monthNames[parseInt(m, 10) - 1] || m} ${y}</option>`;
+            }).join('');
+            monthSel.value = [...monthSel.options].some(o => o.value === prevMonth) ? prevMonth : "ALL";
+
+            const prevStore = storeSel.value || "ALL";
+            const stores = [...new Set([
+                ...MASTER_STORES,
+                ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
+            ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+
+            storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+                stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
+            if ([...storeSel.options].some(o => o.value === prevStore)) storeSel.value = prevStore;
+        }
+
+        function resetGalleryFilters() {
+            const monthSel = document.getElementById('galFilterMonth');
+            const topicSel = document.getElementById('galFilterTopic');
+            const storeSel = document.getElementById('galFilterStore');
+            const sortSel = document.getElementById('galSortOrder');
+            const searchInp = document.getElementById('galSearchInput');
+
+            if (monthSel) monthSel.value = "ALL";
+            if (topicSel) topicSel.value = "ALL";
+            if (storeSel) storeSel.value = "ALL";
+            if (sortSel) sortSel.value = "NEWEST";
+            if (searchInp) searchInp.value = "";
+            renderPhotoGallery();
+        }
+
+        function renderPhotoGallery() {
+            const grid = document.getElementById('galleryCardsGrid');
+            const badge = document.getElementById('galleryCountBadge');
+            if (!grid) return;
+
+            const selMonth = (document.getElementById('galFilterMonth') && document.getElementById('galFilterMonth').value) || "ALL";
+            const selTopic = (document.getElementById('galFilterTopic') && document.getElementById('galFilterTopic').value) || "ALL";
+            const selStore = (document.getElementById('galFilterStore') && document.getElementById('galFilterStore').value) || "ALL";
+            const sortOrder = (document.getElementById('galSortOrder') && document.getElementById('galSortOrder').value) || "NEWEST";
+            const query = ((document.getElementById('galSearchInput') && document.getElementById('galSearchInput').value) || "").trim().toLowerCase();
+
+            const photoEntries = submitHistoryData.map((item, idx) => ({ ...item, _origIdx: idx })).filter(item => {
+                if (!item.photoUrl) return false;
+                if (selMonth !== "ALL" && item.dateStr !== selMonth) return false;
+                if (selTopic !== "ALL" && item.topic.toLowerCase() !== selTopic.toLowerCase()) return false;
+                if (selStore !== "ALL" && item.store.toLowerCase() !== selStore.toLowerCase()) return false;
+                if (query) {
+                    const inName = item.name.toLowerCase().includes(query);
+                    const inAssessor = item.assessor.toLowerCase().includes(query);
+                    const inStore = item.store.toLowerCase().includes(query);
+                    const inNote = (item.coachingNote || "").toLowerCase().includes(query);
+                    if (!inName && !inAssessor && !inStore && !inNote) return false;
+                }
+                return true;
+            });
+
+            photoEntries.sort((a, b) => {
+                const timeA = a.colHTime || 0;
+                const timeB = b.colHTime || 0;
+                if (timeA !== timeB) {
+                    return sortOrder === "OLDEST" ? (timeA - timeB) : (timeB - timeA);
+                }
+                const strCmp = String(a.colHLabel || a.fullDate || "").localeCompare(String(b.colHLabel || b.fullDate || ""));
+                if (strCmp !== 0) {
+                    return sortOrder === "OLDEST" ? strCmp : -strCmp;
+                }
+                return sortOrder === "OLDEST" ? (a._origIdx - b._origIdx) : (b._origIdx - a._origIdx);
+            });
+
+            if (badge) badge.innerText = `${photoEntries.length} Foto`;
+
+            if (photoEntries.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-[#FFFDF8] border border-purple-200/80 rounded-2xl p-8 text-center space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 mx-auto flex items-center justify-center text-lg">
+                            <i class="fa-regular fa-images"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold text-stone-800">Belum Ada Foto Dokumentasi pada Filter Ini</h3>
+                        <p class="text-[11px] text-stone-500 max-w-md mx-auto">Ambil foto sesi melalui tombol kamera pada tab <strong>Input &amp; Profiling</strong> atau ubah filter periode/module di atas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = photoEntries.map(item => {
+                const displaySrc = resolveGalleryImageSrc(item.photoUrl);
+                const isDriveLink = /^https?:\/\//i.test(item.photoUrl);
+                const statusBadge = item.status === "PASSED"
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-800 border border-teal-300">PASSED (${escapeHtml(item.score)})</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800 border border-purple-300">${escapeHtml(item.score)}</span>`;
+
+                return `
+                    <article class="bg-[#FFFDF8] border border-purple-200/80 rounded-2xl overflow-hidden shadow-md shadow-purple-200/20 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-stone-900 overflow-hidden cursor-pointer group" onclick='openPhotoLightbox(${JSON.stringify({
+                                src: displaySrc,
+                                rawUrl: isDriveLink ? item.photoUrl : "",
+                                title: `${item.name} — ${item.topic}`,
+                                subtitle: `${item.store} • ${item.fullDate} • Assessor: ${item.assessor}`,
+                                note: item.coachingNote || "-"
+                            })})'>
+                                <img src="${escapeHtmlAttr(displaySrc)}" alt="${escapeHtmlAttr(item.name)}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/640x360/FAF5FF/7E22CE?text=Foto+Drive+EMS';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-stone-950/75 backdrop-blur-xs text-white text-[10px] font-bold">
+                                    <i class="fa-solid fa-layer-group text-teal-400 mr-1"></i>${escapeHtml(item.topic)}
+                                </span>
+                                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#FFFDF7]/90 text-purple-900 text-[10px] font-extrabold opacity-90 group-hover:opacity-100">
+                                    <i class="fa-solid fa-expand mr-1"></i>Perbesar
+                                </span>
+                            </div>
+
+                            <div class="p-3.5 space-y-2">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-xs font-extrabold text-stone-900 leading-snug">${escapeHtml(item.name)}</h3>
+                                        <p class="text-[11px] font-semibold text-teal-800">${escapeHtml(item.store)}</p>
+                                    </div>
+                                    ${statusBadge}
+                                </div>
+
+                                <div class="text-[10px] text-stone-500 flex items-center justify-between pt-1 border-t border-purple-100">
+                                    <span><i class="fa-regular fa-calendar mr-1 text-purple-700"></i>${escapeHtml(item.fullDate)}</span>
+                                    <span class="truncate max-w-[140px]"><i class="fa-solid fa-user-tie mr-1 text-teal-600"></i>${escapeHtml(item.assessor)}</span>
+                                </div>
+
+                                <p class="text-[11px] text-stone-600 italic bg-[#FAF5FF] border border-purple-100 rounded-xl p-2 line-clamp-2">
+                                    "${escapeHtml(item.coachingNote || '-')}"
+                                </p>
+                            </div>
+                        </div>
+
+                        ${isDriveLink ? `
+                        <div class="px-3.5 pb-3">
+                            <a href="${escapeHtmlAttr(item.photoUrl)}" target="_blank" class="min-h-[40px] w-full py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] font-bold flex items-center justify-center transition">
+                                <i class="fa-brands fa-google-drive mr-1.5 text-teal-600"></i>Buka File Asli di Google Drive
+                            </a>
+                        </div>` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openPhotoLightbox(meta) {
+            const modal = document.getElementById('photoLightboxModal');
+            const img = document.getElementById('lightboxImage');
+            const title = document.getElementById('lightboxTitle');
+            const sub = document.getElementById('lightboxSubtitle');
+            const note = document.getElementById('lightboxNote');
+            const link = document.getElementById('lightboxDriveLink');
+
+            if (!modal || !img) return;
+            img.src = meta.src || "";
+            if (title) title.innerText = meta.title || "Preview Foto Dokumentasi";
+            if (sub) sub.innerText = meta.subtitle || "-";
+            if (note) note.innerText = `Komentar: ${meta.note || "-"}`;
+
+            if (link) {
+                if (meta.rawUrl) {
+                    link.href = meta.rawUrl;
+                    link.classList.remove('hidden');
+                } else {
+                    link.classList.add('hidden');
+                }
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closePhotoLightbox() {
+            const modal = document.getElementById('photoLightboxModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyExecutiveSummary() {
+            if (!latestSummarySnapshot) return;
+            navigator.clipboard.writeText(latestSummarySnapshot).then(() => {
+                alert("Ringkasan Eksekutif berhasil disalin ke clipboard! Siap ditempel ke WhatsApp / Email.");
+            }).catch(() => {
+                alert("Gagal menyalin teks otomatis.");
+            });
         }
 
         function exportExcel(mode) {
             document.getElementById('exportMenuDropdown').classList.add('hidden');
 
-            if (typeof XLSX === "undefined") {
-                alert("Library Excel belum termuat. Periksa koneksi internet Anda.");
+            if (typeof XLSX === 'undefined') {
+                alert("Library Excel belum selesai dimuat. Pastikan koneksi internet aktif lalu coba ulang.");
                 return;
             }
 
@@ -3428,248 +4022,178 @@
             const selStore = document.getElementById('sumFilterStore').value;
             const selTrainer = document.getElementById('sumFilterTrainer').value;
             const selTopic = document.getElementById('sumFilterTopic').value;
-            const topicsList = getDetectedTopics();
-            const displayTopics = (selTopic === "ALL") ? topicsList : topicsList.filter(t => t.toLowerCase() === selTopic.toLowerCase());
-            const periodTargetInfo = getDashboardPeriodTarget(selMonth);
+            const displayTopics = (selTopic === "ALL") ? currentActiveTopics : currentActiveTopics.filter(t => t.toLowerCase() === selTopic.toLowerCase());
 
             const wb = XLSX.utils.book_new();
-            const dateStamp = getLocalDateISO();
+            const timestampStamp = getLocalDateISO();
 
-            function appendExecutiveSheet() {
-                const total = currentFilteredHistory.length;
-                const passed = currentFilteredHistory.filter(i => i.status === "PASSED").length;
-                const retrain = currentFilteredHistory.filter(i => i.status === "RETRAINING").length;
-                const pending = currentFilteredHistory.filter(i => i.status === "BELUM DINILAI").length;
-                const assessed = passed + retrain;
-                const rate = assessed > 0 ? Math.round((passed / assessed) * 100) + "%" : "0%";
+            const totalSessions = currentFilteredHistory.length;
+            const passedSessions = currentFilteredHistory.filter(i => i.status === "PASSED").length;
+            const retrainingSessions = currentFilteredHistory.filter(i => i.status === "RETRAINING").length;
+            const unscoredSessions = currentFilteredHistory.filter(i => i.status === "BELUM DINILAI").length;
+            const assessedSessions = passedSessions + retrainingSessions;
+            const passRate = assessedSessions > 0 ? Math.round((passedSessions / assessedSessions) * 100) : 0;
+            const uniqueStaff = new Set(currentFilteredHistory.map(i => i.name.toLowerCase())).size;
+            const validScores = currentFilteredHistory.map(i => i.numericScore).filter(s => s !== null && !isNaN(s));
+            const avgScore = validScores.length > 0 ? Number((validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(1)) : 0;
 
-                const rows = [
-                    ["EMS — ECOSYSTEM MASTERY SESSIONS (EXECUTIVE SUMMARY)"],
-                    ["Tanggal Unduh", dateStamp],
-                    ["Filter Periode", selMonth],
-                    ["Target Bulanan per Toko (Hari × 2 Sesi)", periodTargetInfo.targetSessions],
-                    ["Filter Toko", selStore],
-                    ["Filter Trainer", selTrainer],
-                    ["Filter Modul", selTopic],
-                    [],
-                    ["RINGKASAN KPI UTAMA", "NILAI"],
-                    ["Total Sesi Evaluasi", total],
-                    ["Total PASSED", passed],
-                    ["Total RETRAINING", retrain],
-                    ["Total BELUM DINILAI", pending],
-                    ["Tingkat Kelulusan Keseluruhan", rate],
-                    [],
-                    ["PERFORMA PER MODUL", "Total Sesi", "Proporsi (%)", "Lulus", "Retraining", "Pass Rate"]
-                ];
+            const periodTargetInfo = getDashboardPeriodTarget(selMonth);
+            const perStoreQuota = periodTargetInfo.targetSessions;
+            const activeStoreCount = Math.max(currentStoreMatrixRows.length, 1);
+            const totalAllStoresQuota = perStoreQuota * activeStoreCount;
+            const targetAchievementPct = totalAllStoresQuota > 0 ? Math.round((totalSessions / totalAllStoresQuota) * 100) : 0;
 
-                topicsList.forEach(t => {
-                    const items = currentFilteredHistory.filter(h => h.topic.toLowerCase() === t.toLowerCase());
-                    const sharePct = total > 0 ? Math.round((items.length / total) * 100) + "%" : "0%";
-                    const p = items.filter(h => h.status === "PASSED").length;
-                    const r = items.filter(h => h.status === "RETRAINING").length;
-                    const assessed = p + r;
-                    const pr = assessed > 0 ? Math.round((p / assessed) * 100) + "%" : "0%";
-                    rows.push([t, items.length, sharePct, p, r, pr]);
+            const summarySheetRows = [
+                ["EXECUTIVE SUMMARY — EMS (ECOSYSTEM MASTERY SESSIONS)"],
+                ["Tanggal Export", timestampStamp],
+                ["Periode Bulan", selMonth],
+                ["Target per Toko (Hari x 2 Sesi)", `${perStoreQuota} sesi (${periodTargetInfo.daysInMonth} hari)`],
+                ["Filter Toko", selStore],
+                ["Filter Trainer", selTrainer],
+                ["Filter Topic", selTopic],
+                [],
+                ["INDIKATOR UTAMA (KPI)", "NILAI"],
+                ["Total Evaluasi EMS Masuk", totalSessions],
+                ["Total Target Sesi (Toko Aktif)", totalAllStoresQuota],
+                ["Capaian Target (%)", `${targetAchievementPct}%`],
+                ["Total Peserta Unik", uniqueStaff],
+                ["Rata-rata Skor", avgScore],
+                ["Sesi PASSED (Skor 80 ke atas)", passedSessions],
+                ["Sesi RETRAINING (Skor di bawah 80)", retrainingSessions],
+                ["Sesi BELUM DINILAI", unscoredSessions],
+                ["Pass Rate Nasional / Filter (%)", `${passRate}%`],
+                ["Total Toko Aktif", currentStoreMatrixRows.length]
+            ];
+
+            const storeHeader = ["No", "Store", "Area Manager", "Sub-Region", "Region", "Actual Sesi", "Target Sesi", "Sisa Target", "Capaian Target (%)", ...displayTopics, "Avg Skor", "Pass Rate (%)"];
+            const storeData = currentStoreMatrixRows.map((r, idx) => {
+                const assessed = r.totalPassed + r.totalRetrain;
+                const overallRate = assessed > 0 ? Math.round((r.totalPassed / assessed) * 100) : 0;
+                const avgStore = r.scoreCnt > 0 ? Number((r.scoreSum / r.scoreCnt).toFixed(1)) : 0;
+                const topicCols = displayTopics.map(t => {
+                    const stat = r.topics[t];
+                    if (!stat) return "Belum";
+                    const pct = Math.round((stat.passed / stat.total) * 100);
+                    return `${pct}% (${stat.passed}/${stat.total})`;
                 });
+                return [idx + 1, r.store, r.am, r.subRegion, r.region, r.totalSessions, r.targetQuota, r.remainingSessions, `${r.targetPct}%`, ...topicCols, avgStore, `${overallRate}%`];
+            });
 
-                const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 36 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Executive Summary");
-            }
+            const staffHeader = ["No", "Participants Name", "Store", "Jabatan", "Area Manager", ...displayTopics, "Avg Skor", "Total Lulus"];
+            const staffData = currentStaffMatrixRows.map((r, idx) => {
+                const avgStaff = r.scoreCnt > 0 ? Number((r.scoreSum / r.scoreCnt).toFixed(1)) : 0;
+                const topicCols = displayTopics.map(t => r.topics[t] ? `${r.topics[t]} (${r.topicScores[t]})` : "Belum");
+                return [idx + 1, r.name, r.store, r.position, r.am, ...topicCols, avgStaff, `${r.passedTopicsCount}/${displayTopics.length}`];
+            });
 
-            function appendStoreMatrixSheet() {
-                const header = [
-                    "Toko (Store)",
-                    "Region",
-                    "Area Manager",
-                    "Actual Sesi",
-                    "Target Bulanan",
-                    "Capaian Target (%)",
-                    "Sisa Sesi",
-                    ...displayTopics.map(t => `${t} (Pass/Tot)`),
-                    "Lulus",
-                    "Retraining",
-                    "Avg Skor",
-                    "Pass Rate"
-                ];
-                const rows = [header];
+            const retrainRows = currentFilteredHistory.filter(i => i.status === "RETRAINING" || i.status === "BELUM DINILAI").map((r, idx) => [
+                idx + 1, r.fullDate, r.name, r.store, r.am, r.topic, r.assessor, r.score, r.coachingNote
+            ]);
+            const retrainSheetData = [
+                ["No", "Date", "Participants Name", "Store", "Area Manager", "Topic", "Trainer Name", "Score", "Any Comment"],
+                ...retrainRows
+            ];
 
-                currentStoreMatrixRows.forEach(r => {
-                    const assessed = r.totalPassed + r.totalRetrain;
-                    const rate = assessed > 0 ? Math.round((r.totalPassed / assessed) * 100) + "%" : "0%";
-                    const avgStore = r.scoreCnt > 0 ? Number((r.scoreSum / r.scoreCnt).toFixed(1)) : 0;
-                    const topicCols = displayTopics.map(t => {
-                        const st = r.topics[t];
-                        if (!st) return "-";
-                        const pct = Math.round((st.passed / st.total) * 100);
-                        return `${pct}% (${st.passed}/${st.total})`;
-                    });
-                    rows.push([
-                        r.store,
-                        r.region,
-                        r.am,
-                        r.totalSessions,
-                        r.targetQuota,
-                        r.targetPct + "%",
-                        r.remainingSessions,
-                        ...topicCols,
-                        r.totalPassed,
-                        r.totalRetrain,
-                        avgStore,
-                        rate
-                    ]);
-                });
+            const logSheetData = [
+                ["No", "Timestamp", "Date", "Store", "Trainer Name", "Participants Name", "Sales Coach", "Topic", "Score", "Status", "Any Comment", "Photo Link"],
+                ...currentFilteredHistory.map((r, idx) => [
+                    idx + 1, r.timestamp, r.fullDate, r.store, r.assessor, r.name, r.salesCoach, r.topic, r.score, r.status, r.coachingNote, r.photoUrl || "-"
+                ])
+            ];
 
-                const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [
-                    { wch: 28 }, { wch: 16 }, { wch: 22 },
-                    { wch: 13 }, { wch: 15 }, { wch: 17 }, { wch: 12 },
-                    ...displayTopics.map(() => ({ wch: 16 })),
-                    { wch: 10 }, { wch: 12 }, { wch: 11 }, { wch: 12 }
-                ];
-                XLSX.utils.book_append_sheet(wb, ws, "Matriks Toko vs Target");
-            }
+            let fileName = `EMS_Executive_Report_${selMonth}_${timestampStamp}.xlsx`;
 
-            function appendStaffMatrixSheet() {
-                const header = ["Participants Name", "Toko", "Jabatan", "Area Manager", ...displayTopics, "Modul Tuntas", "Target Modul"];
-                const rows = [header];
-
-                currentStaffMatrixRows.forEach(r => {
-                    const topicCols = displayTopics.map(t => r.topics[t] ? `${r.topics[t]} (${r.topicScores[t]})` : "BELUM EVALUASI");
-                    rows.push([r.name, r.store, r.position, r.am, ...topicCols, r.passedTopicsCount, displayTopics.length]);
-                });
-
-                const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 20 }, ...displayTopics.map(() => ({ wch: 18 })), { wch: 12 }, { wch: 12 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Matriks Peserta");
-            }
-
-            function appendWatchlistSheet() {
-                const header = ["Date", "Participants Name", "Store", "Region", "Area Manager", "Topic", "Status", "Trainer Name", "Score", "Any Comment"];
-                const rows = [header];
-
-                currentFilteredHistory
-                    .filter(i => i.status !== "PASSED")
-                    .forEach(i => {
-                        rows.push([i.fullDate, i.name, i.store, i.region, i.am, i.topic, i.status, i.assessor, i.score, i.coachingNote]);
-                    });
-
-                const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 14 }, { wch: 26 }, { wch: 24 }, { wch: 15 }, { wch: 20 }, { wch: 18 }, { wch: 14 }, { wch: 22 }, { wch: 10 }, { wch: 40 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Prioritas Retraining");
-            }
-
-            function appendRawDataSheet() {
-                const header = ["Timestamp", "Store", "Trainer Name", "Participants name", "Participant Email", "Topic", "Month", "Date", "Score", "Any Comment"];
-                const rows = [header];
-
-                currentFilteredHistory.forEach(i => {
-                    rows.push([i.timestamp, i.store, i.assessor, i.name, i.salesCoach, i.topic, i.monthLabel, i.fullDate, i.score, i.coachingNote]);
-                });
-
-                const ws = XLSX.utils.aoa_to_sheet(rows);
-                ws["!cols"] = [{ wch: 22 }, { wch: 24 }, { wch: 22 }, { wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 12 }, { wch: 14 }, { wch: 10 }, { wch: 40 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Log Detail Evaluasi");
-            }
-
-            let fileName = `EMS_Executive_Report_${selMonth}_${dateStamp}.xlsx`;
             if (mode === "full") {
-                appendExecutiveSheet();
-                appendStoreMatrixSheet();
-                appendStaffMatrixSheet();
-                appendWatchlistSheet();
-                appendRawDataSheet();
-                fileName = `EMS_Executive_Pack_${selMonth}_${dateStamp}.xlsx`;
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summarySheetRows), "1_Executive_Summary");
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([storeHeader, ...storeData]), "2_Matriks_Toko");
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([staffHeader, ...staffData]), "3_Rapor_Peserta");
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(retrainSheetData), "4_Action_Retraining");
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(logSheetData), "5_Log_Detail");
             } else if (mode === "store_matrix") {
-                appendStoreMatrixSheet();
-                fileName = `EMS_Matriks_Toko_Target_${selMonth}_${dateStamp}.xlsx`;
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([storeHeader, ...storeData]), "Matriks_Toko");
+                fileName = `EMS_Matriks_Toko_${selMonth}_${timestampStamp}.xlsx`;
             } else if (mode === "staff_matrix") {
-                appendStaffMatrixSheet();
-                fileName = `EMS_Matriks_Peserta_${selMonth}_${dateStamp}.xlsx`;
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([staffHeader, ...staffData]), "Rapor_Peserta");
+                fileName = `EMS_Rapor_Peserta_${selMonth}_${timestampStamp}.xlsx`;
             } else if (mode === "watchlist") {
-                appendWatchlistSheet();
-                fileName = `EMS_Action_Plan_Retraining_${selMonth}_${dateStamp}.xlsx`;
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(retrainSheetData), "Action_Retraining");
+                fileName = `EMS_Action_Plan_Retraining_${selMonth}_${timestampStamp}.xlsx`;
             }
 
             XLSX.writeFile(wb, fileName);
         }
 
-        function copyExecutiveSummary() {
-            if (!latestSummarySnapshot) {
-                renderManagementSummary();
-            }
-            const plainText = latestSummarySnapshot.replace(/<[^>]+>/g, "");
-            navigator.clipboard.writeText(plainText).then(() => {
-                alert("Ringkasan eksekutif berhasil disalin ke clipboard! Siap ditempel ke WhatsApp / Teams.");
-            }).catch(() => {
-                alert("Gagal menyalin teks secara otomatis.");
-            });
-        }
-
-        function clearStaffSearch() {
-            const input = document.getElementById('staffInput');
-            const clearBtn = document.getElementById('clearStaffBtn');
-            if (input) {
-                input.value = "";
-                input.focus();
-            }
-            if (clearBtn) clearBtn.classList.add('hidden');
-            autofillProfile();
-            openStaffSuggestions();
-        }
-
         function autofillProfile() {
-            const staffName = document.getElementById('staffInput').value.trim();
+            const staffInput = document.getElementById('staffInput');
+            const inputName = staffInput ? staffInput.value.trim() : "";
             const profileCard = document.getElementById('profileCard');
             const clearBtn = document.getElementById('clearStaffBtn');
-            if (clearBtn) clearBtn.classList.toggle('hidden', !staffName);
+            const assessorInput = document.getElementById('assessorInput');
+            const assessorAutoBadge = document.getElementById('assessorAutoBadge');
 
-            if (!staffName) {
+            if (clearBtn) {
+                if (inputName) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+
+            if(!inputName) {
                 profileCard.classList.add('hidden');
                 selectedStaffProfile = null;
                 lockedModulesForStaff.clear();
-                updateModuleLockBanner();
+                const lockBanner = document.getElementById('moduleLockBanner');
+                if (lockBanner) lockBanner.classList.add('hidden');
                 refreshModuleCardsState();
                 return;
             }
 
-            const emp = masterEmployees.find(e => getEmpName(e).toLowerCase() === staffName.toLowerCase());
+            const emp = masterEmployees.find(e => e && getEmpName(e).toLowerCase() === inputName.toLowerCase());
 
-            if (emp) {
-                const rawCols = emp.map(v => (v !== undefined && v !== null ? String(v).trim() : ""));
-                const detectedEmail = rawCols.find(v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (rawCols[4] && rawCols[4].includes("@") ? rawCols[4] : "-");
-                const detectedExp = rawCols.find(v => /(tahun|bulan|hari|year|month|day)/i.test(v)) || rawCols[7] || "-";
-                const detectedPos = rawCols[6] && !rawCols[6].includes("@") && !/(tahun|bulan|hari)/i.test(rawCols[6]) ? rawCols[6] : "-";
+            if(emp) {
+                const storeName = emp[1] ? String(emp[1]).trim() : "";
+                const resolvedName = getEmpName(emp);
 
                 selectedStaffProfile = {
-                    name: getEmpName(emp),
-                    store: rawCols[1] || "-",
-                    nik: rawCols[3] || "-",
-                    email: detectedEmail,
-                    joinDate: rawCols[5] || "-",
-                    position: detectedPos,
-                    exp: detectedExp,
-                    am: rawCols[8] || "-",
-                    trainerHo: rawCols[10] || "-",
-                    subRegion: rawCols[11] || "-",
-                    region: rawCols[12] || "-"
+                    store: storeName,
+                    name: resolvedName,
+                    nik: emp[3],
+                    exp: emp[4],
+                    email: emp[5],
+                    pos: emp[6],
+                    salesCoach: emp[7],
+                    am: emp[8],
+                    trainerHo: emp[10],
+                    subRegion: emp[11],
+                    region: emp[12]
                 };
 
-                document.getElementById('pStore').innerText = selectedStaffProfile.store;
-                document.getElementById('pNik').innerText = selectedStaffProfile.nik;
-                document.getElementById('pPos').innerText = selectedStaffProfile.position;
-                document.getElementById('pExp').innerText = selectedStaffProfile.exp;
-                document.getElementById('pEmail').innerText = selectedStaffProfile.email;
-                document.getElementById('pAm').innerText = selectedStaffProfile.am;
-                document.getElementById('pTrainer').innerText = selectedStaffProfile.trainerHo;
-                document.getElementById('pSubReg').innerText = selectedStaffProfile.subRegion;
-                document.getElementById('pReg').innerText = selectedStaffProfile.region;
+                document.getElementById('pStore').innerText = selectedStaffProfile.store || "-";
+                document.getElementById('pNik').innerText = selectedStaffProfile.nik || "-";
+                document.getElementById('pPos').innerText = selectedStaffProfile.pos || "-";
+                document.getElementById('pExp').innerText = selectedStaffProfile.exp || "-";
+                document.getElementById('pEmail').innerText = selectedStaffProfile.email || "-";
+                document.getElementById('pAm').innerText = selectedStaffProfile.am || "-";
+                document.getElementById('pTrainer').innerText = selectedStaffProfile.trainerHo || "-";
+                document.getElementById('pSubReg').innerText = selectedStaffProfile.subRegion || "-";
+                document.getElementById('pReg').innerText = selectedStaffProfile.region || "-";
 
-                const assessorInput = document.getElementById('assessorInput');
-                const autoBadge = document.getElementById('assessorAutoBadge');
-                if (assessorInput && selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-") {
-                    assessorInput.value = selectedStaffProfile.trainerHo;
-                    if (autoBadge) autoBadge.classList.remove('hidden');
+                if (assessorInput && storeName) {
+                    const storeTrainer = masterEmployees.find(e => {
+                        const sameStore = e[1] && String(e[1]).trim().toLowerCase() === storeName.toLowerCase();
+                        const position = e[6] ? String(e[6]).trim().toLowerCase() : "";
+                        const isTrainerRole = position.includes("store trainer") || position === "trainer" || position.includes("trainer");
+                        return sameStore && isTrainerRole;
+                    });
+
+                    if (storeTrainer && getEmpName(storeTrainer)) {
+                        assessorInput.value = getEmpName(storeTrainer);
+                        if (assessorAutoBadge) {
+                            assessorAutoBadge.innerText = "Auto Store Trainer";
+                            assessorAutoBadge.classList.remove('hidden');
+                        }
+                    } else {
+                        assessorInput.value = "";
+                        if (assessorAutoBadge) assessorAutoBadge.classList.add('hidden');
+                    }
                 }
 
                 profileCard.classList.remove('hidden');
@@ -3678,631 +4202,434 @@
                 profileCard.classList.add('hidden');
                 selectedStaffProfile = null;
                 lockedModulesForStaff.clear();
-                updateModuleLockBanner();
+                const lockBanner = document.getElementById('moduleLockBanner');
+                if (lockBanner) lockBanner.classList.add('hidden');
                 refreshModuleCardsState();
             }
         }
 
-        function updateModuleLockBanner() {
-            const banner = document.getElementById('moduleLockBanner');
-            const bannerText = document.getElementById('moduleLockBannerText');
-            if (!banner || !bannerText) return;
-
-            const targetDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
-            if (!selectedStaffProfile || lockedModulesForStaff.size === 0) {
-                banner.classList.add('hidden');
-                return;
+        function clearStaffSearch() {
+            const staffInput = document.getElementById('staffInput');
+            const assessorInput = document.getElementById('assessorInput');
+            const assessorAutoBadge = document.getElementById('assessorAutoBadge');
+            const staffDrop = document.getElementById('staffSuggestionDropdown');
+            if (staffInput) {
+                staffInput.value = "";
+                staffInput.focus();
             }
-
-            const sameDayTopics = [...lockedModulesForStaff].map(t => normalizeTopicName(t)).join(', ');
-            const hoName = selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-"
-                ? selectedStaffProfile.trainerHo
-                : "Trainer HO";
-            bannerText.innerHTML = `<strong>${escapeHtml(selectedStaffProfile.name)}</strong> sudah memiliki catatan modul <strong>${escapeHtml(sameDayTopics)}</strong> pada tanggal <strong>${escapeHtml(targetDate)}</strong> — penguncian hanya berlaku untuk <strong>modul yang sama</strong> di tanggal tersebut (modul lain tetap dapat dipilih). Hubungi <strong>Trainer HO</strong> (<strong>${escapeHtml(hoName)}</strong>) jika perlu pengecualian.`;
-            banner.classList.remove('hidden');
+            if (staffDrop) staffDrop.classList.add('hidden');
+            if (assessorInput) assessorInput.value = "";
+            if (assessorAutoBadge) assessorAutoBadge.classList.add('hidden');
+            autofillProfile();
         }
 
         function updateStaffHistory() {
-            if (!selectedStaffProfile) return;
+            if(!selectedStaffProfile) return;
 
-            const filterBulan = document.getElementById('filterBulan').value;
-            const targetDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
+            const selectedMonth = document.getElementById('filterBulan').value;
+            const dateInputEl = document.getElementById('dateInput');
+            const selectedDate = (dateInputEl && dateInputEl.value) ? dateInputEl.value : getLocalDateISO();
             const historyDiv = document.getElementById('historyTopics');
 
-            const staffEmailLower = String(selectedStaffProfile.email || "").trim().toLowerCase();
-            const staffNameLower = String(selectedStaffProfile.name || "").trim().toLowerCase();
-
-            const sameDayRecords = submitHistoryData.filter(item => {
-                const matchDate = item.fullDate === targetDate;
-                const matchEmail = staffEmailLower && String(item.salesCoach || "").trim().toLowerCase() === staffEmailLower;
-                const matchName = String(item.name || "").trim().toLowerCase() === staffNameLower;
-                return matchDate && (matchEmail || matchName);
-            });
-
-            lockedModulesForStaff = new Set(
-                sameDayRecords
-                    .map(r => normalizeTopicName(r.topic))
-                    .filter(t => t && t !== "-")
-                    .map(t => t.toLowerCase())
+            const staffAllRecords = submitHistoryData.filter(item =>
+                item.name && item.name.toLowerCase() === selectedStaffProfile.name.toLowerCase()
             );
-            updateModuleLockBanner();
-            refreshModuleCardsState();
 
-            const matchingHistory = submitHistoryData.filter(item => {
-                const matchName = item.name.toLowerCase() === staffNameLower;
-                const matchMonth = (filterBulan === "ALL") || (item.dateStr === filterBulan);
-                return matchName && matchMonth;
+            const staffRecords = staffAllRecords.filter(item => {
+                const matchMonth = (selectedMonth === "ALL") || (item.dateStr === selectedMonth);
+                return matchMonth;
             });
 
-            if (matchingHistory.length === 0) {
-                const bulanLabel = filterBulan === "ALL" ? "semua periode" : `bulan ${filterBulan}`;
-                historyDiv.innerHTML = `<span class="italic text-stone-400">Belum ada riwayat evaluasi pada ${bulanLabel}.</span>`;
-                return;
+            lockedModulesForStaff.clear();
+            staffAllRecords.forEach(r => {
+                if (r.fullDate === selectedDate && r.topic && r.topic !== "-") {
+                    lockedModulesForStaff.add(r.topic.toLowerCase());
+                }
+            });
+
+            const lockBanner = document.getElementById('moduleLockBanner');
+            const lockBannerText = document.getElementById('moduleLockBannerText');
+            if (lockBanner && lockBannerText) {
+                if (lockedModulesForStaff.size > 0) {
+                    const lockedList = [...lockedModulesForStaff].map(m => normalizeTopicName(m)).join(", ");
+                    const hoName = selectedStaffProfile.trainerHo ? ` (${selectedStaffProfile.trainerHo})` : "";
+                    lockBannerText.innerHTML = `<strong>Modul Terkunci pada ${selectedDate}:</strong> ${escapeHtml(lockedList)}. Modul lain tetap dapat dipilih; untuk modul yang sama hari ini silakan contact Trainer HO${escapeHtml(hoName)}.`;
+                    lockBanner.classList.remove('hidden');
+                } else {
+                    lockBanner.classList.add('hidden');
+                }
             }
 
-            historyDiv.innerHTML = matchingHistory.map(h => {
-                const isPass = h.status === "PASSED";
-                const isUnscored = h.status === "BELUM DINILAI";
-                const badgeStyle = isPass
-                    ? "bg-teal-50 text-teal-800 border-teal-300"
-                    : (isUnscored ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-purple-50 text-purple-800 border-purple-300");
-                const icon = isPass ? "✓" : (isUnscored ? "•" : "⚠");
-                return `<span class="px-2.5 py-1 rounded-lg border text-[10px] font-bold ${badgeStyle}" title="${escapeHtmlAttr(h.coachingNote || '')}">${icon} ${escapeHtml(h.topic)} (${escapeHtml(h.score)}) • ${escapeHtml(h.fullDate)}</span>`;
-            }).join('');
+            refreshModuleCardsState();
+
+            if(staffRecords.length === 0) {
+                historyDiv.innerHTML = `<span class="text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-200 font-medium">Belum ada riwayat pada periode ini (Semua 4 modul terbuka).</span>`;
+            } else {
+                historyDiv.innerHTML = staffRecords.map(r => {
+                    const isPassed = r.status === "PASSED";
+                    const isUnscored = r.status === "BELUM DINILAI";
+                    const badgeColor = isPassed
+                        ? "bg-teal-50 text-teal-800 border-teal-300"
+                        : (isUnscored
+                            ? "bg-amber-50 text-amber-800 border-amber-300"
+                            : "bg-purple-100 text-purple-800 border-purple-300");
+                    const isLockedToday = r.fullDate === selectedDate;
+                    const lockIcon = isLockedToday
+                        ? `<i class="fa-solid fa-lock text-amber-600 mr-1" title="Modul ini terkunci pada tanggal ${escapeHtmlAttr(selectedDate)}"></i>`
+                        : "";
+                    return `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold border ${badgeColor}">${lockIcon}${escapeHtml(r.topic)} (${isUnscored ? 'BELUM DINILAI' : escapeHtml(r.score)}) • ${escapeHtml(r.fullDate)}</span>`;
+                }).join('');
+            }
         }
 
         function updateScoreBadge() {
-            const val = document.getElementById('scoreSelect').value;
-            const badge = document.getElementById('scoreStatusBadge');
-            if (!badge) return;
-            const num = parseInt(val, 10);
-            if (!num) {
-                badge.innerText = "Pilih Skor";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200";
-                return;
-            }
-            if (num >= 80) {
-                badge.innerText = `PASSED (${num})`;
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-teal-100 text-teal-900 border border-teal-300";
+            const scoreEl = document.getElementById('scoreSelect');
+            const badgeEl = document.getElementById('scoreStatusBadge');
+            if (!scoreEl || !badgeEl) return;
+            const val = Number(scoreEl.value);
+            if (!scoreEl.value) {
+                badgeEl.innerText = "Pilih Skor";
+                badgeEl.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-800 border border-amber-200";
+            } else if (val >= 80) {
+                badgeEl.innerText = `PASSED (${val})`;
+                badgeEl.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-teal-50 text-teal-800 border border-teal-300";
             } else {
-                badge.innerText = `RETRAINING (${num})`;
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-purple-100 text-purple-900 border border-purple-300";
+                badgeEl.innerText = `RETRAINING (${val})`;
+                badgeEl.className = "text-[10px] px-2 py-0.5 rounded-md font-extrabold bg-purple-100 text-purple-800 border border-purple-300";
             }
         }
 
         function toggleSubmitButtonState() {
             const cb = document.getElementById('tncCheckbox');
             const btn = document.getElementById('submitBtn');
-            if (btn && cb) {
-                btn.disabled = !cb.checked || isSubmitting;
-            }
+            btn.disabled = !cb.checked;
         }
 
-        let pendingHoDuplicatePayload = null;
+        let pendingDuplicatePayload = null;
+        let pendingDuplicateMeta = null;
 
-        function showEmsToast(message, type = "success") {
-            const container = document.getElementById('emsToastContainer');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const isSuccess = type === "success";
-            toast.className = `animate-pop-in pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 ${
-                isSuccess
-                    ? "bg-gradient-to-r from-[#7E22CE] to-[#0D9488] text-white border-teal-300/60"
-                    : "bg-rose-600 text-white border-rose-300"
-            }`;
-            toast.innerHTML = `
-                <i class="fa-solid ${isSuccess ? 'fa-circle-check text-teal-200' : 'fa-circle-exclamation'} text-base shrink-0"></i>
-                <span class="leading-snug">${escapeHtml(message)}</span>
-            `;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateY(-6px)";
-                toast.style.transition = "all 0.3s ease";
-                setTimeout(() => toast.remove(), 300);
-            }, 3400);
+        function getStaffEmailKey(profile) {
+            if (!profile) return "";
+            const email = profile.email ? String(profile.email).trim().toLowerCase() : "";
+            return email || String(profile.name || "").trim().toLowerCase();
         }
 
-        function resetFormAfterSubmit(submittedModule) {
-            if (submittedModule) {
-                removeModulePhoto(submittedModule);
+        function findSameDayEmailDuplicateRecords(profile, targetDateISO, targetModule) {
+            if (!profile || !targetDateISO) return [];
+            const targetEmail = profile.email ? String(profile.email).trim().toLowerCase() : "";
+            const targetName = profile.name ? String(profile.name).trim().toLowerCase() : "";
+            const normTargetMod = normalizeTopicName(targetModule).toLowerCase();
+
+            return submitHistoryData.filter(item => {
+                if (item.fullDate !== targetDateISO) return false;
+                if (normTargetMod && normalizeTopicName(item.topic).toLowerCase() !== normTargetMod) return false;
+                const itemName = item.name ? String(item.name).trim().toLowerCase() : "";
+                if (itemName && targetName && itemName === targetName) return true;
+
+                if (targetEmail && itemName) {
+                    const matchedEmp = masterEmployees.find(e => e && getEmpName(e).toLowerCase() === itemName);
+                    const itemEmail = matchedEmp && matchedEmp[5] ? String(matchedEmp[5]).trim().toLowerCase() : "";
+                    if (itemEmail && itemEmail === targetEmail) return true;
+                }
+                return false;
+            });
+        }
+
+        function openHoDuplicateConfirmModal(duplicateRecords, payload, meta) {
+            pendingDuplicatePayload = payload;
+            pendingDuplicateMeta = meta;
+
+            const modal = document.getElementById('hoDuplicateConfirmModal');
+            const emailLbl = document.getElementById('hoDupEmailLabel');
+            const modLbl = document.getElementById('hoDupModuleLabel');
+            const dateLbl = document.getElementById('hoDupDateLabel');
+            const listEl = document.getElementById('hoDupHistoryList');
+            const hoNameInp = document.getElementById('hoTrainerConfirmName');
+            const hoReasonInp = document.getElementById('hoTrainerConfirmReason');
+            const ackCb = document.getElementById('hoTrainerAckCheckbox');
+
+            const displayEmail = (selectedStaffProfile && selectedStaffProfile.email)
+                ? selectedStaffProfile.email
+                : (selectedStaffProfile ? selectedStaffProfile.name : "-");
+
+            if (emailLbl) emailLbl.innerText = displayEmail;
+            if (modLbl) modLbl.innerText = meta.selectedModule || "-";
+            if (dateLbl) dateLbl.innerText = meta.evalDate || "-";
+            if (hoNameInp) hoNameInp.value = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "";
+            if (hoReasonInp) hoReasonInp.value = "";
+            if (ackCb) ackCb.checked = false;
+
+            if (listEl) {
+                listEl.innerHTML = duplicateRecords.map((rec, idx) => `
+                    <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0">
+                            <div class="font-bold text-stone-800 truncate">${idx + 1}. ${escapeHtml(rec.topic)} — <span class="text-purple-800">${escapeHtml(rec.name)}</span></div>
+                            <div class="text-[10px] text-stone-500 truncate">Assessor: ${escapeHtml(rec.assessor)} • Jam/Log: ${escapeHtml(rec.timestamp)}</div>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-md font-extrabold text-[10px] ${rec.status === 'PASSED' ? 'bg-teal-50 text-teal-800 border border-teal-300' : 'bg-purple-100 text-purple-800 border border-purple-300'}">
+                            Skor ${escapeHtml(rec.score)}
+                        </span>
+                    </div>
+                `).join('');
             }
-            const staffInput = document.getElementById('staffInput');
-            const clearBtn = document.getElementById('clearStaffBtn');
-            const profileCard = document.getElementById('profileCard');
-            const scoreSelect = document.getElementById('scoreSelect');
-            const noteInput = document.getElementById('coachingNoteInput');
-            const tncCb = document.getElementById('tncCheckbox');
 
-            if (staffInput) staffInput.value = "";
-            if (clearBtn) clearBtn.classList.add('hidden');
-            if (profileCard) profileCard.classList.add('hidden');
-            selectedStaffProfile = null;
-            lockedModulesForStaff.clear();
-            updateModuleLockBanner();
-
-            selectedEmsModule = "";
-            refreshModuleCardsState();
-
-            if (scoreSelect) scoreSelect.value = "";
-            updateScoreBadge();
-            if (noteInput) noteInput.value = "";
-            if (tncCb) tncCb.checked = false;
-            toggleSubmitButtonState();
+            if (modal) modal.classList.remove('hidden');
         }
 
         function closeHoDuplicateConfirmModal() {
             const modal = document.getElementById('hoDuplicateConfirmModal');
             if (modal) modal.classList.add('hidden');
-            pendingHoDuplicatePayload = null;
-        }
-
-        function openHoDuplicateConfirmModal(payload, duplicateRecords) {
-            pendingHoDuplicatePayload = payload;
-            const emailEl = document.getElementById('hoDupEmailLabel');
-            const moduleEl = document.getElementById('hoDupModuleLabel');
-            const dateEl = document.getElementById('hoDupDateLabel');
-            const listEl = document.getElementById('hoDupHistoryList');
-            const hoNameInput = document.getElementById('hoTrainerConfirmName');
-            const hoReasonInput = document.getElementById('hoTrainerConfirmReason');
-            const ackCb = document.getElementById('hoTrainerAckCheckbox');
-
-            if (emailEl) emailEl.innerText = payload.salesCoach || payload.staffName || "-";
-            if (moduleEl) moduleEl.innerText = normalizeTopicName(payload.module) || "-";
-            if (dateEl) dateEl.innerText = payload.date || "-";
-
-            if (hoNameInput) {
-                hoNameInput.value = (selectedStaffProfile && selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-")
-                    ? selectedStaffProfile.trainerHo
-                    : "";
-            }
-            if (hoReasonInput) hoReasonInput.value = "";
-            if (ackCb) ackCb.checked = false;
-
-            if (listEl) {
-                listEl.innerHTML = duplicateRecords.map(r => `
-                    <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                        <div class="min-w-0">
-                            <div class="font-bold text-stone-800 truncate">${escapeHtml(r.name || "-")} • <span class="text-purple-800">${escapeHtml(r.topic || "-")}</span></div>
-                            <div class="text-[10px] text-stone-500 truncate">Toko: ${escapeHtml(r.store || "-")} • Assessor: ${escapeHtml(r.assessor || "-")}</div>
-                        </div>
-                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 font-extrabold text-[10px]">Skor ${escapeHtml(r.score || "-")}</span>
-                    </div>
-                `).join('');
-            }
-
-            const modal = document.getElementById('hoDuplicateConfirmModal');
-            if (modal) modal.classList.remove('hidden');
+            pendingDuplicatePayload = null;
+            pendingDuplicateMeta = null;
         }
 
         function proceedConfirmedHoDuplicateSubmit() {
-            if (!pendingHoDuplicatePayload) return;
-            const hoNameInput = document.getElementById('hoTrainerConfirmName');
-            const hoReasonInput = document.getElementById('hoTrainerConfirmReason');
+            const hoNameInp = document.getElementById('hoTrainerConfirmName');
+            const hoReasonInp = document.getElementById('hoTrainerConfirmReason');
             const ackCb = document.getElementById('hoTrainerAckCheckbox');
 
-            const hoName = hoNameInput ? hoNameInput.value.trim() : "";
-            const hoReason = hoReasonInput ? hoReasonInput.value.trim() : "";
-            const ackChecked = ackCb ? ackCb.checked : false;
+            const hoTrainerName = hoNameInp ? hoNameInp.value.trim() : "";
+            const hoReason = hoReasonInp ? hoReasonInp.value.trim() : "";
 
-            if (!hoName) {
-                alert("Silakan isi Nama Trainer HO yang mengonfirmasi.");
-                if (hoNameInput) hoNameInput.focus();
+            if (!hoTrainerName) {
+                alert("Wajib mengisi Nama Trainer HO yang memberikan konfirmasi.");
+                if (hoNameInp) hoNameInp.focus();
                 return;
             }
             if (!hoReason) {
-                alert("Silakan isi alasan/catatan persetujuan dari Trainer HO.");
-                if (hoReasonInput) hoReasonInput.focus();
+                alert("Wajib mengisi alasan / catatan persetujuan Trainer HO.");
+                if (hoReasonInp) hoReasonInp.focus();
                 return;
             }
-            if (!ackChecked) {
-                alert("Centang pernyataan konfirmasi dari Trainer HO terlebih dahulu.");
-                if (ackCb) ackCb.focus();
+            if (!ackCb || !ackCb.checked) {
+                alert("Silakan centang kotak pernyataan konfirmasi Trainer HO terlebih dahulu.");
+                return;
+            }
+            if (!pendingDuplicatePayload || !pendingDuplicateMeta) {
+                closeHoDuplicateConfirmModal();
                 return;
             }
 
-            const mergedNote = `${pendingHoDuplicatePayload.anyComment || pendingHoDuplicatePayload.coachingNote} [Konfirmasi Trainer HO: ${hoName} — ${hoReason}]`;
-            const confirmedPayload = {
-                ...pendingHoDuplicatePayload,
-                hoConfirmedBy: hoName,
-                hoConfirmationReason: hoReason,
-                anyComment: mergedNote,
-                coachingNote: mergedNote
-            };
+            const payloadToSend = { ...pendingDuplicatePayload };
+            const metaToSend = { ...pendingDuplicateMeta };
+
+            payloadToSend.coachingNote = `${payloadToSend.coachingNote} [KONFIRMASI TRAINER HO: ${hoTrainerName} — ${hoReason}]`;
+            payloadToSend.hoConfirmedBy = hoTrainerName;
+            payloadToSend.hoConfirmReason = hoReason;
+            payloadToSend.allowDuplicateOverride = true;
+
+            metaToSend.coachingNote = payloadToSend.coachingNote;
+            metaToSend.fingerprint = `${metaToSend.fingerprint}|ho:${hoTrainerName.toLowerCase()}:${Date.now()}`;
 
             closeHoDuplicateConfirmModal();
-            executeAssessmentSubmission(confirmedPayload);
+            executeSubmitAssessmentRequest(payloadToSend, metaToSend);
         }
 
         function submitAssessment() {
             if (isSubmitting) return;
 
-            const tncChecked = document.getElementById('tncCheckbox').checked;
-            if (!tncChecked) {
-                alert("Silakan centang persetujuan TnC terlebih dahulu sebelum menyimpan hasil evaluasi.");
-                return;
-            }
-
-            const staffName = document.getElementById('staffInput').value.trim();
-            const assessor = document.getElementById('assessorInput').value.trim();
-            const date = document.getElementById('dateInput').value;
+            const assessorName = document.getElementById('assessorInput').value.trim();
+            const evalDate = document.getElementById('dateInput').value;
+            const selectedModule = selectedEmsModule;
             const scoreVal = document.getElementById('scoreSelect').value;
-            const coachingNoteInput = document.getElementById('coachingNoteInput');
-            const coachingNote = coachingNoteInput ? coachingNoteInput.value.trim() : "";
+            const coachingNote = document.getElementById('coachingNoteInput').value.trim();
+            const isTncChecked = document.getElementById('tncCheckbox').checked;
 
-            if (!staffName || !selectedEmsModule || !assessor || !date || !scoreVal || !coachingNote) {
-                alert("Mohon lengkapi seluruh field wajib: Nama Peserta, Topic/Module, Assessor, Tanggal, Score (10-100), dan Any Comment.");
-                if (!coachingNote && coachingNoteInput) coachingNoteInput.focus();
+            if(!selectedStaffProfile) {
+                alert("Silakan pilih Participants Name terlebih dahulu dari daftar.");
+                return;
+            }
+            if(!selectedModule) {
+                alert("Silakan pilih salah satu dari 4 kartu Topic / Module terlebih dahulu.");
+                return;
+            }
+            if(!assessorName) {
+                alert("Silakan isi Nama Assessor / Trainer.");
+                return;
+            }
+            if(!evalDate) {
+                alert("Silakan pilih Tanggal Kegiatan.");
+                return;
+            }
+            if(!scoreVal) {
+                alert("Silakan pilih Score (10 – 100) terlebih dahulu.");
+                return;
+            }
+            if(!coachingNote) {
+                alert("Kolom Any Comment wajib diisi. Silakan tuliskan catatan observasi atau komentar terlebih dahulu.");
+                document.getElementById('coachingNoteInput').focus();
+                return;
+            }
+            if(!isTncChecked) {
+                alert("Anda wajib mencentang persetujuan Terms & Conditions (TnC) terlebih dahulu.");
                 return;
             }
 
-            const photoObj = modulePhotos[selectedEmsModule];
-            if (!photoObj || !photoObj.base64) {
-                alert(`Dokumentasi foto untuk modul "${selectedEmsModule}" wajib diunggah/diambil terlebih dahulu.`);
+            const photoObj = modulePhotos[selectedModule] || null;
+            const numericScore = Number(scoreVal);
+            const isPassed = numericScore >= 80;
+            const statusText = isPassed ? "PASSED" : "RETRAINING";
+
+            const baseFingerprint = [
+                getStaffEmailKey(selectedStaffProfile),
+                selectedStaffProfile.name.toLowerCase(),
+                evalDate,
+                selectedModule.toLowerCase(),
+                String(numericScore),
+                coachingNote.toLowerCase()
+            ].join("|");
+
+            if (recentSubmittedFingerprints.has(baseFingerprint)) {
+                alert("Data evaluasi ini baru saja dikirim. Silakan tunggu atau ganti modul/tanggal.");
                 return;
             }
-
-            if (isModuleLockedForCurrentStaff(selectedEmsModule)) {
-                const hoLabel = (selectedStaffProfile && selectedStaffProfile.trainerHo) ? selectedStaffProfile.trainerHo : "Trainer HO";
-                alert(`⚠️ PERINGATAN: Modul "${selectedEmsModule}" sudah tercatat untuk ${selectedStaffProfile.name} pada tanggal yang sama dan terkunci. Silakan contact Trainer HO (${hoLabel}) jika perlu tindak lanjut/pengecualian.`);
-                refreshModuleCardsState();
-                return;
-            }
-
-            const scoreNum = parseInt(scoreVal, 10);
-            const monthStr = date.slice(0, 7);
-            const salesCoachEmail = selectedStaffProfile ? selectedStaffProfile.email : "-";
-            const submissionId = `EMS-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
             const payload = {
                 action: "submitAssessment",
-                submissionId: submissionId,
-                store: selectedStaffProfile ? selectedStaffProfile.store : "-",
-                trainerName: assessor,
-                assessor: assessor,
-                participantsName: staffName,
-                staffName: staffName,
-                email: salesCoachEmail,
-                participantsSalesCoach: salesCoachEmail,
-                salesCoach: salesCoachEmail,
-                topic: selectedEmsModule,
-                module: selectedEmsModule,
-                month: monthStr,
-                date: date,
-                score: scoreNum,
-                anyComment: coachingNote,
+                timestamp: new Date().toISOString(),
+                store: selectedStaffProfile.store,
+                assessor: assessorName,
+                participantName: selectedStaffProfile.name,
+                salesCoach: selectedStaffProfile.salesCoach,
+                topic: selectedModule,
+                date: evalDate,
+                score: numericScore,
+                status: statusText,
                 coachingNote: coachingNote,
-                photoBase64: photoObj.base64,
-                photoFileName: photoObj.fileName
+                photoBase64: photoObj ? photoObj.base64 : "",
+                photoFileName: photoObj ? photoObj.fileName : "",
+                tncAccepted: true
             };
 
-            const normalizedEmail = String(salesCoachEmail || "").trim().toLowerCase();
-            const normalizedName = String(staffName || "").trim().toLowerCase();
-            const normalizedModule = normalizeTopicName(selectedEmsModule).trim().toLowerCase();
-            const sameDayEmailDuplicates = submitHistoryData.filter(item => {
-                const sameDate = item.fullDate === date;
-                const sameEmail = normalizedEmail && normalizedEmail !== "-" &&
-                    String(item.salesCoach || "").trim().toLowerCase() === normalizedEmail;
-                const sameName = String(item.name || "").trim().toLowerCase() === normalizedName;
-                const sameModule = normalizeTopicName(item.topic).trim().toLowerCase() === normalizedModule;
-                return sameDate && (sameEmail || sameName) && sameModule;
-            });
+            const meta = {
+                evalDate,
+                selectedModule,
+                assessorName,
+                numericScore,
+                statusText,
+                coachingNote,
+                photoObj,
+                fingerprint: baseFingerprint
+            };
 
-            if (sameDayEmailDuplicates.length > 0 && !payload.hoConfirmedBy) {
-                openHoDuplicateConfirmModal(payload, sameDayEmailDuplicates);
+            const sameDayDuplicates = findSameDayEmailDuplicateRecords(selectedStaffProfile, evalDate, selectedModule);
+            if (sameDayDuplicates.length > 0) {
+                openHoDuplicateConfirmModal(sameDayDuplicates, payload, meta);
                 return;
             }
 
-            executeAssessmentSubmission(payload);
+            executeSubmitAssessmentRequest(payload, meta);
         }
 
-        function executeAssessmentSubmission(payload) {
+        function executeSubmitAssessmentRequest(payload, meta) {
             if (isSubmitting) return;
+            const { evalDate, selectedModule, assessorName, numericScore, statusText, coachingNote, photoObj, fingerprint } = meta;
 
-            const fingerprint = [
-                String(payload.date || "").trim(),
-                String(payload.staffName || "").trim().toLowerCase(),
-                String(payload.salesCoach || "").trim().toLowerCase(),
-                String(payload.module || "").trim().toLowerCase(),
-                String(payload.hoConfirmedBy || "").trim().toLowerCase()
-            ].join("|");
-
-            if (recentSubmittedFingerprints.has(fingerprint)) {
-                alert("⚠️ Data evaluasi dengan peserta, tanggal, dan modul yang sama baru saja terkirim pada sesi ini (Anti-Double Submit aktif).");
-                return;
-            }
-
+            const btn = document.getElementById('submitBtn');
+            const originalHtml = btn.innerHTML;
             isSubmitting = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim ke Google Sheets...`;
+            btn.disabled = true;
 
-            const submitBtn = document.getElementById('submitBtn');
-            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan &amp; Mengunggah Foto 720p...</span>`;
-            }
+            startFetchGauge("Menyimpan hasil evaluasi EMS...", "Mengirim data penilaian & foto 720p ke server");
 
             fetch(WEB_APP_URL, {
                 method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                redirect: "follow"
             })
-            .then(() => {
-                recentSubmittedFingerprints.add(fingerprint);
-                const optDateMatch = String(payload.date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                const optColHTime = optDateMatch
-                    ? new Date(Number(optDateMatch[1]), Number(optDateMatch[2]) - 1, Number(optDateMatch[3])).getTime()
-                    : Date.now();
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
+            .then(result => {
+                if (result && result.status === "success") {
+                    recentSubmittedFingerprints.add(fingerprint);
+                    const savedPhotoUrl = (result && result.photoUrl) ? String(result.photoUrl).trim() : (photoObj ? photoObj.base64 : "");
+                    const evalMonth = evalDate.slice(0, 7);
+                    submitHistoryData.unshift({
+                        timestamp: new Date().toISOString(),
+                        dateStr: evalMonth,
+                        fullDate: evalDate,
+                        colHLabel: evalDate,
+                        colHTime: new Date(evalDate + "T00:00:00").getTime(),
+                        store: selectedStaffProfile.store,
+                        assessor: assessorName,
+                        name: selectedStaffProfile.name,
+                        salesCoach: selectedStaffProfile.salesCoach || "-",
+                        topic: selectedModule,
+                        monthLabel: evalMonth,
+                        score: String(numericScore),
+                        numericScore: numericScore,
+                        coachingNote: coachingNote,
+                        photoUrl: savedPhotoUrl,
+                        status: statusText,
+                        subRegion: selectedStaffProfile.subRegion || "Lainnya",
+                        region: selectedStaffProfile.region || "Lainnya",
+                        am: selectedStaffProfile.am || "Lainnya",
+                        trainerHo: selectedStaffProfile.trainerHo || "Lainnya",
+                        position: selectedStaffProfile.pos || "-"
+                    });
 
-                submitHistoryData.unshift({
-                    timestamp: new Date().toISOString(),
-                    dateStr: payload.month,
-                    fullDate: payload.date,
-                    colHLabel: payload.date,
-                    colHTime: optColHTime,
-                    store: payload.store,
-                    assessor: payload.assessor,
-                    name: payload.staffName,
-                    salesCoach: payload.salesCoach,
-                    topic: normalizeTopicName(payload.module),
-                    monthLabel: payload.month,
-                    score: String(payload.score),
-                    numericScore: Number(payload.score),
-                    coachingNote: payload.coachingNote,
-                    photoUrl: "",
-                    status: Number(payload.score) >= 80 ? "PASSED" : "RETRAINING",
-                    subRegion: selectedStaffProfile ? selectedStaffProfile.subRegion : "Lainnya",
-                    region: selectedStaffProfile ? selectedStaffProfile.region : "Lainnya",
-                    am: selectedStaffProfile ? selectedStaffProfile.am : "Lainnya",
-                    trainerHo: selectedStaffProfile ? selectedStaffProfile.trainerHo : "Lainnya",
-                    position: selectedStaffProfile ? selectedStaffProfile.position : "-"
-                });
+                    removeModulePhoto(selectedModule);
+                    document.getElementById('scoreSelect').value = "";
+                    updateScoreBadge();
+                    document.getElementById('coachingNoteInput').value = "";
+                    document.getElementById('tncCheckbox').checked = false;
+                    resetModuleSelection();
+                    toggleSubmitButtonState();
 
-                const submittedModule = payload.module;
-                const submittedMonth = payload.month;
-                const submittedName = payload.staffName;
+                    populateSummaryFilters();
+                    syncSummaryMonthSelector();
+                    syncMonthSelectors();
+                    renderMonthlyDiscipline();
+                    updateStaffHistory();
+                    renderManagementSummary();
+                    populateGalleryFilters();
+                    renderPhotoGallery();
 
-                isSubmitting = false;
-                if (submitBtn) {
-                    submitBtn.innerHTML = originalBtnHtml;
+                    finishFetchGauge(true, "Evaluasi EMS berhasil disimpan ke database");
+                    alert(
+                        `Hasil evaluasi EMS berhasil disimpan!\n\n` +
+                        `• Peserta: ${selectedStaffProfile.name}\n` +
+                        `• Module: ${selectedModule}\n` +
+                        `• Score: ${numericScore} (${statusText})` +
+                        `${savedPhotoUrl ? '\n• Dokumentasi Foto: Tersimpan' : ''}`
+                    );
+                } else {
+                    const serverMsg = (result && result.message) ? result.message : "Server menolak penyimpanan data.";
+                    finishFetchGauge(false);
+                    alert("Gagal menyimpan evaluasi ke Google Sheets:\n" + serverMsg);
                 }
-
-                resetFormAfterSubmit(submittedModule);
-
-                if (submittedMonth && /^\d{4}-\d{2}$/.test(submittedMonth)) {
-                    const sumMonthEl = document.getElementById('sumFilterMonth');
-                    if (sumMonthEl && [...sumMonthEl.options].some(o => o.value === submittedMonth)) {
-                        sumMonthEl.value = submittedMonth;
-                    }
-                }
-
-                switchTab('summary');
-                showEmsToast(`Evaluasi ${submittedName} (${submittedModule}) tersimpan!`);
-                fetchDataFromSheet();
             })
             .catch(err => {
-                console.error("Submit error:", err);
+                console.error("Submit Error:", err);
+                finishFetchGauge(false);
+                alert("Gagal terhubung ke server Google Sheets saat menyimpan data. Periksa koneksi internet Anda lalu coba lagi.");
+            })
+            .finally(() => {
                 isSubmitting = false;
-                if (submitBtn) {
-                    submitBtn.innerHTML = originalBtnHtml;
-                }
+                btn.innerHTML = originalHtml;
                 toggleSubmitButtonState();
-                alert("Gagal mengirim evaluasi ke database. Periksa koneksi internet Anda lalu coba lagi.");
             });
-        }
-
-        function populateGalleryFilters() {
-            const storeSel = document.getElementById('galFilterStore');
-            if (!storeSel) return;
-            const prev = storeSel.value;
-            const stores = [...new Set([
-                ...MASTER_STORES,
-                ...masterEmployees.map(e => e[1]).filter(Boolean),
-                ...submitHistoryData.map(h => h.store).filter(s => s && s !== "-")
-            ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
-
-            storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
-                stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
-            if ([...storeSel.options].some(o => o.value === prev)) storeSel.value = prev;
-        }
-
-        function resetGalleryFilters() {
-            document.getElementById('galFilterMonth').value = "ALL";
-            document.getElementById('galFilterTopic').value = "ALL";
-            document.getElementById('galFilterStore').value = "ALL";
-            document.getElementById('galSortOrder').value = "NEWEST";
-            document.getElementById('galSearchInput').value = "";
-            renderPhotoGallery();
-        }
-
-        function convertGoogleDriveUrl(url) {
-            if (!url) return "";
-            const str = String(url).trim();
-            if (str.startsWith("data:image/")) return str;
-
-            let fileId = "";
-            const m1 = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-            const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            const m3 = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
-            if (m1 && m1[1]) fileId = m1[1];
-            else if (m2 && m2[1]) fileId = m2[1];
-            else if (m3 && m3[1]) fileId = m3[1];
-
-            if (fileId) {
-                return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
-            }
-            return str;
-        }
-
-        function renderPhotoGallery() {
-            const grid = document.getElementById('galleryCardsGrid');
-            const badge = document.getElementById('galleryCountBadge');
-            if (!grid) return;
-
-            const selMonth = document.getElementById('galFilterMonth').value;
-            const selTopic = document.getElementById('galFilterTopic').value;
-            const selStore = document.getElementById('galFilterStore').value;
-            const sortOrder = (document.getElementById('galSortOrder') && document.getElementById('galSortOrder').value) || "NEWEST";
-            const q = document.getElementById('galSearchInput').value.trim().toLowerCase();
-
-            const items = [];
-
-            Object.keys(modulePhotos).forEach(modName => {
-                const p = modulePhotos[modName];
-                if (p && p.base64) {
-                    const draftDate = (document.getElementById('dateInput') && document.getElementById('dateInput').value) || getLocalDateISO();
-                    const dm = draftDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                    const draftColHTime = dm ? new Date(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3])).getTime() : Date.now();
-                    items.push({
-                        imgSrc: p.base64,
-                        driveUrl: "",
-                        topic: modName,
-                        name: (selectedStaffProfile && selectedStaffProfile.name) || "Sesi Saat Ini (Draft)",
-                        store: (selectedStaffProfile && selectedStaffProfile.store) || "-",
-                        assessor: (document.getElementById('assessorInput') && document.getElementById('assessorInput').value) || "-",
-                        date: draftDate,
-                        colHLabel: draftDate,
-                        colHTime: draftColHTime,
-                        month: draftDate.slice(0, 7),
-                        score: (document.getElementById('scoreSelect') && document.getElementById('scoreSelect').value) || "-",
-                        note: (document.getElementById('coachingNoteInput') && document.getElementById('coachingNoteInput').value) || "Foto 720p siap diunggah",
-                        isDraft: true
-                    });
-                }
-            });
-
-            submitHistoryData.forEach((h, rowIdx) => {
-                if (h.photoUrl && String(h.photoUrl).trim() !== "") {
-                    const converted = convertGoogleDriveUrl(h.photoUrl);
-                    items.push({
-                        imgSrc: converted,
-                        driveUrl: h.photoUrl,
-                        topic: h.topic,
-                        name: h.name,
-                        store: h.store,
-                        assessor: h.assessor,
-                        date: h.fullDate,
-                        colHLabel: h.colHLabel || "",
-                        colHTime: h.colHTime || 0,
-                        sheetRowOrder: rowIdx,
-                        month: h.dateStr,
-                        score: h.score,
-                        note: h.coachingNote || "-",
-                        isDraft: false
-                    });
-                }
-            });
-
-            const filtered = items.filter(it => {
-                const mOk = selMonth === "ALL" || it.month === selMonth;
-                const tOk = selTopic === "ALL" || it.topic.toLowerCase() === selTopic.toLowerCase();
-                const sOk = selStore === "ALL" || it.store.toLowerCase() === selStore.toLowerCase();
-                const qOk = !q ||
-                    it.name.toLowerCase().includes(q) ||
-                    it.assessor.toLowerCase().includes(q) ||
-                    it.store.toLowerCase().includes(q) ||
-                    it.topic.toLowerCase().includes(q);
-                return mOk && tOk && sOk && qOk;
-            });
-
-            filtered.sort((a, b) => {
-                if (a.isDraft && !b.isDraft) return -1;
-                if (!a.isDraft && b.isDraft) return 1;
-                if (a.colHTime !== b.colHTime) {
-                    return sortOrder === "OLDEST" ? (a.colHTime - b.colHTime) : (b.colHTime - a.colHTime);
-                }
-                const cmp = String(a.colHLabel || "").localeCompare(String(b.colHLabel || ""), 'id', { numeric: true });
-                if (cmp !== 0) {
-                    return sortOrder === "OLDEST" ? cmp : -cmp;
-                }
-                const rowA = typeof a.sheetRowOrder === "number" ? a.sheetRowOrder : 0;
-                const rowB = typeof b.sheetRowOrder === "number" ? b.sheetRowOrder : 0;
-                return sortOrder === "OLDEST" ? (rowA - rowB) : (rowB - rowA);
-            });
-
-            if (badge) badge.innerText = `${filtered.length} Foto`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-[#FFFDF8] border border-purple-200/80 rounded-2xl p-8 text-center space-y-2">
-                        <i class="fa-solid fa-images text-3xl text-purple-300"></i>
-                        <p class="text-xs font-bold text-stone-600">Belum ada foto dokumentasi pada filter ini.</p>
-                        <p class="text-[11px] text-stone-400">Ambil foto pada tab Input &amp; Profiling atau pastikan kolom URL Foto di Google Sheets terisi.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((it, idx) => {
-                const numScore = parseInt(it.score, 10);
-                const scoreCls = !isNaN(numScore)
-                    ? (numScore >= 80 ? "bg-teal-100 text-teal-900 border-teal-300" : "bg-purple-100 text-purple-900 border-purple-300")
-                    : "bg-amber-100 text-amber-900 border-amber-300";
-
-                const cleanTopic = (it.topic && String(it.topic).trim() !== "-")
-                    ? String(it.topic).trim()
-                    : "Topik Belum Tercatat";
-                const cleanName = (it.name && String(it.name).trim() !== "-")
-                    ? String(it.name).trim()
-                    : "Nama Peserta Belum Tercatat";
-
-                return `
-                    <div onclick="openPhotoLightbox(${idx})" class="group cursor-pointer bg-[#FFFDF8] border border-purple-200/90 hover:border-teal-500 rounded-2xl overflow-hidden shadow-md shadow-purple-200/25 transition flex flex-col justify-between">
-                        <div class="relative h-48 bg-stone-900 overflow-hidden">
-                            <img src="${escapeHtmlAttr(it.imgSrc)}" alt="${escapeHtmlAttr(cleanName)} - ${escapeHtmlAttr(cleanTopic)}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'h-full flex flex-col items-center justify-center text-stone-400 text-[11px] p-4 text-center\\'><i class=\\'fa-solid fa-image-slash text-xl mb-1\\'></i><span>Preview tidak dapat dimuat langsung.<br/>Klik kartu untuk buka link Drive.</span></div>';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-2.5 left-2.5 max-w-[68%] truncate px-2.5 py-1 rounded-lg bg-purple-900/90 text-white text-[10px] font-extrabold backdrop-blur-xs shadow-sm" title="${escapeHtmlAttr(cleanTopic)}">
-                                <i class="fa-solid fa-layer-group mr-1 text-teal-300"></i>${escapeHtml(cleanTopic)}
-                            </span>
-                            <span class="absolute top-2.5 right-2.5 px-2 py-1 rounded-lg border text-[10px] font-extrabold shadow-sm ${scoreCls}">
-                                Skor: ${escapeHtml(it.score)}
-                            </span>
-                            ${it.isDraft ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-teal-600 text-white text-[9px] font-extrabold uppercase">Draft Sesi Ini</span>` : ''}
-                        </div>
-                        <div class="p-3.5 space-y-1.5 text-xs">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="font-extrabold text-purple-950 text-xs sm:text-sm truncate" title="${escapeHtmlAttr(cleanName)}">
-                                    <i class="fa-solid fa-user text-purple-700 mr-1.5 text-[11px]"></i>${escapeHtml(cleanName)}
-                                </div>
-                            </div>
-                            <div class="text-[11px] text-teal-800 font-semibold truncate" title="${escapeHtmlAttr(it.store)}">
-                                <i class="fa-solid fa-store mr-1 text-teal-600"></i>${escapeHtml(it.store)}
-                            </div>
-                            <div class="flex items-center justify-between text-[10px] text-stone-500 pt-1.5 border-t border-purple-100">
-                                <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(it.date)}</span>
-                                <span class="truncate max-w-[140px]" title="${escapeHtmlAttr(it.assessor)}">Trainer: ${escapeHtml(it.assessor)}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            window.__currentGalleryItems = filtered;
-        }
-
-        function openPhotoLightbox(idx) {
-            const list = window.__currentGalleryItems || [];
-            const it = list[idx];
-            if (!it) return;
-
-            document.getElementById('lightboxTitle').innerText = `${it.name} — ${it.topic}`;
-            document.getElementById('lightboxSubtitle').innerText = `${it.store} • Tanggal: ${it.date} • Skor: ${it.score} • Trainer: ${it.assessor}`;
-            document.getElementById('lightboxImage').src = it.imgSrc;
-            document.getElementById('lightboxNote').innerText = it.note || "-";
-
-            const driveBtn = document.getElementById('lightboxDriveLink');
-            if (it.driveUrl && it.driveUrl.startsWith("http")) {
-                driveBtn.href = it.driveUrl;
-                driveBtn.classList.remove('hidden');
-            } else {
-                driveBtn.classList.add('hidden');
-            }
-
-            document.getElementById('photoLightboxModal').classList.remove('hidden');
-        }
-
-        function closePhotoLightbox() {
-            document.getElementById('photoLightboxModal').classList.add('hidden');
         }
     </script>
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="mt-10 border-t border-purple-200/80 bg-[#FFFDF8]/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-600">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6]"></span>
+                <span class="font-extrabold text-purple-900">EMS</span>
+                <span class="text-stone-400">•</span>
+                <span>ECOSYSTEM MASTERY SESSIONS</span>
+            </div>
+            <div class="text-center sm:text-right font-medium text-stone-500">
+                Concept &amp; Curation by <strong class="text-purple-800 font-bold">Novi Riyanto</strong>
+                <span class="mx-1.5 text-stone-300">|</span>
+                <span>Developed in collaboration with <strong class="text-teal-700 font-bold">Gemini AI</strong></span>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
