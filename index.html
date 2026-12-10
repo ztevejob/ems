@@ -76,22 +76,22 @@
         }
 
         /* ========================================================= */
-        /* UNGU STABILO (PURPLE HIGHLIGHTER) UNTUK FIELD MANDATORY   */
+        /* PINK STABILO LEMBUT UNTUK FIELD MANDATORY BELUM TERISI   */
         /* ========================================================= */
-        @keyframes purpleStabiloPulse {
+        @keyframes pinkStabiloPulse {
             0%, 100% {
-                box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.55), 0 4px 14px -2px rgba(168, 85, 247, 0.25);
+                box-shadow: 0 0 0 1.5px rgba(244, 114, 182, 0.45), 0 3px 10px -2px rgba(236, 72, 153, 0.16);
             }
             50% {
-                box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.8), 0 6px 18px -2px rgba(147, 51, 234, 0.35);
+                box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.65), 0 4px 14px -2px rgba(236, 72, 153, 0.24);
             }
         }
         .purple-stabilo-badge {
-            background: linear-gradient(120deg, #E9D5FF 0%, #D8B4FE 50%, #C084FC 100%);
-            color: #3B0764;
-            border: 1px solid #9333EA;
-            box-shadow: 0 1px 4px rgba(147, 51, 234, 0.28);
-            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+            background: linear-gradient(120deg, #FCE7F3 0%, #FBCFE8 65%, #F9A8D4 100%);
+            color: #831843;
+            border: 1px solid #F472B6;
+            box-shadow: 0 1px 3px rgba(236, 72, 153, 0.16);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
         }
         .purple-stabilo-badge.is-filled {
             background: linear-gradient(120deg, #CCFBF1 0%, #99F6E4 100%);
@@ -100,19 +100,19 @@
             box-shadow: none;
         }
         .mandatory-stabilo-empty {
-            background-image: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 55%, #EDE9FE 100%) !important;
-            border-color: #9333EA !important;
-            border-width: 2px !important;
-            animation: purpleStabiloPulse 2.6s ease-in-out infinite;
+            background-image: linear-gradient(135deg, #FFF5F8 0%, #FCE7F3 60%, #FDF2F8 100%) !important;
+            border-color: #F472B6 !important;
+            border-width: 1.5px !important;
+            animation: pinkStabiloPulse 2.8s ease-in-out infinite;
         }
         .mandatory-stabilo-filled {
             background-image: linear-gradient(135deg, #FFFDF7 0%, #F0FDFA 65%, #FAF5FF 100%) !important;
             border-color: #0D9488 !important;
-            border-width: 2px !important;
-            box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.22);
+            border-width: 1.5px !important;
+            box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.2);
         }
         .mandatory-label-stabilo {
-            background: linear-gradient(180deg, transparent 52%, rgba(216, 180, 254, 0.72) 52%, rgba(192, 132, 252, 0.78) 92%, transparent 92%);
+            background: linear-gradient(180deg, transparent 54%, rgba(251, 207, 232, 0.72) 54%, rgba(249, 168, 212, 0.72) 92%, transparent 92%);
             padding: 0 4px;
             border-radius: 3px;
         }
@@ -370,18 +370,18 @@
     <!-- VIEW 1: FORMULIR EVALUASI & PROFILING (DEFAULT)           -->
     <!-- ========================================================= -->
     <main id="viewForm" class="max-w-4xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
-        <!-- BAR STATUS KELENGKAPAN MANDATORY UNGU STABILO -->
-        <div id="mandatoryTrackerBar" class="bg-gradient-to-r from-[#F3E8FF] via-[#FAF5FF] to-[#E9D5FF] border-2 border-purple-500 rounded-2xl px-4 py-3 shadow-md shadow-purple-300/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- BAR STATUS KELENGKAPAN MANDATORY PINK STABILO -->
+        <div id="mandatoryTrackerBar" class="bg-gradient-to-r from-[#FFF5F8] via-[#FCE7F3] to-[#FDF2F8] border border-pink-400 rounded-2xl px-4 py-3 shadow-sm shadow-pink-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="px-2.5 py-1 rounded-lg purple-stabilo-badge text-[10px] font-black uppercase tracking-wider shrink-0">
                     <i class="fa-solid fa-highlighter mr-1"></i>Wajib Diisi
                 </span>
-                <p id="mandatoryTrackerText" class="text-xs font-extrabold text-purple-950 leading-snug">
-                    Lengkapi 7 kolom bertanda <span class="mandatory-label-stabilo">Ungu Stabilo (WAJIB DIISI)</span> sebelum menyimpan evaluasi.
+                <p id="mandatoryTrackerText" class="text-xs font-extrabold text-pink-950 leading-snug">
+                    Lengkapi 8 kolom bertanda <span class="mandatory-label-stabilo">Pink Stabilo (WAJIB DIISI)</span> (termasuk upload foto) sebelum menyimpan evaluasi.
                 </p>
             </div>
-            <span id="mandatoryProgressPill" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-purple-900 text-purple-100 text-[11px] font-black tracking-wide">
-                0 / 7 Wajib Terisi
+            <span id="mandatoryProgressPill" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-pink-800 text-pink-50 text-[11px] font-black tracking-wide">
+                0 / 8 Wajib Terisi
             </span>
         </div>
 
@@ -397,7 +397,7 @@
                             <span class="mandatory-label-stabilo">Participants Name (Nama Peserta) <span class="text-rose-600">*</span></span>
                             <span id="badgeMandatory_staff" class="purple-stabilo-badge text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md">WAJIB DIISI</span>
                         </span>
-                        <span id="masterLoadedCountBadge" class="text-[10px] font-bold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md border border-purple-200 shrink-0">Memuat daftar...</span>
+                        <span id="masterLoadedCountBadge" onclick="fetchDataFromSheet(true)" title="Klik untuk memuat ulang daftar karyawan" class="cursor-pointer text-[10px] font-bold text-purple-700 bg-purple-100/80 hover:bg-purple-200/80 px-2 py-0.5 rounded-md border border-purple-200 shrink-0 transition">Memuat daftar...</span>
                     </label>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-700 text-xs pointer-events-none"></i>
@@ -575,14 +575,15 @@
                             <i class="fa-solid fa-layer-group text-purple-700"></i>
                             <span class="mandatory-label-stabilo">Topic / Module &amp; Dokumentasi Foto <span class="text-rose-600">*</span></span>
                             <span id="badgeMandatory_module" class="purple-stabilo-badge text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md">WAJIB DIISI</span>
+                            <span id="badgeMandatory_photo" class="purple-stabilo-badge text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md">FOTO WAJIB</span>
                         </label>
                         <p class="text-[10px] text-teal-800 font-medium mt-0.5">
-                            <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Format selain JPEG (PNG/WebP/kamera) otomatis dikonversi ke JPEG &amp; di-resize ke maksimal 720p.
+                            <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Upload foto wajib dilakukan; format selain JPEG otomatis dikonversi ke JPEG &amp; di-resize otomatis.
                         </p>
                     </div>
                     <div class="flex items-center space-x-2">
                         <span id="selectedModuleIndicator" class="text-[10px] font-black px-2.5 py-0.5 rounded-md purple-stabilo-badge">
-                            Wajib pilih 1 module
+                            Wajib pilih module &amp; foto
                         </span>
                         <button type="button" id="resetModuleChoiceBtn" onclick="resetModuleSelection()" class="hidden min-h-[36px] px-2 text-[11px] font-bold text-teal-700 hover:text-purple-800 underline cursor-pointer">
                             Ganti Module
@@ -615,12 +616,12 @@
                             <input type="file" id="fileInput_Demo_Mac" accept="image/*" onchange="handleModulePhotoUpload('Demo Mac', this)" class="hidden">
                             <button type="button" onclick="openPhotoSourceSheet('Demo Mac')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Upload / Ambil Foto (720p)</span>
+                                <span>Upload / Ambil Foto *</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Mac" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Mac" src="" alt="Preview" class="w-full h-24 object-cover">
                                 <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
-                                    <span id="photoMeta_Demo_Mac" class="text-teal-700 truncate">720p Ready</span>
+                                    <span id="photoMeta_Demo_Mac" class="text-teal-700 truncate">Foto Siap</span>
                                     <button type="button" onclick="removeModulePhoto('Demo Mac')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
@@ -643,12 +644,12 @@
                             <input type="file" id="fileInput_Demo_Apple_Watch" accept="image/*" onchange="handleModulePhotoUpload('Demo Apple Watch', this)" class="hidden">
                             <button type="button" onclick="openPhotoSourceSheet('Demo Apple Watch')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Upload / Ambil Foto (720p)</span>
+                                <span>Upload / Ambil Foto *</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Apple_Watch" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Apple_Watch" src="" alt="Preview" class="w-full h-24 object-cover">
                                 <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
-                                    <span id="photoMeta_Demo_Apple_Watch" class="text-teal-700 truncate">720p Ready</span>
+                                    <span id="photoMeta_Demo_Apple_Watch" class="text-teal-700 truncate">Foto Siap</span>
                                     <button type="button" onclick="removeModulePhoto('Demo Apple Watch')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
@@ -671,12 +672,12 @@
                             <input type="file" id="fileInput_Demo_Aksesoris" accept="image/*" onchange="handleModulePhotoUpload('Demo Aksesoris', this)" class="hidden">
                             <button type="button" onclick="openPhotoSourceSheet('Demo Aksesoris')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Upload / Ambil Foto (720p)</span>
+                                <span>Upload / Ambil Foto *</span>
                             </button>
                             <div id="photoPreviewWrap_Demo_Aksesoris" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Demo_Aksesoris" src="" alt="Preview" class="w-full h-24 object-cover">
                                 <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
-                                    <span id="photoMeta_Demo_Aksesoris" class="text-teal-700 truncate">720p Ready</span>
+                                    <span id="photoMeta_Demo_Aksesoris" class="text-teal-700 truncate">Foto Siap</span>
                                     <button type="button" onclick="removeModulePhoto('Demo Aksesoris')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
@@ -699,12 +700,12 @@
                             <input type="file" id="fileInput_Question_Exercise" accept="image/*" onchange="handleModulePhotoUpload('Question Exercise', this)" class="hidden">
                             <button type="button" onclick="openPhotoSourceSheet('Question Exercise')" class="cam-btn min-h-[44px] w-full py-2 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-teal-50 active:scale-95 text-teal-800 border border-teal-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-2xs">
                                 <i class="fa-solid fa-camera text-teal-600"></i>
-                                <span>Upload / Ambil Foto (720p)</span>
+                                <span>Upload / Ambil Foto *</span>
                             </button>
                             <div id="photoPreviewWrap_Question_Exercise" class="hidden mt-2 relative rounded-xl overflow-hidden border border-purple-200 bg-[#FFFDF7]">
                                 <img id="photoPreviewImg_Question_Exercise" src="" alt="Preview" class="w-full h-24 object-cover">
                                 <div class="px-2 py-1.5 bg-[#FFFDF7] flex items-center justify-between text-[10px] font-bold text-stone-700 border-t border-purple-100">
-                                    <span id="photoMeta_Question_Exercise" class="text-teal-700 truncate">720p Ready</span>
+                                    <span id="photoMeta_Question_Exercise" class="text-teal-700 truncate">Foto Siap</span>
                                     <button type="button" onclick="removeModulePhoto('Question Exercise')" class="min-h-[32px] px-2 text-purple-700 hover:underline ml-1 cursor-pointer">Hapus</button>
                                 </div>
                             </div>
@@ -1408,7 +1409,7 @@
             </div>
 
             <p class="text-[10px] text-center text-stone-500 pt-1">
-                <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Semua sumber otomatis dikonversi ke JPEG &amp; di-resize maksimal 720p.
+                <i class="fa-solid fa-wand-magic-sparkles text-teal-600 mr-1"></i>Semua sumber otomatis dikonversi ke JPEG &amp; di-resize otomatis.
             </p>
         </div>
     </div>
@@ -1916,7 +1917,6 @@
         ];
 
         let masterEmployees = [];
-        let masterBankFitur = [];
         let submitHistoryData = [];
         let selectedStaffProfile = null;
         let selectedEmsModule = "";
@@ -1945,6 +1945,19 @@
             const m = String(date.getMonth() + 1).padStart(2, "0");
             const d = String(date.getDate()).padStart(2, "0");
             return `${y}-${m}-${d}`;
+        }
+
+        function formatTimestampYYYYMMDD(rawVal) {
+            if (!rawVal) return getLocalDateISO();
+            const str = String(rawVal).trim();
+            if (!str || str === "-") return "-";
+            const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
+            if (isoMatch) return isoMatch[1];
+            const parsed = new Date(str);
+            if (!isNaN(parsed.getTime())) {
+                return getLocalDateISO(parsed);
+            }
+            return str;
         }
 
         function getMonthlyTargetInfo(ym) {
@@ -2000,7 +2013,7 @@
         };
 
         /* =========================================================
-           VALIDASI & VISUAL UNGU STABILO UNTUK SEMUA FIELD MANDATORY
+           VALIDASI & VISUAL PINK STABILO UNTUK SEMUA FIELD MANDATORY
            ========================================================= */
         function setMandatoryVisualState(fieldEl, badgeEl, isFilled, filledBadgeText = "TERISI ✓", emptyBadgeText = "WAJIB DIISI") {
             if (fieldEl) {
@@ -2025,6 +2038,7 @@
 
             const isStaffOk = Boolean(selectedStaffProfile && selectedStaffProfile.name);
             const isModuleOk = Boolean(selectedEmsModule && !isModuleLockedForCurrentStaff(selectedEmsModule));
+            const isPhotoOk = Boolean(isModuleOk && modulePhotos[selectedEmsModule] && modulePhotos[selectedEmsModule].base64);
             const isAssessorOk = Boolean(assessorEl && assessorEl.value.trim().length > 0);
             const isDateOk = Boolean(dateEl && dateEl.value && dateEl.value.trim().length > 0);
             const isScoreOk = Boolean(scoreEl && scoreEl.value && Number(scoreEl.value) >= 10);
@@ -2032,14 +2046,16 @@
             const isTncOk = Boolean(tncEl && tncEl.checked);
 
             setMandatoryVisualState(staffEl, document.getElementById('badgeMandatory_staff'), isStaffOk);
-            setMandatoryVisualState(moduleWrap, document.getElementById('badgeMandatory_module'), isModuleOk);
+            setMandatoryVisualState(null, document.getElementById('badgeMandatory_module'), isModuleOk);
+            setMandatoryVisualState(null, document.getElementById('badgeMandatory_photo'), isPhotoOk, "FOTO ADA ✓", "FOTO WAJIB");
+            setMandatoryVisualState(moduleWrap, null, isModuleOk && isPhotoOk);
             setMandatoryVisualState(assessorEl, document.getElementById('badgeMandatory_assessor'), isAssessorOk);
             setMandatoryVisualState(dateEl, document.getElementById('badgeMandatory_date'), isDateOk);
             setMandatoryVisualState(scoreEl, document.getElementById('badgeMandatory_score'), isScoreOk);
             setMandatoryVisualState(commentEl, document.getElementById('badgeMandatory_comment'), isCommentOk);
             setMandatoryVisualState(tncWrap, document.getElementById('badgeMandatory_tnc'), isTncOk, "DISETUJUI ✓", "WAJIB CENTANG");
 
-            const states = [isStaffOk, isModuleOk, isAssessorOk, isDateOk, isScoreOk, isCommentOk, isTncOk];
+            const states = [isStaffOk, isModuleOk, isPhotoOk, isAssessorOk, isDateOk, isScoreOk, isCommentOk, isTncOk];
             const filledCount = states.filter(Boolean).length;
             const totalMandatory = states.length;
 
@@ -2052,16 +2068,16 @@
                 progressPill.innerText = `${filledCount} / ${totalMandatory} Wajib Terisi`;
                 progressPill.className = filledCount === totalMandatory
                     ? "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-teal-700 text-white text-[11px] font-black tracking-wide"
-                    : "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-purple-900 text-purple-100 text-[11px] font-black tracking-wide";
+                    : "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-pink-800 text-pink-50 text-[11px] font-black tracking-wide";
             }
 
             if (trackerBar && trackerText) {
                 if (filledCount === totalMandatory) {
-                    trackerBar.className = "bg-gradient-to-r from-[#F0FDFA] via-[#FFFDF8] to-[#CCFBF1] border-2 border-teal-500 rounded-2xl px-4 py-3 shadow-md shadow-teal-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all";
-                    trackerText.innerHTML = `<i class="fa-solid fa-circle-check text-teal-600 mr-1.5"></i>Semua <strong>7 kolom mandatory</strong> sudah terisi lengkap! Silakan klik tombol simpan di bawah.`;
+                    trackerBar.className = "bg-gradient-to-r from-[#F0FDFA] via-[#FFFDF8] to-[#CCFBF1] border border-teal-500 rounded-2xl px-4 py-3 shadow-sm shadow-teal-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all";
+                    trackerText.innerHTML = `<i class="fa-solid fa-circle-check text-teal-600 mr-1.5"></i>Semua <strong>${totalMandatory} kolom mandatory</strong> (termasuk foto) sudah terisi lengkap! Silakan klik tombol simpan di bawah.`;
                 } else {
-                    trackerBar.className = "bg-gradient-to-r from-[#F3E8FF] via-[#FAF5FF] to-[#E9D5FF] border-2 border-purple-500 rounded-2xl px-4 py-3 shadow-md shadow-purple-300/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all";
-                    trackerText.innerHTML = `Lengkapi <strong>${totalMandatory - filledCount} kolom lagi</strong> yang bertanda <span class="mandatory-label-stabilo">Ungu Stabilo (WAJIB DIISI)</span> sebelum menyimpan evaluasi.`;
+                    trackerBar.className = "bg-gradient-to-r from-[#FFF5F8] via-[#FCE7F3] to-[#FDF2F8] border border-pink-400 rounded-2xl px-4 py-3 shadow-sm shadow-pink-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all";
+                    trackerText.innerHTML = `Lengkapi <strong>${totalMandatory - filledCount} kolom lagi</strong> yang bertanda <span class="mandatory-label-stabilo">Pink Stabilo (WAJIB DIISI)</span> sebelum menyimpan evaluasi.`;
                 }
             }
 
@@ -2088,12 +2104,15 @@
             const scoreVal = document.getElementById('scoreSelect') ? document.getElementById('scoreSelect').value : "";
             const commentVal = document.getElementById('coachingNoteInput') ? document.getElementById('coachingNoteInput').value.trim() : "";
             const tncChecked = document.getElementById('tncCheckbox') ? document.getElementById('tncCheckbox').checked : false;
+            const hasSelectedPhoto = Boolean(selectedEmsModule && modulePhotos[selectedEmsModule] && modulePhotos[selectedEmsModule].base64);
 
             if (!selectedStaffProfile || !staffVal) {
                 missing.push({ label: "Participants Name (pilih nama valid dari daftar)", el: document.getElementById('staffInput') });
             }
             if (!selectedEmsModule || isModuleLockedForCurrentStaff(selectedEmsModule)) {
                 missing.push({ label: "Topic / Module", el: document.getElementById('moduleSectionWrapper') });
+            } else if (!hasSelectedPhoto) {
+                missing.push({ label: `Upload / Ambil Foto Dokumentasi untuk module "${selectedEmsModule}"`, el: document.getElementById('moduleSectionWrapper') });
             }
             if (!assessorVal) {
                 missing.push({ label: "Trainer Name (Assessor)", el: document.getElementById('assessorInput') });
@@ -2262,10 +2281,13 @@
 
             if (badge) {
                 if (selectedEmsModule) {
-                    badge.innerText = `Terpilih: ${selectedEmsModule}`;
-                    badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200";
+                    const hasPhoto = Boolean(modulePhotos[selectedEmsModule] && modulePhotos[selectedEmsModule].base64);
+                    badge.innerText = hasPhoto ? `${selectedEmsModule} • Foto Siap ✓` : `${selectedEmsModule} • Wajib Foto`;
+                    badge.className = hasPhoto
+                        ? "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200"
+                        : "text-[10px] font-black px-2.5 py-0.5 rounded-md purple-stabilo-badge";
                 } else {
-                    badge.innerText = "Wajib pilih 1 module";
+                    badge.innerText = "Wajib pilih module & foto";
                     badge.className = "text-[10px] font-black px-2.5 py-0.5 rounded-md purple-stabilo-badge";
                 }
             }
@@ -2332,10 +2354,6 @@
             if (inputEl) inputEl.click();
         }
 
-        function triggerModuleCamera(moduleName) {
-            openPhotoSourceSheet(moduleName);
-        }
-
         function handleModulePhotoUpload(moduleName, inputEl) {
             if (isModuleLockedForCurrentStaff(moduleName)) {
                 if (inputEl) inputEl.value = "";
@@ -2362,7 +2380,7 @@
             const rawExt = extMatch ? extMatch[1].toLowerCase() : (file.type ? file.type.split("/")[1] : "img");
 
             if (wrapEl) wrapEl.classList.remove('hidden');
-            if (metaEl) metaEl.innerText = `${rawExt.toUpperCase()} → Auto JPEG 720p...`;
+            if (metaEl) metaEl.innerText = `${rawExt.toUpperCase()} → Auto JPEG...`;
 
             resizeImageTo720p(file, 0.82)
                 .then(result => {
@@ -2374,7 +2392,9 @@
                         fileName: `${moduleName.replace(/\s+/g, '_')}_${Date.now()}.jpg`
                     };
                     if (imgEl) imgEl.src = result.dataUrl;
-                    if (metaEl) metaEl.innerText = `${rawExt.toUpperCase()} → JPEG ${result.width}×${result.height}px (${result.sizeKB} KB)`;
+                    if (metaEl) metaEl.innerText = `JPEG Ter-resize (${result.sizeKB} KB)`;
+                    refreshModuleCardsState();
+                    refreshMandatoryHighlights();
                 })
                 .catch(err => {
                     console.error("Resize error:", err);
@@ -2401,15 +2421,16 @@
             if (fileInputEl) fileInputEl.value = "";
             if (imgEl) imgEl.src = "";
             if (wrapEl) wrapEl.classList.add('hidden');
+            refreshMandatoryHighlights();
         }
 
         function resizeImageTo720p(file, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onerror = reject;
-                reader.onload = function(e) {
+                reader.onerror = () => reject(new Error("Gagal membaca file"));
+                reader.onload = function(ev) {
                     const img = new Image();
-                    img.onerror = reject;
+                    img.onerror = () => reject(new Error("Format gambar tidak didukung"));
                     img.onload = function() {
                         const MAX_LONG = 1280;
                         const MAX_SHORT = 720;
@@ -2434,7 +2455,7 @@
                         canvas.width = targetW;
                         canvas.height = targetH;
                         const ctx = canvas.getContext('2d');
-                        ctx.fillStyle = "#FFFDF7";
+                        ctx.fillStyle = "#FFFFFF";
                         ctx.fillRect(0, 0, targetW, targetH);
                         ctx.drawImage(img, 0, 0, targetW, targetH);
 
@@ -2442,945 +2463,12 @@
                         const base64Body = dataUrl.split(',')[1] || "";
                         const sizeKB = Math.round((base64Body.length * 3) / 4 / 1024);
 
-                        resolve({
-                            dataUrl,
-                            width: targetW,
-                            height: targetH,
-                            sizeKB
-                        });
+                        resolve({ dataUrl, width: targetW, height: targetH, sizeKB });
                     };
-                    img.src = e.target.result;
+                    img.src = ev.target.result;
                 };
                 reader.readAsDataURL(file);
             });
-        }
-
-        function startFetchGauge(titleText = "Mengambil data terbaru...", subText = "Menghubungkan ke database Google Sheets") {
-            isFetching = true;
-            gaugePercent = 5;
-
-            const hBtn = document.getElementById('headerRefreshBtn');
-            const hFill = document.getElementById('headerBtnGaugeFill');
-            const hIcon = document.getElementById('headerRefreshIcon');
-            const hLabel = document.getElementById('headerRefreshLabel');
-            const hPct = document.getElementById('headerGaugePct');
-            const mFill = document.getElementById('mobileBtnGaugeFill');
-            const mIcon = document.getElementById('mobileRefreshIcon');
-            const mText = document.getElementById('mobileRefreshText');
-
-            if (hBtn) hBtn.title = `${titleText} — ${subText}`;
-            if (hFill) hFill.style.width = "5%";
-            if (hIcon) hIcon.classList.add('fa-spin');
-            if (hLabel) hLabel.innerText = "Syncing";
-            if (hPct) {
-                hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-600 text-white";
-                hPct.innerText = "5%";
-            }
-            if (mFill) mFill.style.width = "5%";
-            if (mIcon) mIcon.classList.add('fa-spin');
-            if (mText) mText.innerText = "5%";
-
-            const connDot = document.getElementById('connectionDot');
-            const connText = document.getElementById('connectionText');
-            const connBadge = document.getElementById('connectionBadge');
-            const mobConnDot = document.getElementById('mobileConnDot');
-            if (connDot && connText && connBadge) {
-                connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200";
-                connDot.className = "w-1.5 h-1.5 mr-1.5 bg-purple-500 rounded-full animate-ping";
-                connText.innerText = "Syncing...";
-            }
-            if (mobConnDot) mobConnDot.className = "w-2.5 h-2.5 rounded-full bg-purple-500 animate-ping";
-
-            clearInterval(gaugeTimer);
-            gaugeTimer = setInterval(() => {
-                if (gaugePercent < 35) {
-                    gaugePercent += 3;
-                } else if (gaugePercent < 70) {
-                    gaugePercent += 2;
-                } else if (gaugePercent < 92) {
-                    gaugePercent += 1;
-                }
-                if (gaugePercent > 92) gaugePercent = 92;
-
-                if (hFill) hFill.style.width = gaugePercent + "%";
-                if (mFill) mFill.style.width = gaugePercent + "%";
-                if (hPct) hPct.innerText = gaugePercent + "%";
-                if (mText) mText.innerText = gaugePercent + "%";
-            }, 220);
-        }
-
-        function finishFetchGauge(isSuccess = true, customMessage = null) {
-            clearInterval(gaugeTimer);
-            isFetching = false;
-            gaugePercent = 100;
-            initialSheetFetchDone = true;
-
-            const hBtn = document.getElementById('headerRefreshBtn');
-            const hFill = document.getElementById('headerBtnGaugeFill');
-            const hIcon = document.getElementById('headerRefreshIcon');
-            const hLabel = document.getElementById('headerRefreshLabel');
-            const hPct = document.getElementById('headerGaugePct');
-            const mFill = document.getElementById('mobileBtnGaugeFill');
-            const mIcon = document.getElementById('mobileRefreshIcon');
-            const mText = document.getElementById('mobileRefreshText');
-
-            const connDot = document.getElementById('connectionDot');
-            const connText = document.getElementById('connectionText');
-            const connBadge = document.getElementById('connectionBadge');
-            const mobConnDot = document.getElementById('mobileConnDot');
-
-            if (hFill) hFill.style.width = "100%";
-            if (mFill) mFill.style.width = "100%";
-
-            if (isSuccess) {
-                const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                if (hBtn) hBtn.title = `${customMessage || "Sinkronisasi selesai"} (${timeStr})`;
-                if (hPct) {
-                    hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-teal-600 text-white";
-                    hPct.innerText = "100%";
-                }
-                if (mText) mText.innerText = "100%";
-
-                if (connDot && connText && connBadge) {
-                    connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200";
-                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-teal-500 rounded-full animate-pulse";
-                    connText.innerText = "Terhubung";
-                }
-                if (mobConnDot) mobConnDot.className = "w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse";
-            } else {
-                if (hBtn) hBtn.title = "Gagal menyinkronkan data. Klik untuk mencoba lagi.";
-                if (hPct) {
-                    hPct.className = "relative z-10 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-600 text-white";
-                    hPct.innerText = "Gagal";
-                }
-                if (mText) mText.innerText = "Gagal";
-
-                if (connDot && connText && connBadge) {
-                    connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200";
-                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-purple-500 rounded-full";
-                    connText.innerText = "Terputus";
-                }
-                if (mobConnDot) mobConnDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
-            }
-
-            setTimeout(() => {
-                if (hIcon) hIcon.classList.remove('fa-spin');
-                if (hLabel) hLabel.innerText = "Sync";
-                if (hPct) hPct.classList.add('hidden');
-                if (hFill) hFill.style.width = "0%";
-                if (mIcon) mIcon.classList.remove('fa-spin');
-                if (mText) mText.innerText = "Sync";
-                if (mFill) mFill.style.width = "0%";
-            }, 900);
-        }
-
-        document.addEventListener('click', function(e) {
-            const wrapper = document.getElementById('exportDropdownWrapper');
-            const menu = document.getElementById('exportMenuDropdown');
-            if (wrapper && menu && !wrapper.contains(e.target)) {
-                menu.classList.add('hidden');
-            }
-        });
-
-        function toggleExportMenu() {
-            const menu = document.getElementById('exportMenuDropdown');
-            menu.classList.toggle('hidden');
-        }
-
-        function normalizeTopicName(raw) {
-            if (!raw) return "-";
-            const clean = String(raw).trim();
-            const lower = clean.toLowerCase();
-            if (lower === "demo mac" || lower === "mac") return "Demo Mac";
-            if (lower === "demo apple watch" || lower === "apple watch") return "Demo Apple Watch";
-            if (lower === "demo aksesoris" || lower === "aksesoris") return "Demo Aksesoris";
-            if (lower === "question exercise" || lower === "questions exercise" || lower === "latihan bertanya") return "Question Exercise";
-            return clean;
-        }
-
-        function switchTab(tabName) {
-            const viewForm = document.getElementById('viewForm');
-            const viewDiscipline = document.getElementById('viewDiscipline');
-            const viewSummary = document.getElementById('viewSummary');
-            const viewMatrixLog = document.getElementById('viewMatrixLog');
-            const viewGallery = document.getElementById('viewGallery');
-
-            const btnForm = document.getElementById('tabBtnForm');
-            const btnDiscipline = document.getElementById('tabBtnDiscipline');
-            const btnSummary = document.getElementById('tabBtnSummary');
-            const btnMatrixLog = document.getElementById('tabBtnMatrixLog');
-            const btnGallery = document.getElementById('tabBtnGallery');
-
-            const mobForm = document.getElementById('mobTabBtnForm');
-            const mobDiscipline = document.getElementById('mobTabBtnDiscipline');
-            const mobSummary = document.getElementById('mobTabBtnSummary');
-            const mobMatrixLog = document.getElementById('mobTabBtnMatrixLog');
-            const mobGallery = document.getElementById('mobTabBtnGallery');
-
-            const activeDesktop = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40 flex items-center";
-            const inactiveDesktop = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-800 flex items-center";
-
-            const activeMobile = "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer bg-gradient-to-br from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm";
-            const inactiveMobile = "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50";
-
-            [viewForm, viewDiscipline, viewSummary, viewMatrixLog, viewGallery].forEach(v => { if (v) v.classList.add('hidden'); });
-            [btnForm, btnDiscipline, btnSummary, btnMatrixLog, btnGallery].forEach(b => { if (b) b.className = inactiveDesktop; });
-            [mobForm, mobDiscipline, mobSummary, mobMatrixLog, mobGallery].forEach(b => { if (b) b.className = inactiveMobile; });
-
-            if (tabName === 'discipline') {
-                if (viewDiscipline) viewDiscipline.classList.remove('hidden');
-                if (btnDiscipline) btnDiscipline.className = activeDesktop;
-                if (mobDiscipline) mobDiscipline.className = activeMobile;
-                syncMonthSelectors();
-                renderMonthlyDiscipline();
-            } else if (tabName === 'summary') {
-                if (viewSummary) viewSummary.classList.remove('hidden');
-                if (btnSummary) btnSummary.className = activeDesktop;
-                if (mobSummary) mobSummary.className = activeMobile;
-                renderManagementSummary();
-            } else if (tabName === 'matrixlog') {
-                if (viewMatrixLog) viewMatrixLog.classList.remove('hidden');
-                if (btnMatrixLog) btnMatrixLog.className = activeDesktop;
-                if (mobMatrixLog) mobMatrixLog.className = activeMobile;
-                renderActiveMatrix();
-            } else if (tabName === 'gallery') {
-                if (viewGallery) viewGallery.classList.remove('hidden');
-                if (btnGallery) btnGallery.className = activeDesktop;
-                if (mobGallery) mobGallery.className = activeMobile;
-                populateGalleryFilters();
-                renderPhotoGallery();
-            } else {
-                if (viewForm) viewForm.classList.remove('hidden');
-                if (btnForm) btnForm.className = activeDesktop;
-                if (mobForm) mobForm.className = activeMobile;
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function syncSummaryMonthSelector() {
-            const select = document.getElementById('sumFilterMonth');
-            if (!select) return;
-            const previous = select.value;
-            const months = new Set([getLocalDateISO().slice(0, 7)]);
-            submitHistoryData.forEach(item => {
-                if (item.dateStr && /^\d{4}-\d{2}$/.test(item.dateStr)) months.add(item.dateStr);
-            });
-            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-            const sorted = [...months].sort();
-            select.innerHTML = sorted.map(ym => {
-                const [year, month] = ym.split('-');
-                const tInfo = getMonthlyTargetInfo(ym);
-                return `<option value="${ym}">${monthNames[Number(month) - 1] || month} ${year} (Target ${tInfo.targetSessions} Sesi)</option>`;
-            }).join('') + '<option value="ALL">Semua Periode (All-Time)</option>';
-            select.value = [...select.options].some(option => option.value === previous)
-                ? previous
-                : (sorted[sorted.length - 1] || getLocalDateISO().slice(0, 7));
-        }
-
-        function syncMonthSelectors() {
-            const discSel = document.getElementById('discMonthSelect');
-            if (!discSel) return;
-            const prev = discSel.value || getLocalDateISO().slice(0, 7);
-            const monthsSet = new Set([getLocalDateISO().slice(0, 7)]);
-            submitHistoryData.forEach(h => {
-                if (h.dateStr && /^\d{4}-\d{2}$/.test(h.dateStr)) monthsSet.add(h.dateStr);
-            });
-            const sortedMonths = [...monthsSet].sort();
-            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-            discSel.innerHTML = sortedMonths.map(ym => {
-                const [y, m] = ym.split("-");
-                const tInfo = getMonthlyTargetInfo(ym);
-                const label = `${monthNames[parseInt(m, 10) - 1] || m} ${y} (${tInfo.daysInMonth}hr • ${tInfo.targetSessions} sesi)`;
-                return `<option value="${ym}">${label}</option>`;
-            }).join('');
-            discSel.value = sortedMonths.includes(prev) ? prev : (sortedMonths[sortedMonths.length - 1] || getLocalDateISO().slice(0, 7));
-
-            const amSel = document.getElementById('discAmSelect');
-            if (amSel) {
-                const prevAm = amSel.value || "ALL";
-                const ams = [...new Set([
-                    ...masterEmployees.map(e => e[8] ? String(e[8]).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya"),
-                    ...submitHistoryData.map(h => h.am ? String(h.am).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya")
-                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
-                amSel.innerHTML = `<option value="ALL">Semua AM (${ams.length})</option>` +
-                    ams.map(a => `<option value="${escapeHtmlAttr(a)}">${escapeHtmlAttr(a)}</option>`).join('');
-                if ([...amSel.options].some(o => o.value === prevAm)) amSel.value = prevAm;
-            }
-
-            const trainerHoSel = document.getElementById('discTrainerHoSelect');
-            if (trainerHoSel) {
-                const prevTho = trainerHoSel.value || "ALL";
-                const trainerHos = [...new Set([
-                    ...masterEmployees.map(e => e[10] ? String(e[10]).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya"),
-                    ...submitHistoryData.map(h => h.trainerHo ? String(h.trainerHo).trim() : "").filter(v => v && v !== "-" && v !== "Lainnya")
-                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
-                trainerHoSel.innerHTML = `<option value="ALL">Semua Trainer HO (${trainerHos.length})</option>` +
-                    trainerHos.map(t => `<option value="${escapeHtmlAttr(t)}">${escapeHtmlAttr(t)}</option>`).join('');
-                if ([...trainerHoSel.options].some(o => o.value === prevTho)) trainerHoSel.value = prevTho;
-            }
-
-            const storeSel = document.getElementById('discStoreSelect');
-            if (storeSel) {
-                const prevStore = storeSel.value || "ALL";
-                const stores = [...new Set([
-                    ...MASTER_STORES,
-                    ...masterEmployees.map(e => e[1] ? String(e[1]).trim() : "").filter(Boolean),
-                    ...submitHistoryData.map(h => h.store ? String(h.store).trim() : "").filter(s => s && s !== "-")
-                ])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
-                storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
-                    stores.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
-                if ([...storeSel.options].some(o => o.value === prevStore)) storeSel.value = prevStore;
-            }
-        }
-
-        function setDiscQuickStatus(statusVal) {
-            const sel = document.getElementById('discActiveStatusSelect');
-            if (sel) {
-                sel.value = statusVal;
-                renderMonthlyDiscipline();
-            }
-        }
-
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            try {
-                document.execCommand('copy');
-            } catch (e) {
-                console.warn('Fallback copy failed', e);
-            }
-            document.body.removeChild(ta);
-        }
-
-        function copyUnactiveStoresWA() {
-            const discSel = document.getElementById('discMonthSelect');
-            const ym = (discSel && discSel.value) || getLocalDateISO().slice(0, 7);
-            const amFilter = (document.getElementById('discAmSelect') && document.getElementById('discAmSelect').value) || "ALL";
-            const trainerHoFilter = (document.getElementById('discTrainerHoSelect') && document.getElementById('discTrainerHoSelect').value) || "ALL";
-
-            if (!latestUnactiveStoresList || latestUnactiveStoresList.length === 0) {
-                showEmsNotice("Mantap! Tidak ada toko yang belum jalan pada filter/bulan ini.", "Semua Toko Aktif", "success");
-                return;
-            }
-
-            const lines = [
-                `*MONITORING EMS — TOKO BELUM JALAN (0 SESI)*`,
-                `• Periode: ${ym}`,
-                amFilter !== "ALL" ? `• Area Manager: ${amFilter}` : null,
-                trainerHoFilter !== "ALL" ? `• Trainer HO: ${trainerHoFilter}` : null,
-                `• Total Belum Jalan: ${latestUnactiveStoresList.length} Toko`,
-                ``,
-                ...latestUnactiveStoresList.map((r, i) => `${i + 1}. ${r.title}`)
-            ].filter(Boolean);
-
-            const payloadText = lines.join('\n');
-            copyTextFallback(payloadText);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(payloadText).catch(() => {});
-            }
-            showEmsNotice(`Daftar ${latestUnactiveStoresList.length} toko yang belum jalan berhasil disalin! Siap ditempel ke WhatsApp.`, "Berhasil Disalin", "success");
-        }
-
-        function extractStoreCode(storeStr) {
-            const m = String(storeStr || "").trim().match(/^(M[0-9A-Z]+)/i);
-            return m ? m[1].toUpperCase() : "";
-        }
-
-        function renderMonthlyDiscipline() {
-            const discSel = document.getElementById('discMonthSelect');
-            const thead = document.getElementById('discTableHead');
-            const tbody = document.getElementById('discTableBody');
-            const badge = document.getElementById('discMonthBadge');
-            const targetBadge = document.getElementById('discTargetBadge');
-            const meta = document.getElementById('discSummaryMeta');
-            if (!discSel || !thead || !tbody) return;
-
-            const ym = discSel.value || getLocalDateISO().slice(0, 7);
-            const targetInfo = getMonthlyTargetInfo(ym);
-            const daysInMonth = targetInfo.daysInMonth;
-            const monthlyTarget = targetInfo.targetSessions;
-            const daysArr = Array.from({ length: daysInMonth }, (_, i) => String(i + 1).padStart(2, "0"));
-
-            if (badge) badge.innerText = `${ym} • ${daysInMonth} Hari`;
-            if (targetBadge) {
-                targetBadge.innerHTML = `<i class="fa-solid fa-bullseye mr-1 text-amber-700"></i>Target Bulanan: ${monthlyTarget} Sesi (${daysInMonth} × 2)`;
-            }
-
-            const activeStatusFilter = (document.getElementById('discActiveStatusSelect') && document.getElementById('discActiveStatusSelect').value) || "ALL";
-            const amFilter = (document.getElementById('discAmSelect') && document.getElementById('discAmSelect').value) || "ALL";
-            const trainerHoFilter = (document.getElementById('discTrainerHoSelect') && document.getElementById('discTrainerHoSelect').value) || "ALL";
-            const storeFilter = (document.getElementById('discStoreSelect') && document.getElementById('discStoreSelect').value) || "ALL";
-            const mode = (document.getElementById('discModeSelect') && document.getElementById('discModeSelect').value) || "store";
-            const query = ((document.getElementById('discSearchInput') && document.getElementById('discSearchInput').value) || "").trim().toLowerCase();
-
-            const storeMetaMap = {};
-            const storeCodeToMasterName = {};
-
-            MASTER_STORES.forEach(ms => {
-                const code = extractStoreCode(ms);
-                if (code) storeCodeToMasterName[code] = ms;
-                storeMetaMap[ms.toLowerCase()] = {
-                    store: ms,
-                    am: "-",
-                    trainerHo: "-"
-                };
-            });
-
-            masterEmployees.forEach(emp => {
-                const rawSt = emp && emp[1] ? String(emp[1]).trim() : "";
-                if (!rawSt) return;
-                const code = extractStoreCode(rawSt);
-                const canonicalName = (code && storeCodeToMasterName[code]) ? storeCodeToMasterName[code] : rawSt;
-                const stKey = canonicalName.toLowerCase();
-                const empAm = emp[8] ? String(emp[8]).trim() : "";
-                const empTho = emp[10] ? String(emp[10]).trim() : "";
-
-                if (!storeMetaMap[stKey]) {
-                    storeMetaMap[stKey] = {
-                        store: canonicalName,
-                        am: empAm || "-",
-                        trainerHo: empTho || "-"
-                    };
-                } else {
-                    if ((!storeMetaMap[stKey].am || storeMetaMap[stKey].am === "-" || storeMetaMap[stKey].am === "Lainnya") && empAm) {
-                        storeMetaMap[stKey].am = empAm;
-                    }
-                    if ((!storeMetaMap[stKey].trainerHo || storeMetaMap[stKey].trainerHo === "-" || storeMetaMap[stKey].trainerHo === "Lainnya") && empTho) {
-                        storeMetaMap[stKey].trainerHo = empTho;
-                    }
-                }
-            });
-
-            const monthItems = submitHistoryData.filter(h => h.dateStr === ym);
-
-            thead.innerHTML = `
-                <tr>
-                    <th class="py-2.5 px-2 text-center sticky left-0 bg-[#FAF5FF] z-30 w-[44px] min-w-[44px] border-r border-purple-200">No</th>
-                    <th class="py-2.5 px-2.5 sm:px-3 sticky left-[44px] bg-[#FAF5FF] z-30 min-w-[155px] sm:min-w-[235px] border-r border-purple-200">${mode === "store" ? "Kode / Nama Toko" : "Peserta / Kode Toko"}</th>
-                    ${daysArr.map(d => `<th class="py-2 px-1 text-center min-w-[34px] sm:min-w-[38px] border-r border-purple-100">${d}</th>`).join('')}
-                    <th class="py-2.5 px-2 text-center bg-purple-100/70 min-w-[66px] border-r border-purple-200">Hari Aktif</th>
-                    <th class="py-2.5 px-2.5 text-center bg-teal-100/80 min-w-[100px]">Sesi / Target</th>
-                </tr>
-            `;
-
-            const rowMap = {};
-
-            if (mode === "store") {
-                MASTER_STORES.forEach(ms => {
-                    const stKey = ms.toLowerCase();
-                    const stMeta = storeMetaMap[stKey] || { am: "-", trainerHo: "-" };
-                    rowMap[stKey] = {
-                        storeCode: ms,
-                        title: ms,
-                        am: stMeta.am || "-",
-                        trainerHo: stMeta.trainerHo || "-",
-                        subtitle: `AM: ${stMeta.am || "-"} • HO: ${stMeta.trainerHo || "-"}`,
-                        days: {},
-                        totalSessions: 0
-                    };
-                });
-            }
-
-            monthItems.forEach(item => {
-                const rawStore = String(item.store || "-").trim();
-                const code = extractStoreCode(rawStore);
-                const storeClean = (code && storeCodeToMasterName[code]) ? storeCodeToMasterName[code] : rawStore;
-                const stMeta = storeMetaMap[storeClean.toLowerCase()] || {};
-                const itemAm = (item.am && item.am !== "Lainnya" && item.am !== "-") ? item.am : (stMeta.am || "-");
-                const itemTrainerHo = (item.trainerHo && item.trainerHo !== "Lainnya" && item.trainerHo !== "-") ? item.trainerHo : (stMeta.trainerHo || "-");
-
-                const key = mode === "store"
-                    ? storeClean.toLowerCase()
-                    : `${(item.name || "-").toLowerCase()}__${storeClean.toLowerCase()}`;
-
-                if (!rowMap[key]) {
-                    rowMap[key] = {
-                        storeCode: storeClean,
-                        title: mode === "store" ? storeClean : (item.name || "-"),
-                        am: itemAm,
-                        trainerHo: itemTrainerHo,
-                        subtitle: mode === "store"
-                            ? `AM: ${itemAm} • HO: ${itemTrainerHo}`
-                            : `${storeClean} • AM: ${itemAm}`,
-                        days: {},
-                        totalSessions: 0
-                    };
-                }
-                rowMap[key].totalSessions += 1;
-                const dayPart = (item.fullDate && item.fullDate.length >= 10) ? item.fullDate.slice(8, 10) : "";
-                if (dayPart && daysArr.includes(dayPart)) {
-                    if (!rowMap[key].days[dayPart]) rowMap[key].days[dayPart] = { count: 0, anyFail: false, anyUnscored: false, lastScore: "" };
-                    rowMap[key].days[dayPart].count += 1;
-                    if (item.status === "RETRAINING") rowMap[key].days[dayPart].anyFail = true;
-                    if (item.status === "BELUM DINILAI") rowMap[key].days[dayPart].anyUnscored = true;
-                    rowMap[key].days[dayPart].lastScore = item.score;
-                }
-            });
-
-            const scopedRows = Object.values(rowMap).filter(r => {
-                if (amFilter !== "ALL" && String(r.am || "").toLowerCase() !== amFilter.toLowerCase()) return false;
-                if (trainerHoFilter !== "ALL" && String(r.trainerHo || "").toLowerCase() !== trainerHoFilter.toLowerCase()) return false;
-                if (storeFilter !== "ALL" && String(r.storeCode || "").toLowerCase() !== storeFilter.toLowerCase()) return false;
-                if (query) {
-                    const tMatch = String(r.title || "").toLowerCase().includes(query);
-                    const sMatch = String(r.storeCode || "").toLowerCase().includes(query);
-                    const amMatch = String(r.am || "").toLowerCase().includes(query);
-                    const thoMatch = String(r.trainerHo || "").toLowerCase().includes(query);
-                    if (!tMatch && !sMatch && !amMatch && !thoMatch) return false;
-                }
-                return true;
-            });
-
-            const statusBar = document.getElementById('discStoreStatusBar');
-            if (statusBar) {
-                statusBar.classList.toggle('hidden', mode !== 'store');
-            }
-
-            const totalScoped = scopedRows.length;
-            const activeRows = scopedRows.filter(r => r.totalSessions > 0);
-            const unactiveRows = scopedRows.filter(r => r.totalSessions === 0);
-            latestUnactiveStoresList = [...unactiveRows].sort((a, b) =>
-                String(a.storeCode || "").localeCompare(String(b.storeCode || ""), 'id', { numeric: true, sensitivity: 'base' })
-            );
-
-            const activePct = totalScoped > 0 ? Math.round((activeRows.length / totalScoped) * 100) : 0;
-            const unactivePct = totalScoped > 0 ? Math.round((unactiveRows.length / totalScoped) * 100) : 0;
-
-            const elTotal = document.getElementById('discCountTotalStores');
-            const elActive = document.getElementById('discCountActiveStores');
-            const elUnactive = document.getElementById('discCountUnactiveStores');
-            const btnUnactiveCnt = document.getElementById('btnUnactiveStoreCount');
-            if (elTotal) elTotal.innerText = `${totalScoped} Toko`;
-            if (elActive) elActive.innerText = `${activeRows.length} Toko (${activePct}%)`;
-            if (elUnactive) elUnactive.innerText = `${unactiveRows.length} Toko (${unactivePct}%)`;
-            if (btnUnactiveCnt) btnUnactiveCnt.innerText = unactiveRows.length;
-
-            let finalRows = scopedRows;
-            if (mode === "store") {
-                if (activeStatusFilter === "UNACTIVE") finalRows = unactiveRows;
-                else if (activeStatusFilter === "ACTIVE") finalRows = activeRows;
-            }
-
-            const rows = finalRows.sort((a, b) => {
-                const storeCmp = String(a.storeCode || "").localeCompare(String(b.storeCode || ""), 'id', { numeric: true, sensitivity: 'base' });
-                if (storeCmp !== 0) return storeCmp;
-                return String(a.title || "").localeCompare(String(b.title || ""), 'id', { numeric: true, sensitivity: 'base' });
-            });
-
-            const displayedSessions = rows.reduce((acc, r) => acc + r.totalSessions, 0);
-            if (meta) meta.innerText = `Menampilkan ${rows.length} ${mode === "store" ? "Toko" : "Peserta"} • ${displayedSessions} Sesi`;
-
-            if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${daysArr.length + 4}" class="py-6 text-center text-stone-400">Tidak ada data pada filter/bulan ${ym}.</td></tr>`;
-                return;
-            }
-
-            const todayISO = getLocalDateISO();
-
-            tbody.innerHTML = rows.map((r, idx) => {
-                const noUrut = idx + 1;
-                const activeDaysCount = Object.keys(r.days).length;
-                const pctTarget = monthlyTarget > 0 ? Math.round((r.totalSessions / monthlyTarget) * 100) : 0;
-
-                const targetPillCls = pctTarget >= 100
-                    ? "bg-teal-100 text-teal-900 border-teal-400"
-                    : (pctTarget >= 50
-                        ? "bg-amber-50 text-amber-900 border-amber-300"
-                        : (r.totalSessions === 0
-                            ? "bg-stone-100 text-stone-600 border-stone-300"
-                            : "bg-purple-50 text-purple-800 border-purple-200"));
-
-                const cellsHtml = daysArr.map(d => {
-                    const info = r.days[d];
-                    const cellDateISO = `${ym}-${d}`;
-                    const isElapsedDate = cellDateISO <= todayISO;
-
-                    if (!info) {
-                        if (isElapsedDate) {
-                            return `<td class="py-1.5 px-1 text-center bg-rose-100/80 border-r border-rose-200"><span class="inline-flex items-center justify-center w-6 py-0.5 rounded border border-rose-400 bg-rose-100 text-amber-500 text-[11px]" title="Tgl ${d}/${ym}: Belum ada sesi (Tanggal sudah berjalan)"><i class="fa-solid fa-triangle-exclamation"></i></span></td>`;
-                        }
-                        return `<td class="py-1.5 px-1 text-center text-stone-300 border-r border-purple-50">·</td>`;
-                    }
-                    const cls = info.anyFail
-                        ? "bg-purple-100 text-purple-800 border-purple-300 font-extrabold"
-                        : (info.anyUnscored
-                            ? "bg-amber-50 text-amber-800 border-amber-300 font-extrabold"
-                            : "bg-teal-100 text-teal-900 border-teal-400 font-extrabold");
-                    return `<td class="py-1.5 px-1 text-center border-r border-purple-50"><span class="inline-block w-6 py-0.5 rounded border text-[10px] ${cls}" title="Tgl ${d}/${ym}: ${info.count} sesi (Skor ${escapeHtmlAttr(info.lastScore)})">${info.count}</span></td>`;
-                }).join('');
-
-                return `
-                    <tr class="hover:bg-teal-50/35">
-                        <td class="py-2 px-2 text-center font-extrabold text-purple-800 sticky left-0 bg-[#FFFDF8] z-10 border-r border-purple-100">${noUrut}</td>
-                        <td class="py-2 px-2.5 sm:px-3 sticky left-[44px] bg-[#FFFDF8] z-10 border-r border-purple-100">
-                            <div class="font-bold text-stone-800 truncate max-w-[145px] sm:max-w-[225px]" title="${escapeHtmlAttr(r.title)}">${escapeHtmlAttr(r.title)}</div>
-                            <div class="text-[9px] text-teal-700 font-medium truncate max-w-[145px] sm:max-w-[225px]" title="${escapeHtmlAttr(r.subtitle)}">
-                                ${escapeHtmlAttr(r.subtitle)}
-                            </div>
-                        </td>
-                        ${cellsHtml}
-                        <td class="py-2 px-2 text-center font-bold text-purple-900 bg-purple-50/40 border-r border-purple-100 whitespace-nowrap">${activeDaysCount}/${daysInMonth} hr</td>
-                        <td class="py-2 px-2 text-center bg-teal-50/50 whitespace-nowrap">
-                            <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${targetPillCls}">
-                                ${r.totalSessions}/${monthlyTarget} (${pctTarget}%)
-                            </span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function switchMatrixMode(mode) {
-            matrixMode = mode;
-            const btnStore = document.getElementById('btnMatrixStore');
-            const btnStaff = document.getElementById('btnMatrixStaff');
-            const btnLog = document.getElementById('btnMatrixLog');
-
-            const activeCls = "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs";
-            const inactiveCls = "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800";
-
-            btnStore.className = (mode === 'store') ? activeCls : inactiveCls;
-            btnStaff.className = (mode === 'staff') ? activeCls : inactiveCls;
-            btnLog.className = (mode === 'log') ? activeCls : inactiveCls;
-
-            renderActiveMatrix();
-        }
-
-        /**
-         * Pemetaan Header Dinamis untuk baris sheet Submit History agar selaras
-         * dengan kolom: Trainer Name | Participants name | Participant Email | Any Comment
-         */
-        function buildSubmitHistoryColumnIndex(headerRow) {
-            const idxMap = {
-                timestamp: 0,
-                store: 1,
-                trainerName: 2,
-                participantName: 3,
-                participantEmail: -1,
-                salesCoach: 4,
-                topic: 5,
-                monthLabel: 6,
-                date: 7,
-                score: 8,
-                anyComment: 9,
-                photoUrl: 10
-            };
-
-            if (!Array.isArray(headerRow) || headerRow.length === 0) return idxMap;
-
-            const normalizedHeaders = headerRow.map(h =>
-                String(h || "").trim().toLowerCase().replace(/[\s_-]+/g, " ")
-            );
-
-            const findCol = (candidates, fallback) => {
-                for (let c of candidates) {
-                    const exact = normalizedHeaders.indexOf(c);
-                    if (exact !== -1) return exact;
-                }
-                for (let c of candidates) {
-                    const partial = normalizedHeaders.findIndex(h => h.includes(c));
-                    if (partial !== -1) return partial;
-                }
-                return fallback;
-            };
-
-            idxMap.timestamp = findCol(["timestamp", "waktu", "created at"], 0);
-            idxMap.store = findCol(["store", "toko", "nama toko", "kode toko"], 1);
-            idxMap.trainerName = findCol(["trainer name", "assessor", "nama trainer", "trainer", "penilai"], 2);
-            idxMap.participantName = findCol(["participants name", "participant name", "nama peserta", "peserta", "staff name", "nama"], 3);
-            idxMap.participantEmail = findCol(["participant email", "participants email", "email peserta", "email seed", "email"], -1);
-            idxMap.salesCoach = findCol(["sales coach", "coach", "spv", "supervisor"], 4);
-            idxMap.topic = findCol(["topic", "module", "topic module", "topik", "modul"], 5);
-            idxMap.monthLabel = findCol(["month", "bulan", "periode"], 6);
-            idxMap.date = findCol(["date", "tanggal", "tanggal kegiatan", "tgl"], 7);
-            idxMap.score = findCol(["score", "skor", "nilai"], 8);
-            idxMap.anyComment = findCol(["any comment", "comment", "comments", "coaching note", "catatan", "catatan observasi", "komentar"], 9);
-            idxMap.photoUrl = findCol(["photo", "photo url", "foto", "link foto", "dokumentasi"], 10);
-
-            return idxMap;
-        }
-
-        function fetchDataFromSheet() {
-            if (isFetching) return;
-            startFetchGauge("Memuat data ECOSYSTEM MASTERY SESSIONS...", "Menghubungkan ke server Google Sheets");
-
-            fetch(WEB_APP_URL, {
-                method: "GET",
-                redirect: "follow"
-            })
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                return response.json();
-            })
-            .then(data => {
-                if(data.status === "success") {
-                    const rawMaster = data.master || data.masterKaryawan || data["Master Karyawan"] || [];
-                    masterEmployees = Array.isArray(rawMaster) ? rawMaster.slice(1) : [];
-                    populateStaffDropdown();
-
-                    masterBankFitur = (data.bankFitur || []).slice(1).map(row => ({
-                        id: row[0],
-                        category: normalizeTopicName(row[1]),
-                        title: row[2],
-                        prompt: row[3],
-                        benefit: row[4],
-                        coaching: row[5]
-                    }));
-
-                    const employeeByName = new Map();
-                    const employeeByEmail = new Map();
-                    masterEmployees.forEach(emp => {
-                        const key = String(emp && emp[2] || "").trim().toLowerCase();
-                        if (key && !employeeByName.has(key)) employeeByName.set(key, emp);
-                        const emailKey = String(emp && emp[5] || "").trim().toLowerCase();
-                        if (emailKey && !employeeByEmail.has(emailKey)) employeeByEmail.set(emailKey, emp);
-                    });
-
-                    if(data.submitHistory && data.submitHistory.length > 1) {
-                        const colMap = buildSubmitHistoryColumnIndex(data.submitHistory[0]);
-
-                        submitHistoryData = data.submitHistory.slice(1).map(row => {
-                            const rawDateCell = colMap.date >= 0 ? row[colMap.date] : row[7];
-                            const rawTsCell = colMap.timestamp >= 0 ? row[colMap.timestamp] : row[0];
-                            let rawDate = rawDateCell || rawTsCell;
-                            let dateString = "";
-                            let fullDateLabel = "-";
-
-                            if (rawDate) {
-                                let d;
-                                const rawDateText = String(rawDate).trim();
-                                const dateOnlyMatch = rawDateText.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                                if (dateOnlyMatch) {
-                                    d = new Date(Number(dateOnlyMatch[1]), Number(dateOnlyMatch[2]) - 1, Number(dateOnlyMatch[3]));
-                                } else {
-                                    d = new Date(rawDate);
-                                }
-                                if (!isNaN(d.getTime())) {
-                                    let year = d.getFullYear();
-                                    let month = String(d.getMonth() + 1).padStart(2, '0');
-                                    let day = String(d.getDate()).padStart(2, '0');
-                                    dateString = `${year}-${month}`;
-                                    fullDateLabel = `${year}-${month}-${day}`;
-                                } else if (typeof rawDate === 'string' && rawDate.length >= 7) {
-                                    dateString = rawDate.slice(0, 7);
-                                    fullDateLabel = rawDate.slice(0, 10);
-                                }
-                            }
-
-                            const rawMonthCell = colMap.monthLabel >= 0 ? row[colMap.monthLabel] : row[6];
-                            if (rawMonthCell && /^\d{4}-\d{2}$/.test(String(rawMonthCell).trim())) {
-                                dateString = String(rawMonthCell).trim();
-                            }
-
-                            const rawStaffCell = colMap.participantName >= 0 ? row[colMap.participantName] : row[3];
-                            const rawEmailCell = colMap.participantEmail >= 0 ? row[colMap.participantEmail] : "";
-                            const staffName = rawStaffCell ? String(rawStaffCell).trim() : "";
-                            const rawEmailStr = rawEmailCell ? String(rawEmailCell).trim() : "";
-
-                            const empProfile = employeeByName.get(staffName.toLowerCase())
-                                || (rawEmailStr ? employeeByEmail.get(rawEmailStr.toLowerCase()) : null)
-                                || null;
-
-                            const participantEmail = rawEmailStr || (empProfile && empProfile[5] ? String(empProfile[5]).trim() : "-");
-
-                            const rawScoreCell = colMap.score >= 0 ? row[colMap.score] : row[8];
-                            const rawScore = rawScoreCell !== undefined && rawScoreCell !== null ? String(rawScoreCell).trim() : "";
-                            const isExplicitStatus = /^(RETRAINING|FAILED)$/i.test(rawScore);
-                            const isExplicitPassed = /^PASSED$/i.test(rawScore);
-                            const parsedNumber = /^\d+(?:\.\d+)?$/.test(rawScore) ? Number(rawScore) : null;
-                            const numericScore = parsedNumber !== null && Number.isFinite(parsedNumber) && (parsedNumber <= 1 ? parsedNumber * 100 : parsedNumber) >= 0 && (parsedNumber <= 1 ? parsedNumber * 100 : parsedNumber) <= 100
-                                ? parsedNumber : null;
-                            let parsedStatus = "BELUM DINILAI";
-                            if (isExplicitPassed) {
-                                parsedStatus = "PASSED";
-                            } else if (isExplicitStatus) {
-                                parsedStatus = "RETRAINING";
-                            } else if (numericScore !== null) {
-                                parsedStatus = (numericScore <= 1 ? numericScore * 100 : numericScore) >= 80 ? "PASSED" : "RETRAINING";
-                            }
-
-                            let colHTime = 0;
-                            let colHLabel = "";
-                            if (rawDateCell !== undefined && rawDateCell !== null && String(rawDateCell).trim() !== "") {
-                                const hText = String(rawDateCell).trim();
-                                colHLabel = hText;
-                                const hOnlyMatch = hText.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                                const parsedH = hOnlyMatch
-                                    ? new Date(Number(hOnlyMatch[1]), Number(hOnlyMatch[2]) - 1, Number(hOnlyMatch[3]))
-                                    : new Date(hText);
-                                if (!isNaN(parsedH.getTime())) {
-                                    colHTime = parsedH.getTime();
-                                }
-                            }
-
-                            const storeCell = colMap.store >= 0 ? row[colMap.store] : row[1];
-                            const trainerCell = colMap.trainerName >= 0 ? row[colMap.trainerName] : row[2];
-                            const coachCell = colMap.salesCoach >= 0 ? row[colMap.salesCoach] : row[4];
-                            const topicCell = colMap.topic >= 0 ? row[colMap.topic] : row[5];
-                            const commentCell = colMap.anyComment >= 0 ? row[colMap.anyComment] : row[9];
-                            const photoCell = colMap.photoUrl >= 0 ? row[colMap.photoUrl] : row[10];
-
-                            return {
-                                timestamp: rawTsCell ? String(rawTsCell).trim() : "-",
-                                dateStr: dateString,
-                                fullDate: fullDateLabel,
-                                colHLabel: colHLabel,
-                                colHTime: colHTime,
-                                store: storeCell ? String(storeCell).trim() : (empProfile ? String(empProfile[1]).trim() : "-"),
-                                assessor: trainerCell ? String(trainerCell).trim() : "-",
-                                name: staffName || (empProfile ? getEmpName(empProfile) : "-"),
-                                email: participantEmail,
-                                salesCoach: coachCell ? String(coachCell).trim() : "-",
-                                topic: normalizeTopicName(topicCell),
-                                monthLabel: rawMonthCell ? String(rawMonthCell).trim() : dateString,
-                                score: rawScore || "-",
-                                numericScore: numericScore !== null ? (numericScore <= 1 ? numericScore * 100 : numericScore) : null,
-                                coachingNote: commentCell ? String(commentCell).trim() : "-",
-                                photoUrl: photoCell ? String(photoCell).trim() : "",
-                                status: parsedStatus,
-                                subRegion: empProfile && empProfile[11] ? String(empProfile[11]).trim() : "Lainnya",
-                                region: empProfile && empProfile[12] ? String(empProfile[12]).trim() : "Lainnya",
-                                am: empProfile && empProfile[8] ? String(empProfile[8]).trim() : "Lainnya",
-                                trainerHo: empProfile && empProfile[10] ? String(empProfile[10]).trim() : "Lainnya",
-                                position: empProfile && empProfile[6] ? String(empProfile[6]).trim() : "-"
-                            };
-                        });
-                    } else {
-                        submitHistoryData = [];
-                    }
-
-                    populateSummaryFilters();
-                    syncSummaryMonthSelector();
-                    syncMonthSelectors();
-                    renderMonthlyDiscipline();
-                    renderManagementSummary();
-                    if (selectedStaffProfile) updateStaffHistory();
-
-                    finishFetchGauge(true, `Data tersinkron (${masterEmployees.length} Karyawan, ${submitHistoryData.length} Riwayat)`);
-                } else {
-                    finishFetchGauge(false);
-                    showEmsNotice("Gagal memuat data: " + (data.message || "Respon tidak valid"), "Gagal Memuat Data", "warning");
-                }
-            })
-            .catch(error => {
-                console.error("Error:", error);
-                finishFetchGauge(false);
-            });
-        }
-
-        function populateStaffDropdown() {
-            const countBadge = document.getElementById('masterLoadedCountBadge');
-            const validCount = masterEmployees.filter(e => e && (e[2] || e[1])).length;
-            if (countBadge) {
-                countBadge.innerText = validCount > 0 ? `${validCount} Peserta Siap` : `0 Master (Cek Sheet)`;
-            }
-            const staffInput = document.getElementById('staffInput');
-            if (staffInput && document.activeElement === staffInput) {
-                openStaffSuggestions();
-            }
-        }
-
-        function escapeHtmlAttr(str) {
-            return String(str == null ? "" : str).replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-        function escapeHtml(str) {
-            return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-
-        function getEmpName(emp) {
-            if (!Array.isArray(emp)) return "";
-            return emp[2] ? String(emp[2]).trim() : "";
-        }
-
-        function openStaffSuggestions() {
-            const input = document.getElementById('staffInput');
-            const dropdown = document.getElementById('staffSuggestionDropdown');
-            if (!input || !dropdown) return;
-
-            const query = input.value.trim().toLowerCase();
-            const filtered = masterEmployees.filter(emp => {
-                const name = getEmpName(emp).toLowerCase();
-                const nik = emp[3] ? String(emp[3]).trim().toLowerCase() : "";
-                const store = emp[1] ? String(emp[1]).trim().toLowerCase() : "";
-                if (!name) return false;
-                if (!query) return true;
-                return name.includes(query) || nik.includes(query) || store.includes(query);
-            }).slice(0, 40);
-
-            if (filtered.length === 0) {
-                dropdown.innerHTML = `<div class="px-3.5 py-3 text-xs text-stone-500 italic">Tidak ada peserta yang cocok dengan "${escapeHtml(input.value)}".</div>`;
-            } else {
-                dropdown.innerHTML = filtered.map(emp => {
-                    const name = getEmpName(emp);
-                    const store = emp[1] ? String(emp[1]).trim() : "-";
-                    const nik = emp[3] ? String(emp[3]).trim() : "-";
-                    const pos = emp[6] ? String(emp[6]).trim() : "-";
-                    return `
-                        <button type="button" onclick="selectStaffSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2.5 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer">
-                            <div class="min-w-0">
-                                <div class="text-xs font-extrabold text-stone-900 truncate">${escapeHtml(name)}</div>
-                                <div class="text-[10px] text-teal-800 font-semibold truncate">${escapeHtml(store)} • ${escapeHtml(pos)}</div>
-                            </div>
-                            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">${escapeHtml(nik)}</span>
-                        </button>
-                    `;
-                }).join('');
-            }
-            dropdown.classList.remove('hidden');
-        }
-
-        function selectStaffSuggestion(name) {
-            const input = document.getElementById('staffInput');
-            const dropdown = document.getElementById('staffSuggestionDropdown');
-            if (input) input.value = name;
-            if (dropdown) dropdown.classList.add('hidden');
-            autofillProfile();
-        }
-
-        function openAssessorSuggestions() {
-            const input = document.getElementById('assessorInput');
-            const dropdown = document.getElementById('assessorSuggestionDropdown');
-            if (!input || !dropdown) return;
-
-            const query = input.value.trim().toLowerCase();
-            const trainerNames = [...new Set([
-                ...masterEmployees
-                    .filter(e => e && e[6] && /trainer|spv|supervisor|leader/i.test(String(e[6])))
-                    .map(e => getEmpName(e)),
-                ...masterEmployees
-                    .map(e => (e && e[10] ? String(e[10]).trim() : ""))
-                    .filter(v => v && v !== "-")
-            ])].filter(Boolean);
-
-            const matched = trainerNames
-                .filter(n => !query || n.toLowerCase().includes(query))
-                .slice(0, 25);
-
-            if (matched.length === 0) {
-                dropdown.classList.add('hidden');
-                return;
-            }
-
-            dropdown.innerHTML = matched.map(name => `
-                <button type="button" onclick="selectAssessorSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2 hover:bg-teal-50 text-xs font-bold text-stone-800 transition cursor-pointer">
-                    <i class="fa-solid fa-user-tie text-purple-700 mr-1.5"></i>${escapeHtml(name)}
-                </button>
-            `).join('');
-            dropdown.classList.remove('hidden');
-        }
-
-        function selectAssessorSuggestion(name) {
-            const input = document.getElementById('assessorInput');
-            const dropdown = document.getElementById('assessorSuggestionDropdown');
-            if (input) input.value = name;
-            if (dropdown) dropdown.classList.add('hidden');
-            refreshMandatoryHighlights();
         }
 
         document.addEventListener('click', function(e) {
@@ -3393,6 +2481,11 @@
             const assessorDrop = document.getElementById('assessorSuggestionDropdown');
             if (assessorWrap && assessorDrop && !assessorWrap.contains(e.target)) {
                 assessorDrop.classList.add('hidden');
+            }
+            const exportWrap = document.getElementById('exportDropdownWrapper');
+            const exportMenu = document.getElementById('exportMenuDropdown');
+            if (exportWrap && exportMenu && !exportWrap.contains(e.target)) {
+                exportMenu.classList.add('hidden');
             }
         });
 
@@ -4329,17 +3422,23 @@
             const val = Number(document.getElementById('scoreSelect').value);
             const badge = document.getElementById('scoreStatusBadge');
             if (!val) {
-                badge.innerText = "Wajib Pilih";
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-purple-100 text-purple-900 border border-purple-300 shrink-0";
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.innerText = "Wajib Pilih";
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-purple-100 text-purple-900 border border-purple-300 shrink-0";
+                }
                 refreshMandatoryHighlights();
                 return;
             }
-            if (val >= 80) {
-                badge.innerText = `PASSED (${val})`;
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-teal-50 text-teal-800 border border-teal-200 shrink-0";
-            } else {
-                badge.innerText = `RETRAINING (${val})`;
-                badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-purple-100 text-purple-800 border border-purple-300 shrink-0";
+            if (badge) {
+                badge.classList.remove('hidden');
+                if (val >= 80) {
+                    badge.innerText = `PASSED (${val})`;
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-teal-50 text-teal-800 border border-teal-200 shrink-0";
+                } else {
+                    badge.innerText = `RETRAINING (${val})`;
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-md font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0";
+                }
             }
             refreshMandatoryHighlights();
         }
@@ -4355,7 +3454,7 @@
             const assessorInput = document.getElementById('assessorInput');
             const autoBadge = document.getElementById('assessorAutoBadge');
 
-            if(emp) {
+            if (emp) {
                 const resolvedName = getEmpName(emp);
                 const empStore = emp[1] ? String(emp[1]).trim() : "-";
                 const empNik = emp[3] ? String(emp[3]).trim() : "-";
@@ -4397,7 +3496,7 @@
 
                 if (storeTrainer && getEmpName(storeTrainer)) {
                     assessorInput.value = getEmpName(storeTrainer);
-                    autoBadge.innerText = "Store Trainer";
+                    autoBadge.innerText = "Auto-fill Store Trainer";
                     autoBadge.classList.remove('hidden');
                 } else {
                     const fallbackLeader = masterEmployees.find(e =>
@@ -4406,11 +3505,11 @@
                     );
                     if (fallbackLeader && getEmpName(fallbackLeader)) {
                         assessorInput.value = getEmpName(fallbackLeader);
-                        autoBadge.innerText = "SPV / Leader";
+                        autoBadge.innerText = "Auto-fill SPV / Leader";
                         autoBadge.classList.remove('hidden');
                     } else if (empTrainerHo && empTrainerHo !== "-") {
                         assessorInput.value = empTrainerHo;
-                        autoBadge.innerText = "Trainer HO";
+                        autoBadge.innerText = "Auto-fill Trainer HO";
                         autoBadge.classList.remove('hidden');
                     } else {
                         assessorInput.value = "";
@@ -4448,7 +3547,7 @@
         }
 
         function updateStaffHistory() {
-            if(!selectedStaffProfile) return;
+            if (!selectedStaffProfile) return;
 
             const selectedMonth = document.getElementById('filterBulan').value;
             const dateInputEl = document.getElementById('dateInput');
@@ -4491,7 +3590,7 @@
             }
             refreshModuleCardsState();
 
-            if(staffHistory.length === 0) {
+            if (staffHistory.length === 0) {
                 historyContainer.innerHTML = `<span class="text-stone-400 italic">Belum ada riwayat evaluasi pada periode ini.</span>`;
             } else {
                 historyContainer.innerHTML = staffHistory.map(item => {
@@ -4677,13 +3776,6 @@
             executeSubmitAssessment(confirmedPayload);
         }
 
-        /**
-         * Membangun payload pengiriman POST yang menyertakan nama header Google Sheet:
-         * - "Trainer Name" (dan alias trainerName, assessor)
-         * - "Participants name" (dan alias participantsName, participantName, staffName)
-         * - "Participant Email" (dan alias participantEmail, email)
-         * - "Any Comment" (dan alias anyComment, coachingNote, comment)
-         */
         function buildAssessmentPayload({
             store,
             trainerName,
@@ -4698,8 +3790,7 @@
             photoData
         }) {
             return {
-                // Key eksplisit sesuai nama kolom header Google Sheet
-                "Timestamp": new Date().toISOString(),
+                "Timestamp": formatTimestampYYYYMMDD(new Date()),
                 "Store": store,
                 "Trainer Name": trainerName,
                 "Participants name": participantName,
@@ -4711,7 +3802,6 @@
                 "Score": score,
                 "Any Comment": anyComment,
 
-                // Key camelCase / alias kompatibel untuk berbagai versi Code.gs
                 store: store,
                 trainerName: trainerName,
                 assessor: trainerName,
@@ -4730,7 +3820,6 @@
                 comment: anyComment,
                 comments: anyComment,
 
-                // Lampiran Foto 720p (jika diunggah)
                 photoBase64: photoData ? photoData.base64 : "",
                 photoFileName: photoData ? photoData.fileName : "",
                 photoMeta: photoData ? `${photoData.width}x${photoData.height} (${photoData.sizeKB}KB)` : ""
@@ -4826,7 +3915,7 @@
 
             setSubmitButtonLoading(true);
             startFetchGauge(
-                photoData ? "Mengunggah Foto 720p & Menyimpan Evaluasi..." : "Menyimpan Evaluasi...",
+                photoData ? "Mengunggah Foto & Menyimpan Evaluasi..." : "Menyimpan Evaluasi...",
                 `Mengirim data penilaian ${staffName} ke server`
             );
 
@@ -4844,7 +3933,7 @@
 
                 const statusLabel = scoreNum >= 80 ? "PASSED" : "RETRAINING";
                 const newEntry = {
-                    timestamp: new Date().toLocaleString('id-ID'),
+                    timestamp: formatTimestampYYYYMMDD(new Date()),
                     dateStr: date.slice(0, 7),
                     fullDate: date,
                     colHLabel: date,
@@ -4890,7 +3979,7 @@
 
                 finishFetchGauge(true, "Data evaluasi berhasil disimpan!");
                 showEmsNotice(
-                    `Hasil ECOSYSTEM MASTERY SESSIONS berhasil disimpan!\n\nParticipants Name: ${staffName}\nParticipant Email: ${selectedStaffProfile.email || "-"}\nTrainer Name: ${assessor}\nModule: ${topic}\nScore: ${scoreNum} (${statusLabel})\nAny Comment: ${coachingNote}${photoData ? "\nDokumentasi Foto: Terlampir (720p)" : ""}`,
+                    `Hasil ECOSYSTEM MASTERY SESSIONS berhasil disimpan!\n\nParticipants Name: ${staffName}\nParticipant Email: ${selectedStaffProfile.email || "-"}\nTrainer Name: ${assessor}\nModule: ${topic}\nScore: ${scoreNum} (${statusLabel})\nAny Comment: ${coachingNote}${photoData ? "\nDokumentasi Foto: Terlampir" : ""}`,
                     "Evaluasi Berhasil Disimpan",
                     "success"
                 );
@@ -4901,6 +3990,848 @@
                 finishFetchGauge(false);
                 showEmsNotice("Gagal mengirim data ke server. Periksa koneksi internet Anda.", "Koneksi Bermasalah", "warning");
             });
+        }
+
+        /* =========================================================
+           FUNGSI AUTOCOMPLETE / SUGGEST PESERTA & TRAINER
+           ========================================================= */
+        function getEmpName(emp) {
+            if (!emp) return "";
+            if (Array.isArray(emp)) return emp[2] ? String(emp[2]).trim() : "";
+            return emp.name ? String(emp.name).trim() : "";
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escapeHtmlAttr(str) {
+            return escapeHtml(str);
+        }
+
+        function openStaffSuggestions() {
+            const input = document.getElementById('staffInput');
+            const dropdown = document.getElementById('staffSuggestionDropdown');
+            if (!input || !dropdown) return;
+
+            const query = input.value.trim().toLowerCase();
+            if (!masterEmployees || masterEmployees.length === 0) {
+                if (!isFetching) {
+                    fetchDataFromSheet(true);
+                }
+                dropdown.innerHTML = `
+                    <div class="px-4 py-3 text-xs text-stone-600 flex items-center justify-between gap-2">
+                        <span><i class="fa-solid fa-circle-notch fa-spin text-teal-600 mr-1.5"></i>Sedang memuat daftar master karyawan...</span>
+                        <button type="button" onclick="fetchDataFromSheet(true)" class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-[10px] cursor-pointer shrink-0">Muat Ulang</button>
+                    </div>`;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            const filtered = masterEmployees.filter(emp => {
+                const name = getEmpName(emp).toLowerCase();
+                const store = emp[1] ? String(emp[1]).toLowerCase() : "";
+                const nik = emp[3] ? String(emp[3]).toLowerCase() : "";
+                const pos = emp[6] ? String(emp[6]).toLowerCase() : "";
+                if (!name) return false;
+                if (!query) return true;
+                return name.includes(query) || store.includes(query) || nik.includes(query) || pos.includes(query);
+            }).slice(0, 40);
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = `<div class="px-4 py-3 text-xs text-rose-700 font-semibold">Tidak ditemukan peserta dengan kata kunci "${escapeHtml(input.value)}".</div>`;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            dropdown.innerHTML = filtered.map(emp => {
+                const name = getEmpName(emp);
+                const store = emp[1] ? String(emp[1]).trim() : "-";
+                const nik = emp[3] ? String(emp[3]).trim() : "-";
+                const pos = emp[6] ? String(emp[6]).trim() : "-";
+                return `
+                    <button type="button" onclick="selectStaffSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2.5 hover:bg-purple-50/90 active:bg-purple-100 transition flex items-center justify-between gap-2 cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-stone-900 truncate">${escapeHtml(name)}</div>
+                            <div class="text-[10px] text-teal-800 font-semibold truncate">${escapeHtml(store)}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="block text-[10px] font-bold text-purple-800 bg-purple-100/80 px-2 py-0.5 rounded">${escapeHtml(pos)}</span>
+                            <span class="block text-[9px] text-stone-400 mt-0.5">NIK: ${escapeHtml(nik)}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            dropdown.classList.remove('hidden');
+        }
+
+        function selectStaffSuggestion(name) {
+            const input = document.getElementById('staffInput');
+            const dropdown = document.getElementById('staffSuggestionDropdown');
+            const clearBtn = document.getElementById('clearStaffBtn');
+            if (input) input.value = name;
+            if (dropdown) dropdown.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            autofillProfile();
+        }
+
+        function openAssessorSuggestions() {
+            const input = document.getElementById('assessorInput');
+            const dropdown = document.getElementById('assessorSuggestionDropdown');
+            if (!input || !dropdown) return;
+
+            const query = input.value.trim().toLowerCase();
+            const candidateSet = new Map();
+
+            masterEmployees.forEach(emp => {
+                const name = getEmpName(emp);
+                const pos = emp[6] ? String(emp[6]).trim() : "";
+                const store = emp[1] ? String(emp[1]).trim() : "";
+                const ho = emp[10] ? String(emp[10]).trim() : "";
+                if (name && (/trainer|spv|supervisor|leader|manager|am/i.test(pos) || (selectedStaffProfile && store.toLowerCase() === selectedStaffProfile.store.toLowerCase()))) {
+                    if (!candidateSet.has(name.toLowerCase())) {
+                        candidateSet.set(name.toLowerCase(), { name, role: `${pos} • ${store}` });
+                    }
+                }
+                if (ho && ho !== "-" && !candidateSet.has(ho.toLowerCase())) {
+                    candidateSet.set(ho.toLowerCase(), { name: ho, role: "Head Office Trainer" });
+                }
+            });
+
+            submitHistoryData.forEach(h => {
+                if (h.assessor && h.assessor !== "-" && !candidateSet.has(h.assessor.toLowerCase())) {
+                    candidateSet.set(h.assessor.toLowerCase(), { name: h.assessor, role: "Assessor / Trainer" });
+                }
+            });
+
+            const list = [...candidateSet.values()]
+                .filter(c => !query || c.name.toLowerCase().includes(query) || c.role.toLowerCase().includes(query))
+                .slice(0, 30);
+
+            if (list.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            dropdown.innerHTML = list.map(c => `
+                <button type="button" onclick="selectAssessorSuggestion('${escapeHtmlAttr(c.name)}')" class="w-full text-left px-3.5 py-2 hover:bg-purple-50 transition flex items-center justify-between gap-2 cursor-pointer">
+                    <span class="text-xs font-extrabold text-stone-900 truncate">${escapeHtml(c.name)}</span>
+                    <span class="text-[10px] font-semibold text-teal-800 shrink-0">${escapeHtml(c.role)}</span>
+                </button>
+            `).join('');
+
+            dropdown.classList.remove('hidden');
+        }
+
+        function selectAssessorSuggestion(name) {
+            const input = document.getElementById('assessorInput');
+            const dropdown = document.getElementById('assessorSuggestionDropdown');
+            if (input) input.value = name;
+            if (dropdown) dropdown.classList.add('hidden');
+            refreshMandatoryHighlights();
+        }
+
+        /* =========================================================
+           FETCH DATA DARI GOOGLE APPS SCRIPT & PARSING HEADER DINAMIS
+           ========================================================= */
+        function normalizeTopicName(rawTopic) {
+            const t = String(rawTopic || "").trim();
+            if (!t) return "-";
+            const low = t.toLowerCase();
+            if (low.includes("mac")) return "Demo Mac";
+            if (low.includes("watch")) return "Demo Apple Watch";
+            if (low.includes("aksesoris") || low.includes("accessory")) return "Demo Aksesoris";
+            if (low.includes("question") || low.includes("probing")) return "Question Exercise";
+            return t;
+        }
+
+        function buildSubmitHistoryColumnIndex(headerRow) {
+            const idx = {
+                timestamp: 0,
+                store: 1,
+                assessor: 2,
+                name: 3,
+                salesCoach: 4,
+                topic: 5,
+                month: 6,
+                date: 7,
+                score: 8,
+                note: 9,
+                photoUrl: 10,
+                email: -1,
+                hasExplicitHeader: false
+            };
+
+            if (!Array.isArray(headerRow) || headerRow.length === 0) return idx;
+
+            const normalizedHeaders = headerRow.map(cell => String(cell || "").trim().toLowerCase());
+            const looksLikeHeader = normalizedHeaders.some(h =>
+                h === "timestamp" || h === "store" || h === "trainer name" || h === "participants name" || h === "topic" || h === "score"
+            );
+
+            if (!looksLikeHeader) return idx;
+
+            idx.hasExplicitHeader = true;
+            normalizedHeaders.forEach((h, i) => {
+                if (h.includes("timestamp") || h.includes("waktu")) idx.timestamp = i;
+                else if (h === "store" || h === "toko") idx.store = i;
+                else if (h.includes("trainer") || h.includes("assessor")) idx.assessor = i;
+                else if (h.includes("participant") && h.includes("name")) idx.name = i;
+                else if (h.includes("email")) idx.email = i;
+                else if (h.includes("sales coach") || h === "am" || h.includes("area manager")) idx.salesCoach = i;
+                else if (h.includes("topic") || h.includes("module")) idx.topic = i;
+                else if (h === "month" || h === "bulan") idx.month = i;
+                else if (h === "date" || h === "tanggal") idx.date = i;
+                else if (h === "score" || h === "nilai") idx.score = i;
+                else if (h.includes("comment") || h.includes("note") || h.includes("catatan")) idx.note = i;
+                else if (h.includes("foto") || h.includes("photo") || h.includes("drive") || h.includes("url") || h.includes("link")) idx.photoUrl = i;
+            });
+
+            return idx;
+        }
+
+        function startFetchGauge(statusLabel = "Syncing...", subLabel = "") {
+            clearInterval(gaugeTimer);
+            gaugePercent = 12;
+
+            const deskFill = document.getElementById('headerBtnGaugeFill');
+            const deskIcon = document.getElementById('headerRefreshIcon');
+            const deskLabel = document.getElementById('headerRefreshLabel');
+            const deskPct = document.getElementById('headerGaugePct');
+            const mobFill = document.getElementById('mobileBtnGaugeFill');
+            const mobIcon = document.getElementById('mobileRefreshIcon');
+            const mobText = document.getElementById('mobileRefreshText');
+            const connText = document.getElementById('connectionText');
+
+            if (deskIcon) deskIcon.classList.add('fa-spin');
+            if (mobIcon) mobIcon.classList.add('fa-spin');
+            if (deskLabel) deskLabel.innerText = statusLabel;
+            if (mobText) mobText.innerText = "Sync...";
+            if (deskPct) {
+                deskPct.classList.remove('hidden');
+                deskPct.innerText = `${gaugePercent}%`;
+            }
+            if (deskFill) deskFill.style.width = `${gaugePercent}%`;
+            if (mobFill) mobFill.style.width = `${gaugePercent}%`;
+            if (connText && subLabel) connText.innerText = "Sinkronisasi...";
+
+            gaugeTimer = setInterval(() => {
+                if (gaugePercent < 88) {
+                    gaugePercent = Math.min(88, gaugePercent + Math.floor(Math.random() * 9) + 4);
+                    if (deskFill) deskFill.style.width = `${gaugePercent}%`;
+                    if (mobFill) mobFill.style.width = `${gaugePercent}%`;
+                    if (deskPct) deskPct.innerText = `${gaugePercent}%`;
+                }
+            }, 220);
+        }
+
+        function finishFetchGauge(success = true, customText = "") {
+            clearInterval(gaugeTimer);
+            gaugePercent = 100;
+
+            const deskFill = document.getElementById('headerBtnGaugeFill');
+            const deskIcon = document.getElementById('headerRefreshIcon');
+            const deskLabel = document.getElementById('headerRefreshLabel');
+            const deskPct = document.getElementById('headerGaugePct');
+            const mobFill = document.getElementById('mobileBtnGaugeFill');
+            const mobIcon = document.getElementById('mobileRefreshIcon');
+            const mobText = document.getElementById('mobileRefreshText');
+            const connBadge = document.getElementById('connectionBadge');
+            const connDot = document.getElementById('connectionDot');
+            const connText = document.getElementById('connectionText');
+            const mobConnDot = document.getElementById('mobileConnDot');
+
+            if (deskFill) deskFill.style.width = "100%";
+            if (mobFill) mobFill.style.width = "100%";
+            if (deskPct) deskPct.innerText = "100%";
+
+            if (connBadge && connDot && connText) {
+                if (success) {
+                    connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200";
+                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-teal-500 rounded-full animate-pulse";
+                    connText.innerText = customText || "Terhubung";
+                } else {
+                    connBadge.className = "inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300";
+                    connDot.className = "w-1.5 h-1.5 mr-1.5 bg-amber-500 rounded-full";
+                    connText.innerText = "Offline / Cache";
+                }
+            }
+            if (mobConnDot) {
+                mobConnDot.className = success
+                    ? "w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"
+                    : "w-2.5 h-2.5 rounded-full bg-amber-500";
+            }
+
+            setTimeout(() => {
+                if (deskIcon) deskIcon.classList.remove('fa-spin');
+                if (mobIcon) mobIcon.classList.remove('fa-spin');
+                if (deskLabel) deskLabel.innerText = "Sync";
+                if (mobText) mobText.innerText = "Sync";
+                if (deskPct) deskPct.classList.add('hidden');
+                if (deskFill) deskFill.style.width = "0%";
+                if (mobFill) mobFill.style.width = "0%";
+            }, 500);
+        }
+
+        function extractMasterEmployeesList(data) {
+            if (!data) return [];
+            let raw = [];
+            if (Array.isArray(data)) {
+                raw = data;
+            } else if (typeof data === "object") {
+                raw = data.masterEmployees || data.employees || data.master || data.staff || data.karyawan || data.data || [];
+                if (!Array.isArray(raw) && typeof raw === "object" && raw !== null) {
+                    raw = raw.masterEmployees || raw.employees || raw.rows || [];
+                }
+            }
+            if (!Array.isArray(raw)) return [];
+
+            return raw
+                .map(row => {
+                    if (Array.isArray(row)) return row;
+                    if (row && typeof row === "object") {
+                        const arr = [];
+                        arr[0] = row.no || row.id || "";
+                        arr[1] = row.store || row.Store || row.toko || row.Toko || "-";
+                        arr[2] = row.name || row.Name || row["Participants name"] || row["Participants Name"] || row.nama || row.Nama || "";
+                        arr[3] = row.nik || row.NIK || "-";
+                        arr[4] = row.exp || row.tenure || row["Masa Kerja"] || "-";
+                        arr[5] = row.email || row.Email || row["Participant Email"] || "-";
+                        arr[6] = row.position || row.Position || row.jabatan || row.Jabatan || "-";
+                        arr[7] = "";
+                        arr[8] = row.am || row.AM || row["Area Manager"] || row["Sales Coach"] || "-";
+                        arr[9] = "";
+                        arr[10] = row.trainerHo || row["Head Office Trainer"] || row["Trainer HO"] || "-";
+                        arr[11] = row.subRegion || row["Sub-Region"] || row["Sub Region"] || "-";
+                        arr[12] = row.region || row.Region || "-";
+                        return arr;
+                    }
+                    return null;
+                })
+                .filter((row, idx) => {
+                    if (!Array.isArray(row)) return false;
+                    const name = getEmpName(row);
+                    if (!name) return false;
+                    if (idx === 0 && /^(name|nama|participants|employee)/i.test(name)) return false;
+                    return true;
+                });
+        }
+
+        function applyFetchedSheetData(data) {
+            masterEmployees = extractMasterEmployeesList(data);
+
+            const countBadge = document.getElementById('masterLoadedCountBadge');
+            if (countBadge) {
+                countBadge.innerText = masterEmployees.length > 0
+                    ? `${masterEmployees.length} Karyawan Terdaftar`
+                    : `0 Karyawan (Klik Sync)`;
+            }
+
+            const empLookup = new Map();
+            masterEmployees.forEach(emp => {
+                const n = getEmpName(emp).toLowerCase();
+                if (n) empLookup.set(n, emp);
+            });
+
+            const rawHistory = (data && typeof data === "object")
+                ? (Array.isArray(data.submitHistory) ? data.submitHistory : (Array.isArray(data.history) ? data.history : []))
+                : [];
+            const colIdx = buildSubmitHistoryColumnIndex(rawHistory[0]);
+            const startRow = colIdx.hasExplicitHeader ? 1 : 0;
+
+            submitHistoryData = rawHistory.slice(startRow)
+                .filter(row => Array.isArray(row) && row.length > 2)
+                .map(row => {
+                    const rawTs = row[colIdx.timestamp] ? String(row[colIdx.timestamp]).trim() : "-";
+                    const formattedTs = formatTimestampYYYYMMDD(rawTs);
+                    const storeVal = row[colIdx.store] ? String(row[colIdx.store]).trim() : "-";
+                    const assessorVal = row[colIdx.assessor] ? String(row[colIdx.assessor]).trim() : "-";
+                    const nameVal = row[colIdx.name] ? String(row[colIdx.name]).trim() : "-";
+                    const salesCoachVal = row[colIdx.salesCoach] ? String(row[colIdx.salesCoach]).trim() : "-";
+                    const topicVal = normalizeTopicName(row[colIdx.topic]);
+                    const rawDateVal = row[colIdx.date] ? String(row[colIdx.date]).trim() : "";
+                    const fullDate = normalizeComparableDate(rawDateVal) || normalizeComparableDate(rawTs) || "-";
+                    const ym = fullDate !== "-" && fullDate.length >= 7
+                        ? fullDate.slice(0, 7)
+                        : (row[colIdx.month] ? String(row[colIdx.month]).trim().slice(0, 7) : "");
+
+                    const rawScore = row[colIdx.score] !== undefined && row[colIdx.score] !== null ? String(row[colIdx.score]).trim() : "";
+                    const numScore = rawScore !== "" && !isNaN(Number(rawScore)) ? Number(rawScore) : null;
+                    const statusLabel = numScore === null
+                        ? "BELUM DINILAI"
+                        : (numScore >= 80 ? "PASSED" : "RETRAINING");
+
+                    const noteVal = colIdx.note >= 0 && row[colIdx.note] ? String(row[colIdx.note]).trim() : "-";
+                    const photoVal = colIdx.photoUrl >= 0 && row[colIdx.photoUrl] ? String(row[colIdx.photoUrl]).trim() : "";
+                    const sheetEmail = colIdx.email >= 0 && row[colIdx.email] ? String(row[colIdx.email]).trim() : "";
+
+                    const empRef = empLookup.get(nameVal.toLowerCase());
+                    const resolvedEmail = sheetEmail || (empRef && empRef[5] ? String(empRef[5]).trim() : "-");
+
+                    return {
+                        timestamp: formattedTs,
+                        dateStr: ym,
+                        fullDate: fullDate,
+                        colHLabel: fullDate,
+                        colHTime: new Date(fullDate).getTime() || 0,
+                        store: storeVal || (empRef && empRef[1] ? String(empRef[1]).trim() : "-"),
+                        assessor: assessorVal || "-",
+                        name: nameVal,
+                        email: resolvedEmail,
+                        salesCoach: salesCoachVal || (empRef && empRef[8] ? String(empRef[8]).trim() : "-"),
+                        topic: topicVal,
+                        monthLabel: ym,
+                        score: rawScore || "-",
+                        numericScore: numScore,
+                        coachingNote: noteVal,
+                        photoUrl: photoVal,
+                        status: statusLabel,
+                        subRegion: empRef && empRef[11] ? String(empRef[11]).trim() : "Lainnya",
+                        region: empRef && empRef[12] ? String(empRef[12]).trim() : "Lainnya",
+                        am: salesCoachVal || (empRef && empRef[8] ? String(empRef[8]).trim() : "Lainnya"),
+                        trainerHo: empRef && empRef[10] ? String(empRef[10]).trim() : "Lainnya",
+                        position: empRef && empRef[6] ? String(empRef[6]).trim() : "-"
+                    };
+                })
+                .filter(item => item.name && item.name !== "-");
+
+            const staffInputEl = document.getElementById('staffInput');
+            const staffDropEl = document.getElementById('staffSuggestionDropdown');
+            if (staffInputEl && staffInputEl.value.trim()) {
+                autofillProfile();
+            }
+            if (staffInputEl && (document.activeElement === staffInputEl || (staffDropEl && !staffDropEl.classList.contains('hidden')))) {
+                openStaffSuggestions();
+            }
+
+            populateSummaryFilters();
+            syncSummaryMonthSelector();
+            syncMonthSelectors();
+            renderMonthlyDiscipline();
+            renderManagementSummary();
+            populateGalleryFilters();
+            renderPhotoGallery();
+        }
+
+        function fetchDataFromSheet(forceRetry = false) {
+            if (isFetching && !forceRetry) return;
+            isFetching = true;
+            startFetchGauge("Syncing...");
+
+            const countBadge = document.getElementById('masterLoadedCountBadge');
+            if (countBadge && masterEmployees.length === 0) {
+                countBadge.innerText = "Memuat daftar...";
+            }
+
+            try {
+                const cachedRaw = localStorage.getItem('ems_master_cache_v1');
+                if (cachedRaw && masterEmployees.length === 0) {
+                    const cachedData = JSON.parse(cachedRaw);
+                    if (cachedData) applyFetchedSheetData(cachedData);
+                }
+            } catch (e) {}
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+            fetch(`${WEB_APP_URL}?action=getData&t=${Date.now()}`, {
+                method: "GET",
+                redirect: "follow",
+                signal: controller.signal
+            })
+                .then(async res => {
+                    clearTimeout(timeoutId);
+                    const rawText = await res.text();
+                    try {
+                        return JSON.parse(rawText);
+                    } catch (parseErr) {
+                        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                        if (jsonMatch) return JSON.parse(jsonMatch[0]);
+                        throw new Error("Respons server bukan JSON valid");
+                    }
+                })
+                .then(data => {
+                    isFetching = false;
+                    initialSheetFetchDone = true;
+                    try {
+                        localStorage.setItem('ems_master_cache_v1', JSON.stringify(data));
+                    } catch (e) {}
+                    applyFetchedSheetData(data);
+                    finishFetchGauge(true);
+                })
+                .catch(err => {
+                    clearTimeout(timeoutId);
+                    console.error("Fetch sheet error:", err);
+                    isFetching = false;
+                    initialSheetFetchDone = true;
+                    if (countBadge && masterEmployees.length === 0) {
+                        countBadge.innerText = "Gagal Memuat (Klik Ulang)";
+                    }
+                    const staffDropEl = document.getElementById('staffSuggestionDropdown');
+                    if (staffDropEl && !staffDropEl.classList.contains('hidden') && masterEmployees.length === 0) {
+                        staffDropEl.innerHTML = `
+                            <div class="px-4 py-3 text-xs text-rose-700 flex items-center justify-between gap-2">
+                                <span class="font-semibold">Koneksi lambat / gagal memuat daftar karyawan.</span>
+                                <button type="button" onclick="fetchDataFromSheet(true)" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-[10px] cursor-pointer shrink-0">Coba Lagi</button>
+                            </div>`;
+                    }
+                    finishFetchGauge(false);
+                });
+        }
+
+        /* =========================================================
+           NAVIGASI TAB & MATRIKS MODE
+           ========================================================= */
+        function switchTab(tabName) {
+            const views = {
+                form: document.getElementById('viewForm'),
+                discipline: document.getElementById('viewDiscipline'),
+                summary: document.getElementById('viewSummary'),
+                matrixlog: document.getElementById('viewMatrixLog'),
+                gallery: document.getElementById('viewGallery')
+            };
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.toggle('hidden', k !== tabName);
+            });
+
+            const deskBtns = {
+                form: document.getElementById('tabBtnForm'),
+                discipline: document.getElementById('tabBtnDiscipline'),
+                summary: document.getElementById('tabBtnSummary'),
+                matrixlog: document.getElementById('tabBtnMatrixLog'),
+                gallery: document.getElementById('tabBtnGallery')
+            };
+            Object.keys(deskBtns).forEach(k => {
+                const btn = deskBtns[k];
+                if (!btn) return;
+                btn.className = k === tabName
+                    ? "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm shadow-purple-300/40 flex items-center"
+                    : "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-purple-700 flex items-center";
+            });
+
+            const mobBtns = {
+                form: document.getElementById('mobTabBtnForm'),
+                discipline: document.getElementById('mobTabBtnDiscipline'),
+                summary: document.getElementById('mobTabBtnSummary'),
+                matrixlog: document.getElementById('mobTabBtnMatrixLog'),
+                gallery: document.getElementById('mobTabBtnGallery')
+            };
+            Object.keys(mobBtns).forEach(k => {
+                const btn = mobBtns[k];
+                if (!btn) return;
+                btn.className = k === tabName
+                    ? "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer bg-gradient-to-br from-[#8B5CF6] to-[#14B8A6] text-white shadow-sm"
+                    : "min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95 cursor-pointer text-stone-600 hover:bg-purple-50";
+            });
+
+            if (tabName === 'discipline') renderMonthlyDiscipline();
+            if (tabName === 'summary') renderManagementSummary();
+            if (tabName === 'matrixlog') {
+                renderManagementSummary();
+                renderActiveMatrix();
+            }
+            if (tabName === 'gallery') renderPhotoGallery();
+        }
+
+        function switchMatrixMode(mode) {
+            matrixMode = mode;
+            const btns = {
+                store: document.getElementById('btnMatrixStore'),
+                staff: document.getElementById('btnMatrixStaff'),
+                log: document.getElementById('btnMatrixLog')
+            };
+            Object.keys(btns).forEach(k => {
+                const btn = btns[k];
+                if (!btn) return;
+                btn.className = k === mode
+                    ? "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gradient-to-r from-[#8B5CF6] to-[#14B8A6] text-white shadow-2xs"
+                    : "min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:text-purple-800";
+            });
+            renderActiveMatrix();
+        }
+
+        function toggleExportMenu() {
+            const menu = document.getElementById('exportMenuDropdown');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        /* =========================================================
+           SINKRONISASI BULAN & KEDISIPLINAN BULANAN
+           ========================================================= */
+        function syncMonthSelectors() {
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const detected = submitHistoryData.map(i => i.dateStr).filter(m => m && /^\d{4}-\d{2}$/.test(m));
+            const currentYm = getLocalDateISO().slice(0, 7);
+            const allMonths = [...new Set(["2026-11", "2026-12", "2027-01", currentYm, ...detected])].sort();
+
+            ['filterBulan', 'sumFilterMonth', 'discMonthSelect'].forEach(selId => {
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                const prev = sel.value;
+                const hasAllOption = selId !== 'discMonthSelect';
+                sel.innerHTML = allMonths.map(ym => {
+                    const [y, m] = ym.split("-");
+                    return `<option value="${ym}">${monthNames[parseInt(m, 10) - 1] || m} ${y}</option>`;
+                }).join('') + (hasAllOption ? `<option value="ALL">Semua Periode (All-Time)</option>` : '');
+
+                if (prev && [...sel.options].some(o => o.value === prev)) {
+                    sel.value = prev;
+                } else if ([...sel.options].some(o => o.value === currentYm)) {
+                    sel.value = currentYm;
+                }
+            });
+        }
+
+        function syncSummaryMonthSelector() {
+            syncMonthSelectors();
+        }
+
+        function setDiscQuickStatus(status) {
+            const sel = document.getElementById('discActiveStatusSelect');
+            if (sel) sel.value = status;
+            renderMonthlyDiscipline();
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function copyUnactiveStoresWA() {
+            const monthLabel = document.getElementById('discMonthSelect')?.selectedOptions[0]?.text || "Bulan Ini";
+            if (!latestUnactiveStoresList || latestUnactiveStoresList.length === 0) {
+                showEmsNotice("Semua toko pada filter ini sudah menjalankan sesi EMS!", "Luar Biasa", "success");
+                return;
+            }
+            const text = `*DAFTAR TOKO BELUM JALAN EMS (${monthLabel})*\nTotal: ${latestUnactiveStoresList.length} Toko\n\n` +
+                latestUnactiveStoresList.map((s, idx) => `${idx + 1}. ${s}`).join('\n');
+            copyTextFallback(text);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            showEmsNotice(`Daftar ${latestUnactiveStoresList.length} toko yang belum menjalankan EMS berhasil disalin ke clipboard!`, "Berhasil Disalin", "success");
+        }
+
+        function renderMonthlyDiscipline() {
+            const monthSel = document.getElementById('discMonthSelect');
+            const ym = (monthSel && monthSel.value) || getLocalDateISO().slice(0, 7);
+            const targetInfo = getMonthlyTargetInfo(ym);
+            const daysCount = targetInfo.daysInMonth || 30;
+
+            const monthBadge = document.getElementById('discMonthBadge');
+            const targetBadge = document.getElementById('discTargetBadge');
+            if (monthBadge && monthSel && monthSel.selectedOptions[0]) {
+                monthBadge.innerText = monthSel.selectedOptions[0].text;
+            }
+            if (targetBadge) {
+                targetBadge.innerHTML = `<i class="fa-solid fa-bullseye mr-1 text-amber-700"></i>Target: ${targetInfo.targetSessions} Sesi (${daysCount} hr × 2)`;
+            }
+
+            const amSel = document.getElementById('discAmSelect');
+            const hoSel = document.getElementById('discTrainerHoSelect');
+            const storeSel = document.getElementById('discStoreSelect');
+
+            const storeMetaMap = new Map();
+            MASTER_STORES.forEach(st => {
+                storeMetaMap.set(st.toLowerCase(), { store: st, am: "-", trainerHo: "-" });
+            });
+            masterEmployees.forEach(emp => {
+                const st = emp[1] ? String(emp[1]).trim() : "";
+                if (!st) return;
+                const key = st.toLowerCase();
+                const prev = storeMetaMap.get(key) || { store: st, am: "-", trainerHo: "-" };
+                if (emp[8] && String(emp[8]).trim() !== "-") prev.am = String(emp[8]).trim();
+                if (emp[10] && String(emp[10]).trim() !== "-") prev.trainerHo = String(emp[10]).trim();
+                storeMetaMap.set(key, prev);
+            });
+
+            if (amSel && amSel.options.length <= 1) {
+                const ams = [...new Set([...storeMetaMap.values()].map(m => m.am).filter(v => v && v !== "-"))].sort();
+                amSel.innerHTML = `<option value="ALL">Semua AM (${ams.length})</option>` + ams.map(a => `<option value="${escapeHtmlAttr(a)}">${escapeHtml(a)}</option>`).join('');
+            }
+            if (hoSel && hoSel.options.length <= 1) {
+                const hos = [...new Set([...storeMetaMap.values()].map(m => m.trainerHo).filter(v => v && v !== "-"))].sort();
+                hoSel.innerHTML = `<option value="ALL">Semua Trainer HO (${hos.length})</option>` + hos.map(h => `<option value="${escapeHtmlAttr(h)}">${escapeHtml(h)}</option>`).join('');
+            }
+            if (storeSel && storeSel.options.length <= 1) {
+                const sts = [...storeMetaMap.values()].map(m => m.store).sort();
+                storeSel.innerHTML = `<option value="ALL">Semua Toko (${sts.length})</option>` + sts.map(s => `<option value="${escapeHtmlAttr(s)}">${escapeHtml(s)}</option>`).join('');
+            }
+
+            const filterStatus = (document.getElementById('discActiveStatusSelect')?.value) || "ALL";
+            const filterAm = (amSel?.value) || "ALL";
+            const filterHo = (hoSel?.value) || "ALL";
+            const filterStore = (storeSel?.value) || "ALL";
+            const viewMode = (document.getElementById('discModeSelect')?.value) || "store";
+            const searchQ = (document.getElementById('discSearchInput')?.value || "").trim().toLowerCase();
+
+            const monthSessions = submitHistoryData.filter(h => h.dateStr === ym);
+            const todayIso = getLocalDateISO();
+
+            const allStoreRows = [...storeMetaMap.values()].map(meta => {
+                const sessions = monthSessions.filter(s => s.store.toLowerCase() === meta.store.toLowerCase());
+                const byDay = {};
+                sessions.forEach(s => {
+                    const dayNum = parseInt(s.fullDate.slice(8, 10), 10);
+                    if (!isNaN(dayNum)) {
+                        if (!byDay[dayNum]) byDay[dayNum] = [];
+                        byDay[dayNum].push(s);
+                    }
+                });
+                return {
+                    store: meta.store,
+                    am: meta.am,
+                    trainerHo: meta.trainerHo,
+                    total: sessions.length,
+                    byDay
+                };
+            });
+
+            const activeStores = allStoreRows.filter(r => r.total > 0);
+            const unactiveStores = allStoreRows.filter(r => r.total === 0);
+            latestUnactiveStoresList = unactiveStores.map(r => r.store);
+
+            const totalMaster = allStoreRows.length || 106;
+            const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+            setTxt('discCountTotalStores', `${totalMaster} Toko`);
+            setTxt('discCountActiveStores', `${activeStores.length} Toko (${Math.round((activeStores.length / totalMaster) * 100)}%)`);
+            setTxt('discCountUnactiveStores', `${unactiveStores.length} Toko (${Math.round((unactiveStores.length / totalMaster) * 100)}%)`);
+            setTxt('btnUnactiveStoreCount', `${unactiveStores.length}`);
+
+            const thead = document.getElementById('discTableHead');
+            const tbody = document.getElementById('discTableBody');
+            if (!thead || !tbody) return;
+
+            const dayHeaders = Array.from({ length: daysCount }, (_, i) => `<th class="py-2 px-1.5 text-center min-w-[32px]">${i + 1}</th>`).join('');
+
+            if (viewMode === "staff") {
+                const staffMap = new Map();
+                monthSessions.forEach(s => {
+                    const key = s.name.toLowerCase();
+                    if (!staffMap.has(key)) {
+                        staffMap.set(key, { name: s.name, store: s.store, am: s.am, trainerHo: s.trainerHo, total: 0, byDay: {} });
+                    }
+                    const rec = staffMap.get(key);
+                    rec.total++;
+                    const dayNum = parseInt(s.fullDate.slice(8, 10), 10);
+                    if (!isNaN(dayNum)) {
+                        if (!rec.byDay[dayNum]) rec.byDay[dayNum] = [];
+                        rec.byDay[dayNum].push(s);
+                    }
+                });
+
+                const staffRows = [...staffMap.values()].filter(r => {
+                    if (filterAm !== "ALL" && r.am !== filterAm) return false;
+                    if (filterHo !== "ALL" && r.trainerHo !== filterHo) return false;
+                    if (filterStore !== "ALL" && r.store !== filterStore) return false;
+                    if (searchQ && !r.name.toLowerCase().includes(searchQ) && !r.store.toLowerCase().includes(searchQ)) return false;
+                    return true;
+                }).sort((a, b) => b.total - a.total);
+
+                setTxt('discSummaryMeta', `${staffRows.length} Peserta`);
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-2.5 px-2.5 sticky left-0 bg-[#FAF5FF] z-20 min-w-[160px]">Participants Name</th>
+                        <th class="py-2.5 px-2 min-w-[150px]">Toko (Store)</th>
+                        <th class="py-2.5 px-2 text-center bg-teal-100/70 min-w-[65px]">Sesi</th>
+                        ${dayHeaders}
+                    </tr>
+                `;
+
+                if (staffRows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="${daysCount + 3}" class="py-6 text-center text-stone-400">Belum ada peserta yang tercatat pada filter ini.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = staffRows.map(row => {
+                    const dayCells = Array.from({ length: daysCount }, (_, i) => {
+                        const dayNum = i + 1;
+                        const list = row.byDay[dayNum] || [];
+                        if (list.length > 0) {
+                            const allPass = list.every(x => x.status === "PASSED");
+                            const cls = allPass ? "bg-teal-100 text-teal-900 border-teal-400" : "bg-purple-100 text-purple-900 border-purple-400";
+                            return `<td class="py-1.5 px-1 text-center"><span class="inline-block w-6 h-6 leading-6 rounded border font-extrabold text-[10px] ${cls}">${list.length}</span></td>`;
+                        }
+                        return `<td class="py-1.5 px-1 text-center text-stone-300">·</td>`;
+                    }).join('');
+
+                    return `
+                        <tr class="hover:bg-teal-50/30">
+                            <td class="py-2 px-2.5 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8] z-10 truncate max-w-[175px]">${escapeHtml(row.name)}</td>
+                            <td class="py-2 px-2 text-teal-800 whitespace-nowrap">${escapeHtml(row.store)}</td>
+                            <td class="py-2 px-2 text-center font-extrabold text-purple-900 bg-teal-50/40">${row.total}</td>
+                            ${dayCells}
+                        </tr>
+                    `;
+                }).join('');
+                return;
+            }
+
+            const filteredRows = allStoreRows.filter(r => {
+                if (filterStatus === "ACTIVE" && r.total === 0) return false;
+                if (filterStatus === "UNACTIVE" && r.total > 0) return false;
+                if (filterAm !== "ALL" && r.am !== filterAm) return false;
+                if (filterHo !== "ALL" && r.trainerHo !== filterHo) return false;
+                if (filterStore !== "ALL" && r.store !== filterStore) return false;
+                if (searchQ && !r.store.toLowerCase().includes(searchQ) && !r.am.toLowerCase().includes(searchQ)) return false;
+                return true;
+            });
+
+            setTxt('discSummaryMeta', `${filteredRows.length} Baris`);
+
+            thead.innerHTML = `
+                <tr>
+                    <th class="py-2.5 px-2.5 sticky left-0 bg-[#FAF5FF] z-20 min-w-[170px]">Toko (Store)</th>
+                    <th class="py-2.5 px-2 min-w-[110px]">AM</th>
+                    <th class="py-2.5 px-2 text-center bg-teal-100/70 min-w-[75px]">Total</th>
+                    ${dayHeaders}
+                </tr>
+            `;
+
+            if (filteredRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${daysCount + 3}" class="py-6 text-center text-stone-400">Tidak ada toko yang sesuai filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredRows.map(row => {
+                const dayCells = Array.from({ length: daysCount }, (_, i) => {
+                    const dayNum = i + 1;
+                    const dayIso = `${ym}-${String(dayNum).padStart(2, '0')}`;
+                    const list = row.byDay[dayNum] || [];
+                    if (list.length > 0) {
+                        const allPass = list.every(x => x.status === "PASSED");
+                        const cls = allPass ? "bg-teal-100 text-teal-900 border-teal-400" : "bg-purple-100 text-purple-900 border-purple-400";
+                        return `<td class="py-1.5 px-1 text-center"><span class="inline-block w-6 h-6 leading-6 rounded border font-extrabold text-[10px] ${cls}" title="${list.length} sesi">${list.length}</span></td>`;
+                    }
+                    if (dayIso <= todayIso) {
+                        return `<td class="py-1.5 px-1 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded bg-rose-50 text-amber-500 border border-rose-200" title="Belum ada sesi"><i class="fa-solid fa-triangle-exclamation text-[9px]"></i></span></td>`;
+                    }
+                    return `<td class="py-1.5 px-1 text-center text-stone-300">·</td>`;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-teal-50/30">
+                        <td class="py-2 px-2.5 font-bold text-stone-800 sticky left-0 bg-[#FFFDF8] z-10 truncate max-w-[190px]" title="${escapeHtmlAttr(row.store)}">${escapeHtml(row.store)}</td>
+                        <td class="py-2 px-2 text-stone-500 whitespace-nowrap">${escapeHtml(row.am)}</td>
+                        <td class="py-2 px-2 text-center font-extrabold ${row.total > 0 ? 'text-teal-800 bg-teal-50/40' : 'text-rose-700 bg-rose-50/40'}">${row.total}/${targetInfo.targetSessions}</td>
+                        ${dayCells}
+                    </tr>
+                `;
+            }).join('');
         }
     </script>
 </body>
