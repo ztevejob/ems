@@ -3789,8 +3789,10 @@
             anyComment,
             photoData
         }) {
+            const formattedTimestamp = formatTimestampYYYYMMDD(new Date());
             return {
-                "Timestamp": formatTimestampYYYYMMDD(new Date()),
+                "Timestamp": formattedTimestamp,
+                timestamp: formattedTimestamp,
                 "Store": store,
                 "Trainer Name": trainerName,
                 "Participants name": participantName,
