@@ -79,19 +79,15 @@
         /* PINK STABILO LEMBUT UNTUK FIELD MANDATORY BELUM TERISI   */
         /* ========================================================= */
         @keyframes pinkStabiloPulse {
-            0%, 100% {
-                box-shadow: 0 0 0 1.5px rgba(244, 114, 182, 0.45), 0 3px 10px -2px rgba(236, 72, 153, 0.16);
-            }
-            50% {
-                box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.65), 0 4px 14px -2px rgba(236, 72, 153, 0.24);
-            }
+            0%, 100% { box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24), 0 2px 7px -2px rgba(14, 165, 233, 0.10); }
+            50% { box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.38), 0 3px 9px -2px rgba(14, 165, 233, 0.14); }
         }
         .purple-stabilo-badge {
-            background: linear-gradient(120deg, #FCE7F3 0%, #FBCFE8 65%, #F9A8D4 100%);
-            color: #831843;
-            border: 1px solid #F472B6;
-            box-shadow: 0 1px 3px rgba(236, 72, 153, 0.16);
-            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+            background: linear-gradient(120deg, #E0F7FF 0%, #BAE6FD 65%, #7DD3FC 100%);
+            color: #075985;
+            border: 1px solid #38BDF8;
+            box-shadow: 0 1px 2px rgba(14, 165, 233, 0.10);
+            text-shadow: none;
         }
         .purple-stabilo-badge.is-filled {
             background: linear-gradient(120deg, #CCFBF1 0%, #99F6E4 100%);
@@ -100,19 +96,44 @@
             box-shadow: none;
         }
         .mandatory-stabilo-empty {
-            background-image: linear-gradient(135deg, #FFF5F8 0%, #FCE7F3 60%, #FDF2F8 100%) !important;
-            border-color: #F472B6 !important;
-            border-width: 1.5px !important;
-            animation: pinkStabiloPulse 2.8s ease-in-out infinite;
+            background-image: linear-gradient(135deg, #F0FAFF 0%, #E0F2FE 60%, #F0F9FF 100%) !important;
+            border-color: #38BDF8 !important;
+            border-width: 1px !important;
+            animation: pinkStabiloPulse 3s ease-in-out infinite;
         }
         .mandatory-stabilo-filled {
-            background-image: linear-gradient(135deg, #FFFDF7 0%, #F0FDFA 65%, #FAF5FF 100%) !important;
-            border-color: #0D9488 !important;
-            border-width: 1.5px !important;
-            box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.2);
+            background-image: linear-gradient(135deg, #F8FCFF 0%, #EFF8FF 65%, #F0FDFA 100%) !important;
+            border-color: #7DD3FC !important;
+            border-width: 1px !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+        }
+        /* Status Store Trainer / PIC: pastel lembut, border neon biru tetap konsisten */
+        .pic-status-field {
+            border: 1.5px solid #38BDF8 !important;
+            border-radius: 12px !important;
+            color: #17324D !important;
+            font-weight: 800 !important;
+            transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, .16) !important;
+        }
+        .pic-status-field.pic-field-empty {
+            background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
+            border-color: #38BDF8 !important;
+            color: #881337 !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, .18) !important;
+        }
+        .pic-status-field.pic-field-filled {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%) !important;
+            border-color: #38BDF8 !important;
+            color: #065F46 !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, .20) !important;
+        }
+        .pic-status-field:focus {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, .22) !important;
         }
         .mandatory-label-stabilo {
-            background: linear-gradient(180deg, transparent 54%, rgba(251, 207, 232, 0.72) 54%, rgba(249, 168, 212, 0.72) 92%, transparent 92%);
+            background: linear-gradient(180deg, transparent 54%, rgba(186, 230, 253, 0.70) 54%, rgba(125, 211, 252, 0.62) 92%, transparent 92%);
             padding: 0 4px;
             border-radius: 3px;
         }
@@ -330,7 +351,7 @@
 
             <!-- AKSI CEPAT HEADER KHUSUS MOBILE (md:hidden) -->
             <div class="flex md:hidden items-center space-x-2">
-                <span id="mobileConnDot" title="Status Koneksi" class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+                <span id="mobileConnDot" title="Status Koneksi" class="w-2.5 h-2.5 rounded-full bg-white ring-1 ring-emerald-700 animate-pulse"></span>
                 <button type="button" onclick="fetchDataFromSheet()" id="mobileRefreshBtn" class="relative overflow-hidden min-h-[42px] inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 border border-teal-200 transition cursor-pointer shadow-2xs">
                     <span id="mobileBtnGaugeFill" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-purple-200/80 to-teal-200/90 transition-all duration-300 pointer-events-none"></span>
                     <i id="mobileRefreshIcon" class="relative z-10 fa-solid fa-arrows-rotate mr-1.5 text-xs text-teal-600"></i>
@@ -371,16 +392,16 @@
     <!-- ========================================================= -->
     <main id="viewForm" class="max-w-4xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 space-y-5 sm:space-y-6 animate-fade-in">
         <!-- BAR STATUS KELENGKAPAN MANDATORY PINK STABILO -->
-        <div id="mandatoryTrackerBar" class="bg-gradient-to-r from-[#FFF5F8] via-[#FCE7F3] to-[#FDF2F8] border border-pink-400 rounded-2xl px-4 py-3 shadow-sm shadow-pink-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="mandatoryTrackerBar" class="bg-gradient-to-r from-[#F0FAFF] via-[#E0F2FE] to-[#F0F9FF] border border-sky-300 rounded-2xl px-4 py-3 shadow-sm shadow-sky-200/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
                 <span class="px-2.5 py-1 rounded-lg purple-stabilo-badge text-[10px] font-black uppercase tracking-wider shrink-0">
                     <i class="fa-solid fa-highlighter mr-1"></i>Wajib Diisi
                 </span>
-                <p id="mandatoryTrackerText" class="text-xs font-extrabold text-pink-950 leading-snug">
-                    Lengkapi 8 kolom bertanda <span class="mandatory-label-stabilo">Pink Stabilo (WAJIB DIISI)</span> (termasuk upload foto) sebelum menyimpan evaluasi.
+                <p id="mandatoryTrackerText" class="text-xs font-extrabold text-sky-950 leading-snug">
+                    Lengkapi 8 kolom bertanda <span class="mandatory-label-stabilo">Biru Langit (WAJIB DIISI)</span> (termasuk upload foto) sebelum menyimpan evaluasi.
                 </p>
             </div>
-            <span id="mandatoryProgressPill" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-pink-800 text-pink-50 text-[11px] font-black tracking-wide">
+            <span id="mandatoryProgressPill" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-sky-700 text-white text-[11px] font-black tracking-wide">
                 0 / 8 Wajib Terisi
             </span>
         </div>
@@ -421,7 +442,8 @@
                 </div>
             </div>
 
-            <div id="profileCard" class="hidden mt-4 p-4 rounded-xl bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] border border-purple-200/80 text-xs space-y-3 animate-fade-in">
+            <div id="profileHistoryLayout" class="mt-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)] gap-3 items-start">
+            <div id="profileCard" class="hidden mt-0 p-4 rounded-xl bg-gradient-to-br from-[#FAF5FF] via-[#FFFDF7] to-[#F0FDFA] border border-purple-200/80 text-xs space-y-3 animate-fade-in">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-purple-200/70 pb-2 gap-2">
                     <span class="font-bold text-purple-800 text-xs flex items-center"><i class="fa-solid fa-user-check text-teal-600 mr-1.5"></i> Data Karyawan Terverifikasi</span>
                     <span id="pStore" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 font-bold border border-teal-200 shadow-2xs"></span>
@@ -437,11 +459,43 @@
                     <div><span class="text-stone-400 block text-[10px]">Region:</span> <strong id="pReg" class="text-stone-900">-</strong></div>
                 </div>
 
-                <div class="pt-2.5 border-t border-purple-200/70">
-                    <span class="text-teal-800 font-semibold block mb-1.5 text-[11px]">Riwayat Modul Ecosystem Mastery Session pada Periode Terpilih:</span>
-                    <div id="historyTopics" class="flex flex-wrap gap-1.5 text-[11px] text-stone-500">
-                        <span class="italic text-stone-400">Memuat riwayat...</span>
+
+            </div>
+
+            <div id="historyCalendarPanel" class="hidden mt-0 rounded-2xl border border-sky-200 bg-white/95 p-4 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <div class="font-extrabold text-sky-900 text-sm"><i class="fa-solid fa-table-list mr-2 text-sky-500"></i>Riwayat EMS</div>
+                        <p class="text-[10px] text-stone-500 mt-0.5">Riwayat hanya menampilkan data peserta terpilih sesuai periode.</p>
                     </div>
+                    <span id="historyCalendarMonth" class="text-xs font-bold text-stone-500"></span>
+                </div>
+                <div class="max-h-64 overflow-y-auto rounded-xl border border-sky-100">
+                    <table class="w-full text-left text-[11px]">
+                        <thead class="sticky top-0 z-10 bg-sky-100 text-sky-900 shadow-sm">
+                            <tr>
+                                <th class="px-3 py-2.5 font-extrabold w-[28%]">Tanggal</th>
+                                <th class="px-3 py-2.5 font-extrabold">Topic</th>
+                                <th class="px-3 py-2.5 font-extrabold text-right w-[20%]">Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyCalendar" class="divide-y divide-sky-50 bg-white"></tbody>
+                    </table>
+                </div>
+                <div id="historyTableEmpty" class="hidden py-5 text-center text-[11px] text-stone-400">Belum ada riwayat pada periode ini.</div>
+            </div>
+            </div>
+
+            <div id="historyDateModal" class="hidden fixed inset-0 z-[100] bg-slate-950/50 backdrop-blur-sm p-3 flex items-start justify-center overflow-y-auto" onclick="if(event.target===this) closeHistoryDateModal()">
+                <div class="w-full max-w-md mt-[max(1rem,4vh)] max-h-[88vh] rounded-2xl bg-white shadow-2xl border border-purple-100 overflow-hidden flex flex-col">
+                    <div class="flex items-center justify-between gap-3 px-4 py-3 bg-gradient-to-r from-purple-50 to-teal-50 border-b border-purple-100">
+                        <div>
+                            <div class="font-extrabold text-purple-900 text-sm">Detail Riwayat Submit</div>
+                            <div id="historyModalDate" class="text-[11px] text-stone-500 mt-0.5"></div>
+                        </div>
+                        <button type="button" onclick="closeHistoryDateModal()" class="w-8 h-8 rounded-full hover:bg-white text-stone-500" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="historyModalBody" class="p-4 flex-1 min-h-0 overflow-y-auto text-xs text-stone-700"></div>
                 </div>
             </div>
         </section>
@@ -719,12 +773,12 @@
                     <label class="block text-xs font-extrabold text-stone-800 mb-1.5 flex items-center justify-between gap-1">
                         <span class="flex items-center gap-1 flex-wrap">
                             <i class="fa-solid fa-user-tie text-purple-700"></i>
-                            <span class="mandatory-label-stabilo">Trainer Name <span class="text-rose-600">*</span></span>
-                            <span id="badgeMandatory_assessor" class="purple-stabilo-badge text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md">WAJIB DIISI</span>
+                            <span class="mandatory-label-stabilo">Store Trainer / PIC</span>
+                            <span id="badgeMandatory_assessor" class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200">WAJIB DIISI</span>
                         </span>
                         <span id="assessorAutoBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold shrink-0">Auto-fill</span>
                     </label>
-                    <input type="text" id="assessorInput" required aria-required="true" autocomplete="off" onfocus="openAssessorSuggestions()" oninput="onAssessorFieldChange()" placeholder="WAJIB: Nama Trainer / Assessor..." class="mandatory-stabilo-empty min-h-[46px] w-full rounded-xl px-3.5 py-2.5 text-xs font-bold text-stone-900 placeholder-purple-700/60 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all">
+                    <input type="text" id="assessorInput" autocomplete="off" readonly aria-readonly="true" onfocus="openAssessorSuggestions()" onclick="openAssessorSuggestions()" placeholder="Wajib: pilih PIC dari daftar toko peserta..." class="pic-status-field pic-field-empty min-h-[46px] w-full rounded-xl px-3.5 py-2.5 text-xs font-extrabold placeholder-rose-700/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-300 transition-all">
                     <div id="assessorSuggestionDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#FFFDF8] border border-purple-300 rounded-2xl shadow-2xl shadow-purple-400/20 max-h-56 overflow-y-auto z-[60] divide-y divide-purple-100">
                     </div>
                 </div>
@@ -839,7 +893,7 @@
                         <strong class="text-stone-900 block">5. Administrasi &amp; Pelaporan Harian</strong>
                         <ul class="list-disc pl-4 space-y-0.5">
                             <li><strong>Kewajiban Input:</strong> Store Trainer (ST) wajib menginput hasil penilaian setiap kali sesi selesai dilaksanakan pada hari yang sama.</li>
-                            <li><strong>Ketentuan Backup:</strong> Apabila Store Trainer sedang libur (off) atau belum ada Store Trainer di toko, tanggung jawab penginputan nilai wajib dialihkan kepada Supervisor (SPV) atau Kasir agar data tetap masuk setiap hari tanpa terputus.</li>
+                            <li><strong>Ketentuan Backup:</strong> Apabila Store Trainer sedang libur (off) atau belum ada Store Trainer di toko, tanggung jawab penginputan nilai wajib dialihkan kepada PIC atau Kasir agar data tetap masuk setiap hari tanpa terputus.</li>
                         </ul>
                     </div>
                     <div>
@@ -1064,9 +1118,9 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-chalkboard-user text-teal-600 mr-1"></i>Trainer / Assessor</label>
+                    <label class="block text-[10px] font-bold text-stone-600 mb-1"><i class="fa-solid fa-chalkboard-user text-teal-600 mr-1"></i>Trainer HO</label>
                     <select id="sumFilterTrainer" onchange="renderManagementSummary()" class="min-h-[44px] w-full bg-[#FAF5FF] border border-purple-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-500">
-                        <option value="ALL">Semua Trainer / Assessor</option>
+                        <option value="ALL">Semua Trainer HO</option>
                     </select>
                 </div>
 
@@ -2119,12 +2173,16 @@
         };
 
         /* =========================================================
-           VALIDASI & VISUAL PINK STABILO UNTUK SEMUA FIELD MANDATORY
+           VALIDASI & VISUAL STATE UNTUK SEMUA FIELD MANDATORY
            ========================================================= */
         function setMandatoryVisualState(fieldEl, badgeEl, isFilled, filledBadgeText = "TERISI ✓", emptyBadgeText = "WAJIB DIISI") {
             if (fieldEl) {
                 fieldEl.classList.toggle('mandatory-stabilo-filled', Boolean(isFilled));
                 fieldEl.classList.toggle('mandatory-stabilo-empty', !isFilled);
+                if (fieldEl.id === 'assessorInput') {
+                    fieldEl.classList.toggle('pic-field-filled', Boolean(isFilled));
+                    fieldEl.classList.toggle('pic-field-empty', !isFilled);
+                }
             }
             if (badgeEl) {
                 badgeEl.innerText = isFilled ? filledBadgeText : emptyBadgeText;
@@ -2174,7 +2232,7 @@
                 progressPill.innerText = `${filledCount} / ${totalMandatory} Wajib Terisi`;
                 progressPill.className = filledCount === totalMandatory
                     ? "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-teal-700 text-white text-[11px] font-black tracking-wide"
-                    : "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-pink-800 text-pink-50 text-[11px] font-black tracking-wide";
+                    : "self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-sky-700 text-white text-[11px] font-black tracking-wide";
             }
 
             if (trackerBar && trackerText) {
@@ -2183,7 +2241,7 @@
                     trackerText.innerHTML = `<i class="fa-solid fa-circle-check text-teal-600 mr-1.5"></i>Semua <strong>${totalMandatory} kolom mandatory</strong> (termasuk foto) sudah terisi lengkap! Silakan klik tombol simpan di bawah.`;
                 } else {
                     trackerBar.className = "bg-gradient-to-r from-[#FFF5F8] via-[#FCE7F3] to-[#FDF2F8] border border-pink-400 rounded-2xl px-4 py-3 shadow-sm shadow-pink-200/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all";
-                    trackerText.innerHTML = `Lengkapi <strong>${totalMandatory - filledCount} kolom lagi</strong> yang bertanda <span class="mandatory-label-stabilo">Pink Stabilo (WAJIB DIISI)</span> sebelum menyimpan evaluasi.`;
+                    trackerText.innerHTML = `Lengkapi <strong>${totalMandatory - filledCount} kolom lagi</strong> yang bertanda <span class="mandatory-label-stabilo">Biru Langit (WAJIB DIISI)</span> sebelum menyimpan evaluasi.`;
                 }
             }
 
@@ -2220,8 +2278,9 @@
             } else if (!hasSelectedPhoto) {
                 missing.push({ label: `Upload / Ambil Foto Dokumentasi untuk module "${selectedEmsModule}"`, el: document.getElementById('moduleSectionWrapper') });
             }
+            
             if (!assessorVal) {
-                missing.push({ label: "Trainer Name (Assessor)", el: document.getElementById('assessorInput') });
+                missing.push({ label: "Store Trainer / PIC (pilih nama dari daftar toko peserta)", el: document.getElementById('assessorInput') });
             }
             if (!dateVal) {
                 missing.push({ label: "Tanggal Kegiatan", el: document.getElementById('dateInput') });
@@ -2637,9 +2696,9 @@
             if (trainerSel) {
                 const prev = trainerSel.value || "ALL";
                 const trainers = [...new Set(
-                    submitHistoryData.map(h => h.assessor).filter(t => t && t !== "-")
+                    submitHistoryData.map(h => h.trainerHo).filter(t => t && t !== "-")
                 )].sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
-                trainerSel.innerHTML = `<option value="ALL">Semua Trainer / Assessor (${trainers.length})</option>` +
+                trainerSel.innerHTML = `<option value="ALL">Semua Trainer HO (${trainers.length})</option>` +
                     trainers.map(t => `<option value="${escapeHtmlAttr(t)}">${escapeHtml(t)}</option>`).join('');
                 if ([...trainerSel.options].some(o => o.value === prev)) trainerSel.value = prev;
             }
@@ -2681,7 +2740,7 @@
                 const itemMonth = (item.colGMonth || item.dateStr || "").trim();
                 if (selMonth !== "ALL" && itemMonth !== selMonth) return false;
                 if (selStore !== "ALL" && normalizeStoreKey(item.store) !== normalizeStoreKey(selStore)) return false;
-                if (selTrainer !== "ALL" && item.assessor.toLowerCase() !== selTrainer.toLowerCase()) return false;
+                if (selTrainer !== "ALL" && String(item.trainerHo || '').toLowerCase() !== selTrainer.toLowerCase()) return false;
                 if (selTopic !== "ALL" && item.topic.toLowerCase() !== selTopic.toLowerCase()) return false;
                 if (selStatus !== "ALL" && item.status !== selStatus) return false;
                 return true;
@@ -2766,6 +2825,20 @@
 
         function renderDashboardCharts(scoped, topicsList) {
             if (typeof Chart === "undefined") return;
+            if (typeof ChartDataLabels !== "undefined" && !Chart.registry.plugins.get('datalabels')) {
+                Chart.register(ChartDataLabels);
+            }
+            const chartPalette = ['#0EA5E9', '#14B8A6', '#8B5CF6', '#F59E0B', '#F43F5E', '#84CC16', '#6366F1', '#06B6D4', '#D946EF', '#F97316'];
+            const dataLabelBase = {
+                display: (ctx) => Number(ctx.dataset.data[ctx.dataIndex] || 0) > 0,
+                color: '#FFFFFF',
+                font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: '800' },
+                textStrokeColor: 'rgba(15, 23, 42, .28)',
+                textStrokeWidth: 2,
+                clamp: true,
+                clip: false,
+                formatter: (value) => Number.isInteger(Number(value)) ? String(value) : Number(value).toFixed(1)
+            };
 
             const topicCounts = topicsList.map(t => scoped.filter(i => i.topic.toLowerCase() === t.toLowerCase()).length);
             const popCanvas = document.getElementById('chartTopicPopularity');
@@ -2777,15 +2850,20 @@
                         labels: topicsList,
                         datasets: [{
                             data: topicCounts,
-                            backgroundColor: ['#7E22CE', '#0D9488', '#A855F7', '#F59E0B'],
-                            borderWidth: 2,
-                            borderColor: '#FFFDF8'
+                            backgroundColor: topicsList.map((_, i) => chartPalette[i % chartPalette.length]),
+                            borderWidth: 3,
+                            borderColor: '#FFFFFF',
+                            hoverOffset: 7
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+                        cutout: '48%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { size: 11, weight: '700' } } },
+                            datalabels: { ...dataLabelBase, anchor: 'center', align: 'center', font: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '900' } }
+                        }
                     }
                 });
             }
@@ -2806,24 +2884,27 @@
                         datasets: [{
                             label: 'Rata-rata Skor',
                             data: topicAvgScores,
-                            backgroundColor: ['#8B5CF6', '#14B8A6', '#9333EA', '#0F766E'],
-                            borderRadius: 8
+                            backgroundColor: topicsList.map((_, i) => chartPalette[(i + 2) % chartPalette.length]),
+                            borderRadius: 9,
+                            borderSkipped: false,
+                            maxBarThickness: 42
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true, max: 100 } },
-                        plugins: { legend: { display: false } }
+                        scales: { y: { beginAtZero: true, max: 100, ticks: { precision: 0 } } },
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: { ...dataLabelBase, anchor: 'center', align: 'center', formatter: (v) => Number(v).toFixed(1) }
+                        }
                     }
                 });
             }
 
             const dateMap = {};
             scoped.forEach(i => {
-                if (i.fullDate && i.fullDate !== "-") {
-                    dateMap[i.fullDate] = (dateMap[i.fullDate] || 0) + 1;
-                }
+                if (i.fullDate && i.fullDate !== "-") dateMap[i.fullDate] = (dateMap[i.fullDate] || 0) + 1;
             });
             const sortedDates = Object.keys(dateMap).sort();
             const dailyCounts = sortedDates.map(d => dateMap[d]);
@@ -2841,17 +2922,25 @@
                         datasets: [{
                             label: 'Jumlah Sesi',
                             data: dailyCounts,
-                            borderColor: '#7E22CE',
-                            backgroundColor: 'rgba(126, 34, 206, 0.12)',
+                            borderColor: '#0EA5E9',
+                            backgroundColor: 'rgba(14, 165, 233, 0.16)',
+                            pointBackgroundColor: dailyCounts.map((_, i) => chartPalette[i % chartPalette.length]),
+                            pointBorderColor: '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
                             fill: true,
-                            tension: 0.3
+                            tension: 0.32
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true } },
-                        plugins: { legend: { display: false } }
+                        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: { ...dataLabelBase, color: '#0F172A', textStrokeWidth: 0, anchor: 'end', align: 'top', offset: 3, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: '900' } }
+                        }
                     }
                 });
             }
@@ -2869,16 +2958,21 @@
                         datasets: [{
                             label: 'Capaian Target (%)',
                             data: top5.map(s => s.targetPct),
-                            backgroundColor: '#0D9488',
-                            borderRadius: 6
+                            backgroundColor: top5.map((_, i) => chartPalette[(i + 4) % chartPalette.length]),
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            maxBarThickness: 34
                         }]
                     },
                     options: {
                         indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
-                        scales: { x: { beginAtZero: true } },
-                        plugins: { legend: { display: false } }
+                        scales: { x: { beginAtZero: true, ticks: { callback: (v) => `${v}%` } } },
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: { ...dataLabelBase, anchor: 'center', align: 'center', formatter: (v) => `${Number(v).toFixed(0)}%` }
+                        }
                     }
                 });
             }
@@ -3409,7 +3503,7 @@
                 { "Indikator Kinerja (KPI)": "Periode Laporan", "Nilai": document.getElementById('sumFilterMonth').selectedOptions[0].text },
                 { "Indikator Kinerja (KPI)": "Target Sesi per Toko (Hari Kalender x 2)", "Nilai": periodTarget.targetSessions },
                 { "Indikator Kinerja (KPI)": "Filter Store", "Nilai": document.getElementById('sumFilterStore').value },
-                { "Indikator Kinerja (KPI)": "Filter Trainer", "Nilai": document.getElementById('sumFilterTrainer').value },
+                { "Indikator Kinerja (KPI)": "Filter Trainer HO", "Nilai": document.getElementById('sumFilterTrainer').value },
                 { "Indikator Kinerja (KPI)": "Filter Module", "Nilai": document.getElementById('sumFilterTopic').value },
                 { "Indikator Kinerja (KPI)": "Total Sesi Evaluasi", "Nilai": totalSessions },
                 { "Indikator Kinerja (KPI)": "Rata-rata Skor (10 - 100)", "Nilai": avgScore },
@@ -3567,14 +3661,20 @@
                 const resolvedName = getEmpName(emp);
                 const empStore = getEmpField(emp, ['store', 'toko', 'Store', 'Toko']) || "-";
                 const empNik = getEmpField(emp, ['nik', 'NIK', 'Nik']) || "-";
-                const empPos = getEmpField(emp, ['position', 'jabatan', 'Position', 'Jabatan']) || "-";
-                const empExp = getEmpField(emp, ['experience', 'masa kerja', 'Experience', 'Masa Kerja']) || "-";
-                const empEmail = getEmpField(emp, ['email', 'participant email', 'Email', 'Participant Email']) || "-";
+                const empPos = getEmpField(emp, ['position', 'positions', 'jabatan', 'Position', 'Positions', 'Jabatan']) || "-";
+                // Masa Kerja diambil langsung dari record Master Karyawan, bukan dihitung dari riwayat EMS.
+                const empExp = getEmpField(emp, [
+                    'masa kerja', 'masa kerja (tahun)', 'masa kerja tahun',
+                    'lama bekerja', 'lama kerja', 'tenure', 'length of service',
+                    'years of service', 'work experience', 'experience',
+                    'Masa Kerja', 'Experience'
+                ]) || "-";
+                const empEmail = getEmpField(emp, ['email', 'participant email', 'seed registered email', 'SEED Registered Email', 'Email', 'Participant Email']) || "-";
                 const empAm = getEmpField(emp, ['am', 'area manager', 'AM', 'Area Manager']) || "-";
-                const empTrainer = getEmpField(emp, ['trainer', 'head office trainer', 'Trainer', 'Head Office Trainer']) || "-";
+                const empTrainer = getEmpField(emp, ['trainer ho', 'head office trainer', 'Trainer HO', 'Head Office Trainer', 'trainer', 'Trainer']) || "-";
                 const empSubReg = getEmpField(emp, ['subRegion', 'sub-region', 'sub_region', 'Sub-Region', 'Sub Region']) || "-";
                 const empReg = getEmpField(emp, ['region', 'Region']) || "-";
-                const empStoreTrainer = getEmpField(emp, ['storeTrainer', 'store trainer', 'store_trainer', 'Store Trainer']) || "";
+                const empStoreTrainer = getEmpField(emp, ['store trainer / pic', 'store trainer/pic', 'store trainer pic', 'store trainer', 'storetrainer', 'store_trainer', 'pic toko', 'store pic', 'pic', 'Store Trainer']) || "";
 
                 selectedStaffProfile = {
                     ...emp,
@@ -3601,10 +3701,17 @@
                 document.getElementById('pSubReg').innerText = empSubReg;
                 document.getElementById('pReg').innerText = empReg;
 
-                if (empStoreTrainer && empStoreTrainer !== "-" && !assessorInput.value.trim()) {
-                    assessorInput.value = empStoreTrainer;
-                    if (autoBadge) autoBadge.classList.remove('hidden');
-                }
+                const normalizedParticipantStore = normalizeStoreKey(empStore);
+                const matchedMasterPIC = empStoreTrainer
+                    ? masterEmployees.find(candidate =>
+                        getEmpName(candidate).toLowerCase() === String(empStoreTrainer).trim().toLowerCase() &&
+                        normalizeStoreKey(getEmpField(candidate, ['store', 'toko', 'Store', 'Toko'])) === normalizedParticipantStore
+                    )
+                    : null;
+                // PIC selalu dirujuk dari kolom Store Trainer/PIC pada baris Master Karyawan peserta.
+                // Jika rujukan tidak ada/tidak cocok dengan toko peserta, kosongkan agar dipilih dari daftar toko tersebut.
+                assessorInput.value = matchedMasterPIC ? getEmpName(matchedMasterPIC) : "";
+                if (autoBadge) autoBadge.classList.toggle('hidden', !matchedMasterPIC);
                 if (card) card.classList.remove('hidden');
                 updateStaffHistory();
             } else {
@@ -3620,29 +3727,32 @@
         }
 
         function updateStaffHistory() {
-            const container = document.getElementById('historyTopics');
             const lockBanner = document.getElementById('moduleLockBanner');
             const lockBannerText = document.getElementById('moduleLockBannerText');
 
             if (!selectedStaffProfile) {
                 lockedModulesForStaff = new Set();
                 if (lockBanner) lockBanner.classList.add('hidden');
+                const cal = document.getElementById('historyCalendar');
+                const panel = document.getElementById('historyCalendarPanel');
+                if (cal) cal.innerHTML = '';
+                if (panel) panel.classList.add('hidden');
+                closeHistoryDateModal();
                 refreshModuleCardsState();
                 return;
             }
             const selectedBulan = document.getElementById('filterBulan').value;
             const dateInputEl = document.getElementById('dateInput');
             const activeDateISO = normalizeComparableDate(dateInputEl ? dateInputEl.value : getLocalDateISO()) || getLocalDateISO();
+            // Riwayat kalender dan pop-up dibatasi hanya untuk karyawan yang dipilih.
+            // Email menjadi kunci utama; nama menjadi fallback bila email tidak tersedia.
             const staffEmailLower = String(selectedStaffProfile.email || "").trim().toLowerCase();
             const staffNameLower = String(selectedStaffProfile.name || "").trim().toLowerCase();
-
             const allStaffSessions = submitHistoryData.filter(item => {
                 const itemEmail = String(item.email || "").trim().toLowerCase();
                 const itemName = String(item.name || "").trim().toLowerCase();
-                if (staffEmailLower && staffEmailLower !== "-" && itemEmail && itemEmail !== "-") {
-                    return itemEmail === staffEmailLower;
-                }
-                return itemName === staffNameLower;
+                if (staffEmailLower && staffEmailLower !== "-" && itemEmail && itemEmail !== "-") return itemEmail === staffEmailLower;
+                return !!staffNameLower && itemName === staffNameLower;
             });
 
             const sameDateSessions = allStaffSessions.filter(item => {
@@ -3661,6 +3771,11 @@
                 const itemMonth = (item.colGMonth || item.dateStr || "").trim();
                 return selectedBulan === "ALL" || itemMonth === selectedBulan;
             });
+            const historyPanel = document.getElementById('historyCalendarPanel');
+            if (historyPanel) historyPanel.classList.remove('hidden');
+            let historyActiveDate = window.selectedHistoryCalendarDate || activeDateISO;
+            if (selectedBulan !== 'ALL' && historyActiveDate.slice(0, 7) !== selectedBulan) historyActiveDate = activeDateISO;
+            renderStaffHistoryCalendar(filteredHistory, selectedBulan, historyActiveDate);
 
             const hoContact = (selectedStaffProfile.trainerHo && selectedStaffProfile.trainerHo !== "-")
                 ? selectedStaffProfile.trainerHo
@@ -3676,22 +3791,50 @@
                 }
             }
 
-            if (filteredHistory.length === 0) {
-                container.innerHTML = `<span class="text-stone-400 italic">Belum ada riwayat evaluasi pada periode ini.</span>`;
-            } else {
-                container.innerHTML = filteredHistory.map(item => {
-                    const isPassed = item.status === "PASSED";
-                    const isUnscored = item.status === "BELUM DINILAI";
-                    const badgeColor = isPassed
-                        ? 'bg-teal-50 text-teal-800 border-teal-200'
-                        : (isUnscored ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-purple-100 text-purple-800 border-purple-300');
-                    const icon = isPassed ? '<i class="fa-solid fa-circle-check mr-1"></i>' : (isUnscored ? '<i class="fa-regular fa-clock mr-1"></i>' : '<i class="fa-solid fa-rotate-right mr-1"></i>');
-                    const scoreLabel = isUnscored ? 'BELUM DINILAI' : `Score: ${escapeHtml(item.score)}`;
-                    return `<span class="px-2.5 py-1 rounded-md border font-semibold ${badgeColor}">${icon}${escapeHtml(item.topic)} (${escapeHtml(item.fullDate)} • ${scoreLabel})</span>`;
-                }).join('');
-            }
-
             refreshModuleCardsState();
+        }
+
+        function renderStaffHistoryCalendar(history, selectedPeriod, activeDateISO) {
+            const tableBody = document.getElementById('historyCalendar');
+            const monthLabel = document.getElementById('historyCalendarMonth');
+            const emptyState = document.getElementById('historyTableEmpty');
+            if (!tableBody || !monthLabel) return;
+
+            const monthKey = selectedPeriod === 'ALL' ? 'ALL' : selectedPeriod;
+            const match = String(monthKey).match(/^(\d{4})-(\d{2})$/);
+            monthLabel.textContent = selectedPeriod === 'ALL'
+                ? 'Semua Periode'
+                : (match ? new Date(Number(match[1]), Number(match[2]) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : 'Pilih Periode');
+
+            const rows = (Array.isArray(history) ? history : []).map(item => {
+                const date = normalizeComparableDate(item.colHDate || item.fullDate || item.timestamp);
+                return { item, date };
+            }).filter(row => row.date)
+              .sort((a, b) => b.date.localeCompare(a.date));
+
+            tableBody.innerHTML = rows.map(({item, date}) => {
+                const dateLabel = new Date(date + 'T00:00:00').toLocaleDateString('id-ID', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+                const score = item.score ?? item.nilai ?? '-';
+                return `<tr class="hover:bg-sky-50/70 transition-colors">
+                    <td class="px-3 py-2.5 whitespace-nowrap font-semibold text-stone-600">${escapeHtml(dateLabel)}</td>
+                    <td class="px-3 py-2.5 font-bold text-stone-800">${escapeHtml(item.topic || 'Topik tidak tersedia')}</td>
+                    <td class="px-3 py-2.5 text-right font-extrabold text-sky-700 tabular-nums">${escapeHtml(String(score || '-'))}</td>
+                </tr>`;
+            }).join('');
+
+            if (emptyState) emptyState.classList.toggle('hidden', rows.length > 0);
+            if (tableBody.parentElement) tableBody.parentElement.classList.toggle('hidden', rows.length === 0);
+        }
+
+        function selectHistoryCalendarDate(dateISO) {
+            // Kompatibilitas: riwayat kini ditampilkan langsung sebagai tabel 3 kolom.
+            window.selectedHistoryCalendarDate = dateISO;
+        }
+
+        function closeHistoryDateModal() {
+            document.getElementById('historyDateModal')?.classList.add('hidden');
         }
 
         function setSyncGauge(percent, labelText = null) {
@@ -3918,7 +4061,7 @@
                 const st = getEmpField(emp, ['store', 'toko', 'Store', 'Toko']);
                 if (!st || st === "-") return;
                 const amVal = getEmpField(emp, ['am', 'area manager', 'AM', 'Area Manager']) || "-";
-                const hoVal = getEmpField(emp, ['trainer', 'head office trainer', 'Trainer', 'Head Office Trainer']) || "-";
+                const hoVal = getEmpField(emp, ['trainer ho', 'head office trainer', 'Trainer HO', 'Head Office Trainer', 'trainer', 'Trainer']) || "-";
                 const normKey = normalizeStoreKey(st);
                 const code = extractStoreCode(st);
 
@@ -4235,7 +4378,7 @@
                 badge.className = "inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
             } else if (status === 'connected') {
                 dot.className = "w-1.5 h-1.5 mr-1.5 bg-teal-500 rounded-full animate-pulse";
-                if (mobDot) mobDot.className = "w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse";
+                if (mobDot) mobDot.className = "w-2.5 h-2.5 rounded-full bg-white ring-1 ring-emerald-700 animate-pulse";
                 text.innerText = "Terhubung";
                 badge.className = "inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200";
             } else {
@@ -4246,6 +4389,41 @@
             }
         }
 
+        function requestSheetDataJSONP(timeoutMs = 25000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = `__emsSheetCallback_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+                const script = document.createElement('script');
+                let settled = false;
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                    clearTimeout(timer);
+                };
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('Waktu tunggu habis. Periksa URL deployment, akses Web App, dan versi Apps Script.'));
+                }, timeoutMs);
+
+                window[callbackName] = (data) => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    resolve(data);
+                };
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('Gagal memuat endpoint Google Apps Script. Periksa URL deployment dan izin akses.'));
+                };
+                const separator = WEB_APP_URL.includes('?') ? '&' : '?';
+                script.src = `${WEB_APP_URL}${separator}callback=${encodeURIComponent(callbackName)}&action=getData&t=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
         async function fetchDataFromSheet(forceManual = false) {
             if (isFetching && !forceManual) return;
             isFetching = true;
@@ -4253,21 +4431,36 @@
             startSyncProgressAnimation();
 
             try {
-                const response = await fetch(`${WEB_APP_URL}?action=getData&t=${Date.now()}`);
-                const result = await response.json();
-
-                if (result.status === "success" || Array.isArray(result) || Array.isArray(result.data)) {
-                    applyFetchedSheetData(result);
-                    setConnectionStatus('connected');
-                    finishSyncProgressAnimation(true);
-                } else {
-                    setConnectionStatus('error');
-                    finishSyncProgressAnimation(false);
+                const result = await requestSheetDataJSONP();
+                if (!result || result.status !== "success") {
+                    throw new Error(result && result.message ? result.message : 'Format respons server tidak valid.');
                 }
+
+                const masterRows = result.masterKaryawan || result.master || result.masterEmployees || [];
+                const historyRows = result.submitHistory || result.history || [];
+                if (!Array.isArray(masterRows) || !Array.isArray(historyRows)) {
+                    throw new Error('Struktur data Master Karyawan atau Submit tidak sesuai.');
+                }
+
+                applyFetchedSheetData(result);
+                if (!masterEmployees.length) {
+                    throw new Error('Koneksi berhasil, tetapi data Master Karyawan kosong atau header Nama tidak dikenali.');
+                }
+
+                setConnectionStatus('connected');
+                finishSyncProgressAnimation(true);
+                console.info(`[EMS Sync] Master: ${masterEmployees.length}; Riwayat: ${submitHistoryData.length}`);
             } catch (error) {
-                console.error("Fetch Error:", error);
+                console.error("Sync EMS Error:", error);
                 setConnectionStatus('error');
                 finishSyncProgressAnimation(false);
+                if (forceManual) {
+                    showEmsNotice(
+                        `Sinkronisasi gagal: ${error && error.message ? error.message : String(error)}\\n\\nPastikan Code.gs sudah diperbarui dan deployment menggunakan versi terbaru.`,
+                        "Gagal Sinkronisasi",
+                        "warning"
+                    );
+                }
             } finally {
                 isFetching = false;
                 initialSheetFetchDone = true;
@@ -4340,7 +4533,7 @@
                     const name = getEmpName(emp);
                     const nik = getEmpField(emp, ['nik', 'NIK', 'Nik']) || "-";
                     const store = getEmpField(emp, ['store', 'toko', 'Store', 'Toko']) || "-";
-                    const pos = getEmpField(emp, ['position', 'jabatan', 'Position', 'Jabatan']) || "-";
+                    const pos = getEmpField(emp, ['position', 'positions', 'jabatan', 'Position', 'Positions', 'Jabatan']) || "-";
                     return `
                         <button type="button" onclick="selectStaffSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
                             <div class="min-w-0">
@@ -4380,19 +4573,29 @@
             if (!input || !dropdown) return;
 
             const q = input.value.trim().toLowerCase();
-            const trainerCandidates = [...new Set([
-                ...masterEmployees.map(e => getEmpField(e, ['storeTrainer', 'store trainer', 'Store Trainer'])),
-                ...submitHistoryData.map(h => h.assessor)
-            ].filter(t => t && t !== "-"))].sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
+            const participantStore = selectedStaffProfile
+                ? normalizeStoreKey(selectedStaffProfile.store)
+                : "";
+            const trainerCandidates = masterEmployees
+                .filter(emp => {
+                    if (!participantStore) return false;
+                    return normalizeStoreKey(getEmpField(emp, ['store', 'toko'])) === participantStore;
+                })
+                .map(emp => getEmpName(emp))
+                .filter(name => name && name.toLowerCase() !== String(selectedStaffProfile?.name || "").toLowerCase());
+            const matches = [...new Set(trainerCandidates)]
+                .filter(name => !q || name.toLowerCase().includes(q))
+                .sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }))
+                .slice(0, 30);
 
-            const matches = trainerCandidates.filter(t => !q || t.toLowerCase().includes(q)).slice(0, 25);
-            if (matches.length === 0) {
-                dropdown.classList.add('hidden');
+            if (!matches.length) {
+                dropdown.innerHTML = `<div class="p-3 text-xs text-stone-400 italic text-center">Tidak ada PIC lain yang terdaftar di toko ini. Periksa data Master Karyawan atau hubungi pengelola master sebelum submit.</div>`;
+                dropdown.classList.remove('hidden');
                 return;
             }
-            dropdown.innerHTML = matches.map(t => `
-                <button type="button" onclick="selectAssessorSuggestion('${escapeHtmlAttr(t)}')" class="w-full text-left px-3.5 py-2 hover:bg-teal-50/70 text-xs font-bold text-stone-800 transition cursor-pointer">
-                    <i class="fa-solid fa-user-tie text-purple-700 mr-1.5"></i>${escapeHtml(t)}
+            dropdown.innerHTML = matches.map(name => `
+                <button type="button" onclick="selectAssessorSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2 hover:bg-teal-50/70 text-xs font-bold text-stone-800 transition cursor-pointer">
+                    <i class="fa-solid fa-user-tie text-purple-700 mr-1.5"></i>${escapeHtml(name)}
                 </button>
             `).join('');
             dropdown.classList.remove('hidden');
@@ -4554,7 +4757,7 @@
                 region: empMeta ? (getEmpField(empMeta, ['region', 'Region']) || "-") : "-",
                 subRegion: empMeta ? (getEmpField(empMeta, ['subRegion', 'sub-region', 'Sub-Region']) || "-") : "-",
                 am: empMeta ? (getEmpField(empMeta, ['am', 'area manager', 'AM', 'Area Manager']) || "-") : "-",
-                trainerHo: empMeta ? (getEmpField(empMeta, ['trainer', 'head office trainer', 'Trainer', 'Head Office Trainer']) || "-") : "-"
+                trainerHo: empMeta ? (getEmpField(empMeta, ['trainer ho', 'head office trainer', 'Trainer HO', 'Head Office Trainer', 'trainer', 'Trainer']) || "-") : "-"
             };
         }
 
@@ -4583,7 +4786,7 @@
             const empByNameMap = {};
             masterEmployees.forEach(emp => {
                 const eName = getEmpName(emp).toLowerCase();
-                const eEmail = getEmpField(emp, ['email', 'participant email', 'Email', 'Participant Email']).toLowerCase();
+                const eEmail = getEmpField(emp, ['email', 'participant email', 'seed registered email', 'SEED Registered Email', 'Email', 'Participant Email']).toLowerCase();
                 if (eName) empByNameMap[eName] = emp;
                 if (eEmail && eEmail !== "-") empByEmailMap[eEmail] = emp;
             });
@@ -4690,7 +4893,7 @@
                             region: empMeta ? (getEmpField(empMeta, ['region', 'Region']) || "-") : "-",
                             subRegion: empMeta ? (getEmpField(empMeta, ['subRegion', 'sub-region', 'Sub-Region']) || "-") : "-",
                             am: empMeta ? (getEmpField(empMeta, ['am', 'area manager', 'AM', 'Area Manager']) || "-") : "-",
-                            trainerHo: empMeta ? (getEmpField(empMeta, ['trainer', 'head office trainer', 'Trainer', 'Head Office Trainer']) || "-") : "-"
+                            trainerHo: empMeta ? (getEmpField(empMeta, ['trainer ho', 'head office trainer', 'Trainer HO', 'Head Office Trainer', 'trainer', 'Trainer']) || "-") : "-"
                         };
                     });
             }
@@ -4840,6 +5043,22 @@
             }
 
             const assessorVal = document.getElementById('assessorInput').value.trim();
+            if (!assessorVal) {
+                showEmsNotice("Store Trainer / PIC wajib dipilih dari daftar karyawan di toko asal peserta.", "PIC Belum Dipilih", "warning");
+                document.getElementById('assessorInput').focus();
+                return;
+            }
+            {
+                const isValidAssessor = masterEmployees.some(emp =>
+                    getEmpName(emp).toLowerCase() === assessorVal.toLowerCase() &&
+                    normalizeStoreKey(getEmpField(emp, ['store', 'toko'])) === normalizeStoreKey(selectedStaffProfile.store)
+                );
+                if (!isValidAssessor) {
+                    showEmsNotice("Nama Store Trainer / PIC harus dipilih dari daftar karyawan di toko asal peserta.", "Validasi Nama Trainer", "warning");
+                    document.getElementById('assessorInput').focus();
+                    return;
+                }
+            }
             const dateVal = document.getElementById('dateInput').value;
             const numericScore = Number(document.getElementById('scoreSelect').value);
             const noteVal = document.getElementById('coachingNoteInput').value.trim();
@@ -4854,15 +5073,18 @@
                 timestamp: getLocalDateISO(),
                 store: selectedStaffProfile.store,
                 assessor: assessorVal,
+                trainerName: assessorVal,
                 name: selectedStaffProfile.name,
+                participantsName: selectedStaffProfile.name,
                 email: selectedStaffProfile.email,
-                salesCoach: selectedStaffProfile.storeTrainer || assessorVal,
+                salesCoach: assessorVal,
                 month: monthStr,
                 date: normalizedDateISO,
                 topic: selectedEmsModule,
                 score: numericScore,
                 status: statusText,
                 coachingNote: noteVal,
+                anyComment: noteVal,
                 photoBase64: photoObj ? photoObj.base64 : "",
                 photoFileName: photoObj ? photoObj.fileName : ""
             };
