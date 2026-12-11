@@ -4535,7 +4535,7 @@
                     const store = getEmpField(emp, ['store', 'toko', 'Store', 'Toko']) || "-";
                     const pos = getEmpField(emp, ['position', 'positions', 'jabatan', 'Position', 'Positions', 'Jabatan']) || "-";
                     return `
-                        <button type="button" onclick="selectStaffSuggestion('${escapeHtmlAttr(name)}')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
+                        <button type="button" onclick="selectStaffSuggestion(this.dataset.staffName)" data-staff-name="${escapeHtmlAttr(name)}" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 transition flex items-center justify-between gap-2 cursor-pointer">
                             <div class="min-w-0">
                                 <div class="text-xs font-extrabold text-stone-900 truncate">${escapeHtml(name)}</div>
                                 <div class="text-[10px] font-semibold text-teal-800 truncate">${escapeHtml(store)}</div>
